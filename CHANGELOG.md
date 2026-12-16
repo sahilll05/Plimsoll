@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **M4 — CLI, Action & validation (awaiting owner review of `action.yml`):**
+- **M4 — CLI, Action & validation:**
   - Typer/Rich CLI (`cli/main.py`) with `check`, `validate-policy`, `inspect`, `demo`, and `--version`, mapping verdicts and errors to deterministic exit codes `0/1/2/3/4` (`tests/integration/test_cli.py`).
   - GitHub Action (`action.yml`, `# REVIEW-REQUIRED`), idempotent PR comment upsert helper (`integrations/github.py` + `tests/integration/test_github_upsert.py`), and `.github/workflows/action-test.yml` verifying PASS and FAIL flows via `uses: ./`.
   - Validation experiments (`experiments/detection_recall.py`, `experiments/null_false_positive.py`, `experiments/baseline_comparison.py`, `experiments/run_all.py`) with committed results under `experiments/results/`, nightly `.github/workflows/validation.yml`, and `docs/learning/M4.md`.

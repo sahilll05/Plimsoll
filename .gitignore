@@ -46,6 +46,7 @@ web/.vite/
 web/public/wheels/
 playwright-report/
 test-results/
+*.tsbuildinfo
 
 # ReleaseGate generated outputs & large runtime data
 releasegate-report/

@@ -26,7 +26,8 @@ demo:
 	releasegate demo --out-dir ./demo
 
 build-web:
-	@echo "Web build will be available in M5."
+	$(PYTHON) -m pip wheel --no-deps --wheel-dir web/public/wheels .
+	npm --prefix web run build
 
 experiments:
 	$(PYTHON) -m experiments.run_all

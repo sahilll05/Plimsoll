@@ -6,7 +6,7 @@ Every ReleaseGate report must include a deterministic `data_hash` (`sha256:...`)
 ## Decision
 Compute `data_hash` in `core/loader.py` as follows:
 1. Select all columns of the loaded DataFrame in **lexicographically sorted column-name order**.
-2. Serialize to UTF-8 CSV bytes using `df[sorted_cols].to_csv(index=False, lineterminator="\n")` (no index column, Unix `\n` line endings).
+2. Serialize to UTF-8 CSV bytes using `df[sorted_cols].to_csv(index=False, lineterminator="\n", float_format="%.12g")` (no index column, Unix `\n` line endings, 12-significant-digit canonical floats).
 3. Hash the resulting UTF-8 byte stream with SHA-256 and format as `sha256:<hexdigest>`.
 
 ## Alternatives Considered

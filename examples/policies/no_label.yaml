@@ -1,0 +1,33 @@
+version: 1
+
+data:
+  task: binary_classification
+  positive_label: 1
+  columns:
+    id: txn_id
+    label: null
+    baseline_pred: baseline_pred
+    candidate_pred: candidate_pred
+  slice_features: auto
+  exclude_features: [txn_id]
+
+metric: accuracy
+average: binary
+
+slicing:
+  max_depth: 2
+  min_slice_support: 200
+  numeric_bins: 5
+  max_categories: 20
+
+statistics:
+  alpha: 0.05
+  bootstrap_resamples: 1000
+  random_seed: 1234
+
+rules:
+  - id: max-disagreement
+    type: disagreement_rate
+    max_rate: 0.15
+
+on_insufficient_data: warn

@@ -1,0 +1,53 @@
+version: 1
+
+data:
+  task: binary_classification
+  positive_label: 1
+  columns:
+    id: txn_id
+    label: label
+    baseline_pred: baseline_pred
+    candidate_pred: candidate_pred
+    baseline_score: baseline_score
+    candidate_score: candidate_score
+    baseline_latency_ms: baseline_latency_ms
+    candidate_latency_ms: candidate_latency_ms
+  slice_features: auto
+  exclude_features: [txn_id]
+
+metric: accuracy
+average: binary
+
+slicing:
+  max_depth: 2
+  min_slice_support: 200
+  numeric_bins: 5
+  max_categories: 20
+  discover_with_tree: false
+
+statistics:
+  alpha: 0.05
+  bootstrap_resamples: 2000
+  random_seed: 1234
+
+rules:
+  - id: overall-no-regression
+    type: overall_delta
+    min_delta: -0.005
+
+  - id: slice-regression
+    type: slice_delta
+    max_regression: 0.02
+    protected_slices:
+      - where: "region == 'APAC'"
+        max_regression: 0.01
+
+  - id: latency-abs
+    type: latency_p95
+    max_ms: 95
+
+  - id: latency-ratio
+    type: latency_p95_ratio
+    max_ratio: 1.20
+
+on_insufficient_data: fail

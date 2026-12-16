@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M5 — Website (Pyodide + Vite/React/Tailwind):**
+  - `ADR-0004` documenting pinned Pyodide `v0.27.5` (SRI-verified `pyodide.mjs`), zero-PyPI wheel loading via same-origin `fetch` + `zipfile`, strict CSP, and browser cell/size limits.
+  - Core documentation pages (`docs/architecture.md`, `docs/policy-reference.md`, `docs/limitations.md`) and `docs/learning/M5.md`.
+  - Static web app (`web/`) using Vite + React + TypeScript + Tailwind CSS, Service Worker offline cache (`sw.js`), and Pyodide Web Worker (`pyodide.worker.ts`) running the identical `releasegate` wheel client-side.
+  - Interactive Run Check view (drag-and-drop CSV, 50-row preview, column-mapping wizard, live-validated policy editor, presets, 100 MB / 2M cell guard), Report view (verdict banner, SVG forest plot, sortable/filterable slice table, slice detail drawer with parent drilldown, JSON/MD/HTML export + Copy PR Comment), Examples view, and Docs view.
+  - Vitest unit tests, Playwright smoke/privacy e2e test (`smoke.spec.ts` asserting `Verdict: FAIL`, export, and zero data egress), `.github/workflows/pages.yml`, and `npm` Dependabot config.
 - **M4 — CLI, Action & validation:**
   - Typer/Rich CLI (`cli/main.py`) with `check`, `validate-policy`, `inspect`, `demo`, and `--version`, mapping verdicts and errors to deterministic exit codes `0/1/2/3/4` (`tests/integration/test_cli.py`).
   - GitHub Action (`action.yml`, `# REVIEW-REQUIRED`), idempotent PR comment upsert helper (`integrations/github.py` + `tests/integration/test_github_upsert.py`), and `.github/workflows/action-test.yml` verifying PASS and FAIL flows via `uses: ./`.

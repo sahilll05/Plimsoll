@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M4 — CLI, Action & validation (awaiting owner review of `action.yml`):**
+  - Typer/Rich CLI (`cli/main.py`) with `check`, `validate-policy`, `inspect`, `demo`, and `--version`, mapping verdicts and errors to deterministic exit codes `0/1/2/3/4` (`tests/integration/test_cli.py`).
+  - GitHub Action (`action.yml`, `# REVIEW-REQUIRED`), idempotent PR comment upsert helper (`integrations/github.py` + `tests/integration/test_github_upsert.py`), and `.github/workflows/action-test.yml` verifying PASS and FAIL flows via `uses: ./`.
+  - Validation experiments (`experiments/detection_recall.py`, `experiments/null_false_positive.py`, `experiments/baseline_comparison.py`, `experiments/run_all.py`) with committed results under `experiments/results/`, nightly `.github/workflows/validation.yml`, and `docs/learning/M4.md`.
 - **M3 — Policy & reports:**
   - `core/policy.py` (`# REVIEW-REQUIRED`): `classify_slice`, `evaluate_rules` (`overall_delta`, `slice_delta` with protected slices, `latency_p95`, `latency_p95_ratio`, `disagreement_rate`), `decide_verdict`, and no-label `WARN` ceiling (93% coverage).
   - `core/report.py` and public `releasegate.run_check`: end-to-end deterministic pipeline, PR-comment Markdown renderer (`<!-- releasegate-report -->`, < 60k chars, escaped), and self-contained offline HTML renderer with SVG forest plot, sortable slice table, and XSS-safe rendering (94% coverage).

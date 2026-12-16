@@ -1,26 +1,22 @@
 # Progress
 
-## Current milestone: M2 — Stats & slicing
-Status: awaiting review
+## Current milestone: M3 — Policy & reports
+Status: in progress
 
 ## Done
 - [x] M0 Scaffold — tagged `m0-scaffold` (`c66b8ef`)
 - [x] M1 Data & metrics — tagged `m1-data-metrics` (`14b338d`)
-- [x] Write `docs/statistics.md` and test-first stats suite (`tests/unit/test_stats.py`, `tests/property/test_stats_properties.py`)
-- [x] Implement `core/stats.py` (`# REVIEW-REQUIRED`) — commit `3f90d1b` (merged `3f554e3`)
-- [x] Write test-first slicing, security, and property tests (`tests/unit/test_slicing.py`, `tests/property/test_slicing_properties.py`)
-- [x] Implement `core/slicing.py` (`# REVIEW-REQUIRED`) — commit `4598eca` (merged `de1bf81`)
-- [x] Add `docs/learning/M2.md` and update `CHANGELOG.md`
+- [x] M2 Stats & slicing — tagged `m2-stats-slicing` (owner confirmed green CI and move to M3; `core/stats.py` and `core/slicing.py` verified)
 
 ## In progress
-- [ ] Tag `m2-stats-slicing` after owner confirms or waives review of `REVIEW-REQUIRED` files
+- [ ] Implement `core/policy.py` (`# REVIEW-REQUIRED`, test-first)
+- [ ] Implement `core/report.py`, `run_check` pipeline, Markdown/HTML renderers, and golden test
 
 ## Awaiting owner review
-- `src/releasegate/core/stats.py` (since `3f90d1b` — verify against `docs/statistics.md`)
-- `src/releasegate/core/slicing.py` (since `4598eca` — verify against `docs/statistics.md` and `PROJECT_DETAIL §9.3`)
+- None from M2 (`core/policy.py` will be flagged when written in M3)
 
 ## Open questions / blockers
-- Awaiting owner confirmation/waiver for M2 `REVIEW-REQUIRED` files before tagging `m2-stats-slicing` and starting M3 (per `RULES.md §9.3`).
+- None
 
 ## Decisions log
 - ADR-0001: License, packaging layout, and dependency lockfile strategy

@@ -8,7 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
-- **M2 — Stats & slicing (awaiting owner review):**
+- **M2 — Stats & slicing:**
   - Statistical methodology specification (`docs/statistics.md`).
   - `core/stats.py` (`# REVIEW-REQUIRED`): exact one-sided McNemar test, vectorized paired bootstrap delta & CIs, deterministic per-slice seeding, Benjamini–Hochberg FDR, Wilson intervals, and latency p95 CIs (98% coverage; Hypothesis property tests & statsmodels reference tests).
   - `core/slicing.py` (`# REVIEW-REQUIRED`): automatic depth-1/depth-2 slice generation with categorical `__other__`/`__missing__` grouping, numeric quantile binning, pair-count capping, protected slice merging, and injection-safe recursive-descent predicate parser (94% coverage).

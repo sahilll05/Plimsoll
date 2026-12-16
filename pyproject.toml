@@ -57,6 +57,9 @@ dev = [
     "pandas-stubs>=2.0,<3.0",
 ]
 
+[project.scripts]
+releasegate = "releasegate.cli.main:cli_entrypoint"
+
 [project.urls]
 Homepage = "https://github.com/sahilll05/ReleaseGate"
 Repository = "https://github.com/sahilll05/ReleaseGate"
@@ -89,6 +92,7 @@ no_implicit_reexport = true
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["."]
 addopts = "--cov=releasegate --cov-report=term-missing --cov-fail-under=80"
 
 [tool.coverage.run]

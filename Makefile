@@ -23,10 +23,10 @@ test:
 	pytest
 
 demo:
-	@echo "CLI demo will be available in M4."
+	releasegate demo --out-dir ./demo
 
 build-web:
 	@echo "Web build will be available in M5."
 
 experiments:
-	@echo "Validation experiments will be available in M4."
+	$(PYTHON) experiments/run_all.py

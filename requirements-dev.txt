@@ -27,7 +27,7 @@ patsy==1.0.3
 platformdirs==4.15.1
 pluggy==1.7.0
 pre_commit==4.7.0
-pyarrow==19.0.1
+pyarrow==25.0.1
 pydantic==2.14.4
 pydantic_core==2.50.5
 Pygments==2.21.0

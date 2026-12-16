@@ -44,11 +44,11 @@ class ColumnMapping(_StrictModel):
     label: str | None = "label"
     baseline_pred: str = "baseline_pred"
     candidate_pred: str = "candidate_pred"
-    baseline_score: str | None = None
-    candidate_score: str | None = None
-    baseline_latency_ms: str | None = None
-    candidate_latency_ms: str | None = None
-    timestamp: str | None = None
+    baseline_score: str | None = "baseline_score"
+    candidate_score: str | None = "candidate_score"
+    baseline_latency_ms: str | None = "baseline_latency_ms"
+    candidate_latency_ms: str | None = "candidate_latency_ms"
+    timestamp: str | None = "timestamp"
 
 
 class DataConfig(_StrictModel):

@@ -1,0 +1,6 @@
+{
+  "n_runs_per_scenario": 10,
+  "naive_bad_candidates_caught": 0,
+  "releasegate_bad_candidates_caught": 9,
+  "releasegate_clean_candidates_passed": 10
+}

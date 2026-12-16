@@ -29,4 +29,4 @@ build-web:
 	@echo "Web build will be available in M5."
 
 experiments:
-	$(PYTHON) experiments/run_all.py
+	$(PYTHON) -m experiments.run_all

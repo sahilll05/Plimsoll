@@ -147,9 +147,8 @@ def run_null_false_positive(
             }
         )
 
-    assert (
-        bh_rate <= alpha + tolerance
-    ), f"BH false-FAIL rate {bh_rate:.4f} exceeded alpha+tol={alpha + tolerance:.4f}"
+    msg = f"BH false-FAIL rate {bh_rate:.4f} exceeded alpha+tol={alpha + tolerance:.4f}"
+    assert bh_rate <= alpha + tolerance, msg
     return summary
 
 

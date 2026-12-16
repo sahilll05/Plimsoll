@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M3 — Policy & reports (awaiting owner review of `core/policy.py`):**
+  - `core/policy.py` (`# REVIEW-REQUIRED`): `classify_slice`, `evaluate_rules` (`overall_delta`, `slice_delta` with protected slices, `latency_p95`, `latency_p95_ratio`, `disagreement_rate`), `decide_verdict`, and no-label `WARN` ceiling (93% coverage).
+  - `core/report.py` and public `releasegate.run_check`: end-to-end deterministic pipeline, PR-comment Markdown renderer (`<!-- releasegate-report -->`, < 60k chars, escaped), and self-contained offline HTML renderer with SVG forest plot, sortable slice table, and XSS-safe rendering (94% coverage).
+  - `examples/fraud_demo/` synthetic fixture + `tests/golden/test_fraud_demo_golden.py` golden report verification and `docs/learning/M3.md`.
 - **M2 — Stats & slicing:**
   - Statistical methodology specification (`docs/statistics.md`).
   - `core/stats.py` (`# REVIEW-REQUIRED`): exact one-sided McNemar test, vectorized paired bootstrap delta & CIs, deterministic per-slice seeding, Benjamini–Hochberg FDR, Wilson intervals, and latency p95 CIs (98% coverage; Hypothesis property tests & statsmodels reference tests).

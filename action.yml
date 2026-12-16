@@ -1,0 +1,117 @@
+# REVIEW-REQUIRED: owner to verify action.yml
+name: ReleaseGate Model Check
+description: Gate ML model promotion using paired statistical slice checks and YAML policies.
+
+inputs:
+  data:
+    description: Path to prediction log file (CSV or Parquet) in the workspace.
+    required: true
+  policy:
+    description: Path to ReleaseGate YAML policy file.
+    required: true
+  out-dir:
+    description: Directory where JSON, Markdown, and HTML reports are written.
+    required: false
+    default: releasegate-report
+  comment-on-pr:
+    description: Post or update a PR comment with the Markdown report.
+    required: false
+    default: "true"
+  fail-on-warn:
+    description: Fail the GitHub Action step when the verdict is WARN.
+    required: false
+    default: "false"
+  version:
+    description: ReleaseGate version to install from PyPI, or 'local' to install from action_path.
+    required: false
+    default: "0.1.0"
+
+outputs:
+  verdict:
+    description: Deterministic ReleaseGate verdict (PASS, WARN, or FAIL).
+    value: ${{ steps.run_check.outputs.verdict }}
+  report-path:
+    description: Path to the generated JSON report.
+    value: ${{ steps.run_check.outputs.report-path }}
+
+runs:
+  using: composite
+  steps:
+    - name: Set up Python
+      uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6.3.0
+      with:
+        python-version: "3.11"
+
+    - name: Install ReleaseGate
+      shell: bash
+      run: |
+        python -m pip install --upgrade pip
+        if [ "${{ inputs.version }}" = "local" ]; then
+          python -m pip install "${{ github.action_path }}[cli]"
+        else
+          python -m pip install "releasegate[cli]==${{ inputs.version }}"
+        fi
+
+    - name: Run ReleaseGate check
+      id: run_check
+      shell: bash
+      run: |
+        set +e
+        EXTRA_FLAGS=""
+        if [ "${{ inputs.fail-on-warn }}" = "true" ]; then
+          EXTRA_FLAGS="--fail-on-warn"
+        fi
+        releasegate check \
+          --data "${{ inputs.data }}" \
+          --policy "${{ inputs.policy }}" \
+          --out-dir "${{ inputs.out-dir }}" \
+          --format json,md,html \
+          $EXTRA_FLAGS
+        EXIT_CODE=$?
+        set -e
+
+        REPORT_JSON="${{ inputs.out-dir }}/report.json"
+        if [ -f "$REPORT_JSON" ]; then
+          VERDICT=$(python -c "import json, sys; print(json.load(open(sys.argv[1], encoding='utf-8'))['verdict'])" "$REPORT_JSON")
+        else
+          VERDICT="ERROR"
+        fi
+        echo "verdict=$VERDICT" >> "$GITHUB_OUTPUT"
+        echo "report-path=$REPORT_JSON" >> "$GITHUB_OUTPUT"
+        echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
+
+    - name: Upload ReleaseGate report artifacts
+      if: always()
+      uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+      with:
+        name: releasegate-report-${{ github.run_id }}-${{ github.run_attempt }}
+        path: ${{ inputs.out-dir }}
+        if-no-files-found: ignore
+
+    - name: Upsert PR comment
+      if: >-
+        github.event_name == 'pull_request' &&
+        inputs.comment-on-pr == 'true' &&
+        hashFiles(format('{0}/report.md', inputs.out-dir)) != ''
+      shell: bash
+      env:
+        GITHUB_TOKEN: ${{ github.token }}
+        PR_NUMBER: ${{ github.event.pull_request.number }}
+      run: |
+        python -m releasegate.integrations.github \
+          --repo "${{ github.repository }}" \
+          --pr "$PR_NUMBER" \
+          --report-md "${{ inputs.out-dir }}/report.md"
+
+    - name: Enforce ReleaseGate exit status
+      shell: bash
+      run: |
+        CODE="${{ steps.run_check.outputs.exit_code }}"
+        if [ "$CODE" = "0" ]; then
+          exit 0
+        elif [ "$CODE" = "2" ] && [ "${{ inputs.fail-on-warn }}" != "true" ]; then
+          echo "ReleaseGate returned WARN (not failing because fail-on-warn is false)."
+          exit 0
+        else
+          exit "$CODE"
+        fi

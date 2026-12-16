@@ -1,0 +1,18 @@
+{
+  "seed": 1234,
+  "rows": 8000,
+  "realized_overall_baseline_accuracy": 0.9064,
+  "realized_overall_candidate_accuracy": 0.9161,
+  "injected_slices": [
+    {
+      "definition": "region == 'APAC' AND amount > 500",
+      "injected_effect": -0.06,
+      "support": 393,
+      "target_candidate_accuracy": 0.8500000000000001,
+      "realized_baseline_accuracy": 0.8957,
+      "realized_candidate_accuracy": 0.8372,
+      "realized_delta": -0.0585
+    }
+  ],
+  "expected_verdict": "FAIL"
+}

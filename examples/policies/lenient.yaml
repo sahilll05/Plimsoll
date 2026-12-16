@@ -1,0 +1,37 @@
+version: 1
+
+data:
+  task: binary_classification
+  positive_label: 1
+  columns:
+    id: txn_id
+    label: label
+    baseline_pred: baseline_pred
+    candidate_pred: candidate_pred
+  slice_features: auto
+  exclude_features: [txn_id]
+
+metric: accuracy
+average: binary
+
+slicing:
+  max_depth: 2
+  min_slice_support: 300
+  numeric_bins: 5
+  max_categories: 20
+
+statistics:
+  alpha: 0.05
+  bootstrap_resamples: 1000
+  random_seed: 1234
+
+rules:
+  - id: overall-no-regression
+    type: overall_delta
+    min_delta: -0.02
+
+  - id: slice-regression
+    type: slice_delta
+    max_regression: 0.05
+
+on_insufficient_data: warn

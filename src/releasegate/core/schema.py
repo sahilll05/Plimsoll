@@ -323,6 +323,18 @@ class Report(_StrictModel):
         """Serialize the report to canonical deterministic JSON."""
         return self.model_dump_json(indent=indent)
 
+    def to_markdown(self) -> str:
+        """Render the report as PR-comment Markdown."""
+        from releasegate.core.report import render_markdown
+
+        return render_markdown(self)
+
+    def to_html(self) -> str:
+        """Render the report as a standalone offline HTML document."""
+        from releasegate.core.report import render_html
+
+        return render_html(self)
+
 
 def compute_policy_hash(policy: Policy) -> str:
     """Compute a deterministic SHA-256 hash of the effective policy."""

@@ -8,6 +8,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- **M2 — Stats & slicing (awaiting owner review):**
+  - Statistical methodology specification (`docs/statistics.md`).
+  - `core/stats.py` (`# REVIEW-REQUIRED`): exact one-sided McNemar test, vectorized paired bootstrap delta & CIs, deterministic per-slice seeding, Benjamini–Hochberg FDR, Wilson intervals, and latency p95 CIs (98% coverage; Hypothesis property tests & statsmodels reference tests).
+  - `core/slicing.py` (`# REVIEW-REQUIRED`): automatic depth-1/depth-2 slice generation with categorical `__other__`/`__missing__` grouping, numeric quantile binning, pair-count capping, protected slice merging, and injection-safe recursive-descent predicate parser (94% coverage).
+  - `docs/learning/M2.md`.
 - **M1 — Data & metrics:**
   - Strict Pydantic v2 policy, dataset metadata, and canonical v1 report schemas (`core/schema.py`) + `ADR-0003` canonical data hashing.
   - Dataset loader (`core/loader.py`) supporting CSV, CSV bytes, DataFrames, and Parquet (with `cli` extra), enforcing all 10 validation rules from `PROJECT_DETAIL §6.2`.

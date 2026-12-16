@@ -1,25 +1,26 @@
 # Progress
 
-## Current milestone: M1 — Data & metrics
-Status: done
+## Current milestone: M2 — Stats & slicing
+Status: awaiting review
 
 ## Done
 - [x] M0 Scaffold — tagged `m0-scaffold` (`c66b8ef`)
-- [x] Implement strict Pydantic schemas (`core/schema.py`) and ADR-0003 — commit `f1ee63b` (merged `7e166f4`)
-- [x] Implement dataset loader & §6.2 validation rules (`core/loader.py`) — commit `572096a` (merged `bd9d594`)
-- [x] Fix default optional column names in `ColumnMapping` — commit `faf728f`
-- [x] Implement metrics & direction normalization (`core/metrics.py`) — commit `b5ead5d` (merged `7618602`)
-- [x] Add synthetic failure-injection generator & example policies (`examples/`) — commit `71ff57f` (merged `4e54e25`)
-- [x] Add `docs/learning/M1.md`, update `CHANGELOG.md`, and tag `m1-data-metrics`
+- [x] M1 Data & metrics — tagged `m1-data-metrics` (`14b338d`)
+- [x] Write `docs/statistics.md` and test-first stats suite (`tests/unit/test_stats.py`, `tests/property/test_stats_properties.py`)
+- [x] Implement `core/stats.py` (`# REVIEW-REQUIRED`) — commit `3f90d1b` (merged `3f554e3`)
+- [x] Write test-first slicing, security, and property tests (`tests/unit/test_slicing.py`, `tests/property/test_slicing_properties.py`)
+- [x] Implement `core/slicing.py` (`# REVIEW-REQUIRED`) — commit `4598eca` (merged `de1bf81`)
+- [x] Add `docs/learning/M2.md` and update `CHANGELOG.md`
 
 ## In progress
-- [ ] Ready for M2 — Stats & slicing (`core/stats.py`, `core/slicing.py`, `docs/statistics.md`)
+- [ ] Tag `m2-stats-slicing` after owner confirms or waives review of `REVIEW-REQUIRED` files
 
 ## Awaiting owner review
-- None in M1 (`core/stats.py`, `core/policy.py`, `core/slicing.py`, and `action.yml` will be added in M2–M4)
+- `src/releasegate/core/stats.py` (since `3f90d1b` — verify against `docs/statistics.md`)
+- `src/releasegate/core/slicing.py` (since `4598eca` — verify against `docs/statistics.md` and `PROJECT_DETAIL §9.3`)
 
 ## Open questions / blockers
-- Local Windows environment has Embarcadero `make.exe` on `PATH` instead of GNU Make; CI uses GNU commands on Ubuntu and local verification runs the exact underlying commands directly via `.venv`.
+- Awaiting owner confirmation/waiver for M2 `REVIEW-REQUIRED` files before tagging `m2-stats-slicing` and starting M3 (per `RULES.md §9.3`).
 
 ## Decisions log
 - ADR-0001: License, packaging layout, and dependency lockfile strategy

@@ -115,9 +115,38 @@ def generate_synthetic_data(
             }
         )
 
-    # Introduce paired correlation: candidate matches baseline on non-disagreeing rows
-    # with independent flip noise calibrated to reach cand_prob.
-    cand_correct = rng.random(cfg.rows) < cand_prob
+    # Paired correlation: start from baseline correctness and apply targeted flips
+    # so models share row-level difficulty rather than independent coin flips.
+    cand_correct = base_correct.copy()
+    improve_mask = cand_prob > cfg.base_accuracy
+    if np.any(improve_mask):
+        gain_prob = np.clip(
+            (cand_prob[improve_mask] - cfg.base_accuracy) / max(1e-6, 1.0 - cfg.base_accuracy),
+            0.0,
+            1.0,
+        )
+        flip_to_right = (~base_correct[improve_mask]) & (
+            rng.random(int(np.sum(improve_mask))) < gain_prob
+        )
+        idx_imp = np.flatnonzero(improve_mask)[flip_to_right]
+        cand_correct[idx_imp] = True
+
+    regress_mask = cand_prob < cfg.base_accuracy
+    if np.any(regress_mask):
+        drop_prob = np.clip(
+            (cfg.base_accuracy - cand_prob[regress_mask]) / max(1e-6, cfg.base_accuracy),
+            0.0,
+            1.0,
+        )
+        flip_to_wrong = base_correct[regress_mask] & (
+            rng.random(int(np.sum(regress_mask))) < drop_prob
+        )
+        idx_reg = np.flatnonzero(regress_mask)[flip_to_wrong]
+        cand_correct[idx_reg] = False
+
+    # Small symmetric paired disagreement noise
+    noise_flip = rng.random(cfg.rows) < (cfg.noise * 0.25)
+    cand_correct[noise_flip] = ~cand_correct[noise_flip]
 
     baseline_pred = np.where(base_correct, y_true, 1 - y_true)
     candidate_pred = np.where(cand_correct, y_true, 1 - y_true)

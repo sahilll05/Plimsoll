@@ -1,0 +1,5872 @@
+{
+  "report_version": 1,
+  "verdict": "FAIL",
+  "summary": "FAIL: 1 rule(s) failed (slice-regression)",
+  "overall": {
+    "metric": "accuracy",
+    "baseline": 0.906375,
+    "candidate": 0.916125,
+    "delta": 0.009749999999999925,
+    "ci95": [
+      0.006871875,
+      0.013125
+    ],
+    "n": 8000,
+    "confusion_counts": {
+      "baseline_tp": 1833,
+      "baseline_fp": 566,
+      "baseline_tn": 5418,
+      "baseline_fn": 183,
+      "candidate_tp": 1848,
+      "candidate_fp": 503,
+      "candidate_tn": 5481,
+      "candidate_fn": 168
+    },
+    "disagreement_rate": 0.02175
+  },
+  "rules": [
+    {
+      "id": "overall-no-regression",
+      "type": "overall_delta",
+      "status": "pass",
+      "message": "Overall accuracy delta +0.0097 >= -0.0050.",
+      "evidence_slices": [],
+      "observed": 0.009749999999999925,
+      "threshold": -0.005
+    },
+    {
+      "id": "slice-regression",
+      "type": "slice_delta",
+      "status": "fail",
+      "message": "Slice amount in (422.055, 6491.02] AND region == 'APAC' regressed by 0.0389 (limit 0.0200, adjusted p=0.01305); 1 significant regressing slice(s).",
+      "evidence_slices": [
+        "s_008af5ef2864"
+      ],
+      "observed": -0.03891050583657585,
+      "threshold": -0.02
+    },
+    {
+      "id": "latency-abs",
+      "type": "latency_p95",
+      "status": "pass",
+      "message": "Candidate p95 latency 80.74 ms <= 95.00 ms.",
+      "evidence_slices": [],
+      "observed": 80.74,
+      "threshold": 95.0
+    },
+    {
+      "id": "latency-ratio",
+      "type": "latency_p95_ratio",
+      "status": "pass",
+      "message": "Candidate/baseline p95 latency ratio 1.070 <= 1.250.",
+      "evidence_slices": [],
+      "observed": 1.069545635183468,
+      "threshold": 1.25
+    }
+  ],
+  "slices": [
+    {
+      "id": "s_008af5ef2864",
+      "definition": "amount in (422.055, 6491.02] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 514,
+      "baseline": 0.9007782101167315,
+      "candidate": 0.8618677042801557,
+      "delta": -0.03891050583657585,
+      "ci95": [
+        -0.058365758754863814,
+        -0.019455252918287938
+      ],
+      "p_raw": 8.999556303024292e-05,
+      "p_adjusted": 0.013049356639385223,
+      "test": "mcnemar_exact",
+      "b": 24,
+      "c": 4,
+      "classification": "regression",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3f292430fda9",
+      "definition": "account_age_days in (995, 1486] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 498,
+      "baseline": 0.9136546184738956,
+      "candidate": 0.8955823293172691,
+      "delta": -0.01807228915662651,
+      "ci95": [
+        -0.03017068273092369,
+        -0.007981927710843419
+      ],
+      "p_raw": 0.005859375,
+      "p_adjusted": 0.4248046875,
+      "test": "mcnemar_exact",
+      "b": 10,
+      "c": 1,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b41717ce00f7",
+      "definition": "account_age_days in (489, 995] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 491,
+      "baseline": 0.9022403258655805,
+      "candidate": 0.8879837067209776,
+      "delta": -0.014256619144602856,
+      "ci95": [
+        -0.026476578411405296,
+        -0.004073319755600814
+      ],
+      "p_raw": 0.01953125,
+      "p_adjusted": 0.9440104166666667,
+      "test": "mcnemar_exact",
+      "b": 8,
+      "c": 1,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_94172058372f",
+      "definition": "account_age_days in (995, 1486] AND amount in (422.055, 6491.02]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_f27ec7e980f8"
+      ],
+      "n": 522,
+      "baseline": 0.9061302681992337,
+      "candidate": 0.896551724137931,
+      "delta": -0.009578544061302652,
+      "ci95": [
+        -0.022988505747126436,
+        0.0038314176245210726
+      ],
+      "p_raw": 0.1334228515625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 9,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_0ce307a94a6e",
+      "definition": "region == 'APAC' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_edcf7b5d49c0",
+        "s_db23c979fe75"
+      ],
+      "n": 315,
+      "baseline": 0.9015873015873016,
+      "candidate": 0.8920634920634921,
+      "delta": -0.00952380952380949,
+      "ci95": [
+        -0.025396825396825397,
+        0.006349206349206349
+      ],
+      "p_raw": 0.2265625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 2,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d88d2a23ae43",
+      "definition": "device == 'mobile' AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 1015,
+      "baseline": 0.9152709359605912,
+      "candidate": 0.9083743842364532,
+      "delta": -0.006896551724137945,
+      "ci95": [
+        -0.016748768472906402,
+        0.003940886699507389
+      ],
+      "p_raw": 0.12389428168535233,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 17,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3c1cf4d8c5fe",
+      "definition": "amount in (422.055, 6491.02] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_db23c979fe75"
+      ],
+      "n": 297,
+      "baseline": 0.9393939393939394,
+      "candidate": 0.9326599326599326,
+      "delta": -0.006734006734006814,
+      "ci95": [
+        -0.02356902356902357,
+        0.010101010101010102
+      ],
+      "p_raw": 0.36328125,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 3,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b76a3e7bb8a9",
+      "definition": "account_age_days in (995, 1486] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_c5d0c1533b42"
+      ],
+      "n": 989,
+      "baseline": 0.916076845298281,
+      "candidate": 0.910010111223458,
+      "delta": -0.006066734074823055,
+      "ci95": [
+        -0.01314459049544995,
+        0.0
+      ],
+      "p_raw": 0.072998046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 9,
+      "c": 3,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_5f567ed499a0",
+      "definition": "amount in (422.055, 6491.02] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_c5d0c1533b42"
+      ],
+      "n": 983,
+      "baseline": 0.9064089521871821,
+      "candidate": 0.9033570701932858,
+      "delta": -0.003051881993896277,
+      "ci95": [
+        -0.013224821973550356,
+        0.007121057985757884
+      ],
+      "p_raw": 0.34501898288726807,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 14,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_edcf7b5d49c0",
+      "definition": "region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 1991,
+      "baseline": 0.9075841285786037,
+      "candidate": 0.904570567553993,
+      "delta": -0.0030135610246107003,
+      "ci95": [
+        -0.009542943244600702,
+        0.0035158211953792064
+      ],
+      "p_raw": 0.23994383084916393,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 28,
+      "c": 22,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": true
+    },
+    {
+      "id": "s_ef8b06a69d41",
+      "definition": "region == 'APAC' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_edcf7b5d49c0",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1183,
+      "baseline": 0.9163144547759933,
+      "candidate": 0.9137785291631445,
+      "delta": -0.002535925612848766,
+      "ci95": [
+        -0.011834319526627219,
+        0.006762468300929839
+      ],
+      "p_raw": 0.3641662404406816,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 18,
+      "c": 15,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_e1057350d64e",
+      "definition": "account_age_days in (489, 995] AND amount in (422.055, 6491.02]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_f27ec7e980f8"
+      ],
+      "n": 501,
+      "baseline": 0.9201596806387226,
+      "candidate": 0.9181636726546906,
+      "delta": -0.001996007984031989,
+      "ci95": [
+        -0.015968063872255488,
+        0.011976047904191617
+      ],
+      "p_raw": 0.5,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fe5a04db48b1",
+      "definition": "account_age_days in (489, 995] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_c5d0c1533b42"
+      ],
+      "n": 1015,
+      "baseline": 0.9251231527093596,
+      "candidate": 0.9241379310344827,
+      "delta": -0.0009852216748769127,
+      "ci95": [
+        -0.006896551724137931,
+        0.005911330049261084
+      ],
+      "p_raw": 0.5,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_557210eed27f",
+      "definition": "account_age_days in (995, 1486] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1227,
+      "baseline": 0.9136104319478403,
+      "candidate": 0.9136104319478403,
+      "delta": 0.0,
+      "ci95": [
+        -0.007334963325183374,
+        0.008149959250203748
+      ],
+      "p_raw": 0.577490508556366,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 13,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7fcd5069ee83",
+      "definition": "account_age_days in (0.999, 489] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_db23c979fe75"
+      ],
+      "n": 254,
+      "baseline": 0.9094488188976378,
+      "candidate": 0.9094488188976378,
+      "delta": 0.0,
+      "ci95": [
+        -0.01968503937007874,
+        0.01968503937007874
+      ],
+      "p_raw": 0.65625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 3,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_95ae0c01a9b0",
+      "definition": "amount in (221.865, 422.055] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_12171b7b6398"
+      ],
+      "n": 211,
+      "baseline": 0.8909952606635071,
+      "candidate": 0.8909952606635071,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 0,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_973e472384e4",
+      "definition": "region == 'APAC' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_edcf7b5d49c0",
+        "s_bb4902862720"
+      ],
+      "n": 493,
+      "baseline": 0.8904665314401623,
+      "candidate": 0.8904665314401623,
+      "delta": 0.0,
+      "ci95": [
+        -0.014198782961460446,
+        0.012170385395537525
+      ],
+      "p_raw": 0.623046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b06e8ff63d14",
+      "definition": "device == 'api' AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 285,
+      "baseline": 0.9017543859649123,
+      "candidate": 0.9017543859649123,
+      "delta": 0.0,
+      "ci95": [
+        -0.014035087719298246,
+        0.014035087719298246
+      ],
+      "p_raw": 0.6875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 2,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_c6ca00ca6bd2",
+      "definition": "device == 'mobile' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_bb4902862720"
+      ],
+      "n": 974,
+      "baseline": 0.9106776180698152,
+      "candidate": 0.9106776180698152,
+      "delta": 0.0,
+      "ci95": [
+        -0.006160164271047228,
+        0.007186858316221766
+      ],
+      "p_raw": 0.61279296875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_da571d710a7a",
+      "definition": "account_age_days in (995, 1486] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_12171b7b6398"
+      ],
+      "n": 208,
+      "baseline": 0.9230769230769231,
+      "candidate": 0.9230769230769231,
+      "delta": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 0,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3125305bae74",
+      "definition": "device == 'desktop' AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 691,
+      "baseline": 0.8986975397973951,
+      "candidate": 0.9001447178002895,
+      "delta": 0.0014471780028944004,
+      "ci95": [
+        -0.011577424023154847,
+        0.01306078147612153
+      ],
+      "p_raw": 0.6761970520019531,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 9,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_f27ec7e980f8",
+      "definition": "amount in (422.055, 6491.02]",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2000,
+      "baseline": 0.903,
+      "candidate": 0.9045,
+      "delta": 0.0014999999999999458,
+      "ci95": [
+        -0.0055,
+        0.008012499999999988
+      ],
+      "p_raw": 0.7049733341116823,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 26,
+      "c": 29,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_250231facb2d",
+      "definition": "account_age_days in (995, 1486]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2000,
+      "baseline": 0.912,
+      "candidate": 0.914,
+      "delta": 0.0020000000000000018,
+      "ci95": [
+        -0.004,
+        0.008
+      ],
+      "p_raw": 0.7852047460783069,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 18,
+      "c": 22,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4677e15409f3",
+      "definition": "account_age_days in (0.999, 489] AND amount in (422.055, 6491.02]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_f27ec7e980f8"
+      ],
+      "n": 494,
+      "baseline": 0.8927125506072875,
+      "candidate": 0.8947368421052632,
+      "delta": 0.002024291497975672,
+      "ci95": [
+        -0.01417004048582996,
+        0.018218623481781375
+      ],
+      "p_raw": 0.696380615234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_172f59a4ade8",
+      "definition": "account_age_days in (995, 1486] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_bb4902862720"
+      ],
+      "n": 476,
+      "baseline": 0.9222689075630253,
+      "candidate": 0.9243697478991597,
+      "delta": 0.0021008403361344463,
+      "ci95": [
+        -0.008403361344537815,
+        0.012605042016806723
+      ],
+      "p_raw": 0.7734375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7467d9b8a667",
+      "definition": "amount in (422.055, 6491.02] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1220,
+      "baseline": 0.9049180327868852,
+      "candidate": 0.9073770491803279,
+      "delta": 0.0024590163934427034,
+      "ci95": [
+        -0.00819672131147541,
+        0.013114754098360656
+      ],
+      "p_raw": 0.7388013097515794,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 18,
+      "c": 21,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_c98fe179b363",
+      "definition": "amount in (221.865, 422.055] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_c5d0c1533b42"
+      ],
+      "n": 1043,
+      "baseline": 0.9079578139980825,
+      "candidate": 0.9108341323106424,
+      "delta": 0.0028763183125598557,
+      "ci95": [
+        -0.003835091083413231,
+        0.010546500479386385
+      ],
+      "p_raw": 0.84912109375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_9ec0c6cf5d0b",
+      "definition": "account_age_days in (489, 995] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1192,
+      "baseline": 0.9186241610738255,
+      "candidate": 0.9219798657718121,
+      "delta": 0.003355704697986628,
+      "ci95": [
+        -0.0041946308724832215,
+        0.010906040268456376
+      ],
+      "p_raw": 0.8568606376647949,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 9,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_02d29411af6b",
+      "definition": "account_age_days in (995, 1486] AND amount in (4.479, 116.77]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_8158738c6eb4"
+      ],
+      "n": 517,
+      "baseline": 0.9110251450676983,
+      "candidate": 0.9148936170212766,
+      "delta": 0.003868471953578312,
+      "ci95": [
+        -0.007736943907156673,
+        0.015473887814313346
+      ],
+      "p_raw": 0.828125,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_863963aaa761",
+      "definition": "amount in (422.055, 6491.02] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 728,
+      "baseline": 0.896978021978022,
+      "candidate": 0.9010989010989011,
+      "delta": 0.004120879120879106,
+      "ci95": [
+        -0.009615384615384616,
+        0.016483516483516484
+      ],
+      "p_raw": 0.7975635528564453,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 10,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_5b09d152b67d",
+      "definition": "amount in (422.055, 6491.02] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_bb4902862720"
+      ],
+      "n": 483,
+      "baseline": 0.8757763975155279,
+      "candidate": 0.8799171842650103,
+      "delta": 0.0041407867494823725,
+      "ci95": [
+        -0.006211180124223602,
+        0.016563146997929608
+      ],
+      "p_raw": 0.85546875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d3cb3f92b730",
+      "definition": "amount in (221.865, 422.055] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 481,
+      "baseline": 0.9043659043659044,
+      "candidate": 0.9085239085239085,
+      "delta": 0.004158004158004158,
+      "ci95": [
+        -0.006237006237006237,
+        0.014553014553014554
+      ],
+      "p_raw": 0.890625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_59ec52108377",
+      "definition": "region == 'LATAM' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_12171b7b6398",
+        "s_bb4902862720"
+      ],
+      "n": 201,
+      "baseline": 0.9402985074626866,
+      "candidate": 0.945273631840796,
+      "delta": 0.00497512437810943,
+      "ci95": [
+        0.0,
+        0.014925373134328358
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 1,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_c5d0c1533b42",
+      "definition": "device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 4043,
+      "baseline": 0.9089784813257482,
+      "candidate": 0.914172644076181,
+      "delta": 0.005194162750432829,
+      "ci95": [
+        0.0012367054167697256,
+        0.009151620084095969
+      ],
+      "p_raw": 0.9957227307486533,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 25,
+      "c": 46,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_45eeb4a376f4",
+      "definition": "account_age_days in (1486, 1999] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_12171b7b6398"
+      ],
+      "n": 188,
+      "baseline": 0.9095744680851063,
+      "candidate": 0.9148936170212766,
+      "delta": 0.005319148936170248,
+      "ci95": [
+        0.0,
+        0.015957446808510637
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 1,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_85f107ccd732",
+      "definition": "account_age_days in (995, 1486] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 717,
+      "baseline": 0.9149232914923291,
+      "candidate": 0.9205020920502092,
+      "delta": 0.00557880055788007,
+      "ci95": [
+        -0.00697350069735007,
+        0.01813110181311018
+      ],
+      "p_raw": 0.8684120178222656,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 8,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_87189c50d242",
+      "definition": "amount in (4.479, 116.77] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_bb4902862720"
+      ],
+      "n": 520,
+      "baseline": 0.9384615384615385,
+      "candidate": 0.9442307692307692,
+      "delta": 0.005769230769230749,
+      "ci95": [
+        -0.0038461538461538464,
+        0.01730769230769231
+      ],
+      "p_raw": 0.91015625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_e14b7eb32337",
+      "definition": "account_age_days in (1486, 1999] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_bb4902862720"
+      ],
+      "n": 511,
+      "baseline": 0.9041095890410958,
+      "candidate": 0.9099804305283757,
+      "delta": 0.005870841487279899,
+      "ci95": [
+        -0.003913894324853229,
+        0.015655577299412915
+      ],
+      "p_raw": 0.9375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_79454848c088",
+      "definition": "account_age_days in (995, 1486] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_6f7229ff2f84"
+      ],
+      "n": 675,
+      "baseline": 0.8948148148148148,
+      "candidate": 0.9007407407407407,
+      "delta": 0.00592592592592589,
+      "ci95": [
+        -0.005925925925925926,
+        0.017777777777777778
+      ],
+      "p_raw": 0.8684120178222656,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 8,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_a8d029d7198f",
+      "definition": "account_age_days in (1486, 1999] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 483,
+      "baseline": 0.9254658385093167,
+      "candidate": 0.9316770186335404,
+      "delta": 0.006211180124223614,
+      "ci95": [
+        -0.006211180124223602,
+        0.018633540372670808
+      ],
+      "p_raw": 0.91015625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_8c7b858e2b46",
+      "definition": "account_age_days in (995, 1486] AND amount in (221.865, 422.055]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_41ff6244a151"
+      ],
+      "n": 469,
+      "baseline": 0.8997867803837953,
+      "candidate": 0.906183368869936,
+      "delta": 0.006396588486140664,
+      "ci95": [
+        -0.006396588486140725,
+        0.021321961620469083
+      ],
+      "p_raw": 0.88671875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4284304a853f",
+      "definition": "device == 'mobile' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_db23c979fe75"
+      ],
+      "n": 608,
+      "baseline": 0.9177631578947368,
+      "candidate": 0.9243421052631579,
+      "delta": 0.006578947368421018,
+      "ci95": [
+        -0.003289473684210526,
+        0.018092105263157895
+      ],
+      "p_raw": 0.927001953125,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d17c9cb6c8e6",
+      "definition": "device == 'mobile' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 2461,
+      "baseline": 0.9061357171881349,
+      "candidate": 0.9130434782608695,
+      "delta": 0.006907761072734608,
+      "ci95": [
+        0.001219016659894352,
+        0.01259650548557497
+      ],
+      "p_raw": 0.9960286367452582,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 15,
+      "c": 32,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d32638219e0d",
+      "definition": "account_age_days in (489, 995]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2003,
+      "baseline": 0.9151273090364453,
+      "candidate": 0.9221168247628557,
+      "delta": 0.006989515726410378,
+      "ci95": [
+        0.000998502246630055,
+        0.01249375936095855
+      ],
+      "p_raw": 0.9930735173693392,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 12,
+      "c": 26,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d30a2f2ce08f",
+      "definition": "amount in (116.77, 221.865] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_c5d0c1533b42"
+      ],
+      "n": 1036,
+      "baseline": 0.915057915057915,
+      "candidate": 0.9227799227799228,
+      "delta": 0.007722007722007818,
+      "ci95": [
+        0.0009411196911196925,
+        0.015444015444015444
+      ],
+      "p_raw": 0.9935302734375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4eda823dff24",
+      "definition": "account_age_days in (489, 995] AND amount in (4.479, 116.77]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_8158738c6eb4"
+      ],
+      "n": 498,
+      "baseline": 0.9196787148594378,
+      "candidate": 0.927710843373494,
+      "delta": 0.008032128514056214,
+      "ci95": [
+        -0.002008032128514056,
+        0.018072289156626505
+      ],
+      "p_raw": 0.984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_83a7d1dec91a",
+      "definition": "account_age_days in (489, 995] AND amount in (221.865, 422.055]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_41ff6244a151"
+      ],
+      "n": 495,
+      "baseline": 0.9030303030303031,
+      "candidate": 0.9111111111111111,
+      "delta": 0.008080808080808022,
+      "ci95": [
+        -0.002070707070707068,
+        0.01818181818181818
+      ],
+      "p_raw": 0.96484375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b5bb407297c6",
+      "definition": "account_age_days in (995, 1486] AND amount in (116.77, 221.865]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_1e72329fb1d7"
+      ],
+      "n": 492,
+      "baseline": 0.9308943089430894,
+      "candidate": 0.9390243902439024,
+      "delta": 0.008130081300812941,
+      "ci95": [
+        -0.0020325203252032522,
+        0.018292682926829267
+      ],
+      "p_raw": 0.984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_287d5bcb815e",
+      "definition": "device == 'mobile' AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_fbf67c5ae876"
+      ],
+      "n": 1221,
+      "baseline": 0.9074529074529074,
+      "candidate": 0.9156429156429157,
+      "delta": 0.008190008190008258,
+      "ci95": [
+        0.002457002457002457,
+        0.014742014742014743
+      ],
+      "p_raw": 0.99908447265625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_8abcef1f5295",
+      "definition": "amount in (116.77, 221.865] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 484,
+      "baseline": 0.9235537190082644,
+      "candidate": 0.9318181818181818,
+      "delta": 0.008264462809917328,
+      "ci95": [
+        0.0,
+        0.01859504132231405
+      ],
+      "p_raw": 0.984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_bb4902862720",
+      "definition": "segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 1954,
+      "baseline": 0.9058341862845445,
+      "candidate": 0.9145342886386899,
+      "delta": 0.008700102354145423,
+      "ci95": [
+        0.0030706243602865915,
+        0.014841351074718526
+      ],
+      "p_raw": 0.9990608872612938,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 9,
+      "c": 26,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_616ad1dd8e96",
+      "definition": "amount in (4.479, 116.77] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_6f7229ff2f84"
+      ],
+      "n": 689,
+      "baseline": 0.9085631349782293,
+      "candidate": 0.9172714078374455,
+      "delta": 0.00870827285921627,
+      "ci95": [
+        -0.001451378809869376,
+        0.018904208998548586
+      ],
+      "p_raw": 0.9713134765625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_ac241bacd17e",
+      "definition": "device == 'mobile' AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_6f7229ff2f84"
+      ],
+      "n": 1397,
+      "baseline": 0.9040801717967072,
+      "candidate": 0.9133858267716536,
+      "delta": 0.009305654974946398,
+      "ci95": [
+        0.002863278453829635,
+        0.0164638511095204
+      ],
+      "p_raw": 0.9979613423347473,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 19,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_5d2ca4bced88",
+      "definition": "account_age_days in (1486, 1999] AND amount in (221.865, 422.055]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_41ff6244a151"
+      ],
+      "n": 533,
+      "baseline": 0.9080675422138836,
+      "candidate": 0.9174484052532833,
+      "delta": 0.009380863039399667,
+      "ci95": [
+        -0.001876172607879925,
+        0.020637898686679174
+      ],
+      "p_raw": 0.96728515625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b4dd4eb13d4b",
+      "definition": "amount in (221.865, 422.055] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1218,
+      "baseline": 0.9137931034482759,
+      "candidate": 0.9236453201970444,
+      "delta": 0.009852216748768461,
+      "ci95": [
+        0.0016420361247947454,
+        0.0180623973727422
+      ],
+      "p_raw": 0.9953223466873169,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 19,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_a90f3d1e5688",
+      "definition": "amount in (422.055, 6491.02] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_12171b7b6398"
+      ],
+      "n": 202,
+      "baseline": 0.9158415841584159,
+      "candidate": 0.9257425742574258,
+      "delta": 0.00990099009900991,
+      "ci95": [
+        0.0,
+        0.024752475247524754
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 2,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_db23c979fe75",
+      "definition": "segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 1191,
+      "baseline": 0.90848026868178,
+      "candidate": 0.9185558354324097,
+      "delta": 0.010075566750629705,
+      "ci95": [
+        0.0016792611251049538,
+        0.018471872376154493
+      ],
+      "p_raw": 0.9953223466873169,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 19,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3d0e6cb3caca",
+      "definition": "segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 4855,
+      "baseline": 0.9060762100926879,
+      "candidate": 0.9161688980432544,
+      "delta": 0.010092687950566503,
+      "ci95": [
+        0.0059680741503604536,
+        0.014006179196704428
+      ],
+      "p_raw": 0.9999991349978108,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 32,
+      "c": 81,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_530808e2945f",
+      "definition": "account_age_days in (995, 1486] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_db23c979fe75"
+      ],
+      "n": 297,
+      "baseline": 0.8888888888888888,
+      "candidate": 0.898989898989899,
+      "delta": 0.010101010101010166,
+      "ci95": [
+        -0.006734006734006734,
+        0.026936026936026935
+      ],
+      "p_raw": 0.9375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_bfe1b50dcfd7",
+      "definition": "region == 'EU' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_fbf67c5ae876",
+        "s_bb4902862720"
+      ],
+      "n": 592,
+      "baseline": 0.9070945945945946,
+      "candidate": 0.9172297297297297,
+      "delta": 0.010135135135135087,
+      "ci95": [
+        0.0,
+        0.02027027027027027
+      ],
+      "p_raw": 0.9892578125,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2fb878ff53da",
+      "definition": "account_age_days in (489, 995] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_bb4902862720"
+      ],
+      "n": 485,
+      "baseline": 0.9092783505154639,
+      "candidate": 0.9195876288659793,
+      "delta": 0.010309278350515427,
+      "ci95": [
+        -0.004123711340206186,
+        0.024742268041237112
+      ],
+      "p_raw": 0.96728515625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2dd10d5623f0",
+      "definition": "amount in (422.055, 6491.02] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_16c42482018e"
+      ],
+      "n": 289,
+      "baseline": 0.9065743944636678,
+      "candidate": 0.916955017301038,
+      "delta": 0.01038062283737018,
+      "ci95": [
+        -0.006920415224913495,
+        0.02768166089965398
+      ],
+      "p_raw": 0.9375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fc9055163fce",
+      "definition": "amount in (116.77, 221.865] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_bb4902862720"
+      ],
+      "n": 475,
+      "baseline": 0.9136842105263158,
+      "candidate": 0.9242105263157895,
+      "delta": 0.010526315789473717,
+      "ci95": [
+        0.0,
+        0.023157894736842106
+      ],
+      "p_raw": 0.9921875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b290cac0125d",
+      "definition": "amount in (4.479, 116.77] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 745,
+      "baseline": 0.9020134228187919,
+      "candidate": 0.912751677852349,
+      "delta": 0.010738255033557076,
+      "ci95": [
+        0.0013422818791946308,
+        0.020134228187919462
+      ],
+      "p_raw": 0.9935302734375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_01f32f63a76f",
+      "definition": "amount in (4.479, 116.77] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_db23c979fe75"
+      ],
+      "n": 279,
+      "baseline": 0.9175627240143369,
+      "candidate": 0.9283154121863799,
+      "delta": 0.010752688172043001,
+      "ci95": [
+        0.0,
+        0.025089605734767026
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 3,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_ee04541273f7",
+      "definition": "device == 'desktop' AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_12171b7b6398"
+      ],
+      "n": 277,
+      "baseline": 0.9061371841155235,
+      "candidate": 0.9169675090252708,
+      "delta": 0.010830324909747335,
+      "ci95": [
+        0.0,
+        0.02527075812274368
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 3,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_dfc666b13741",
+      "definition": "region == 'NA' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_6f7229ff2f84",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1679,
+      "baseline": 0.9070875521143538,
+      "candidate": 0.9184038117927338,
+      "delta": 0.011316259678380014,
+      "ci95": [
+        0.00357355568790947,
+        0.019058963668850508
+      ],
+      "p_raw": 0.9990430194993678,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 12,
+      "c": 31,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_41ff6244a151",
+      "definition": "amount in (221.865, 422.055]",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2000,
+      "baseline": 0.9025,
+      "candidate": 0.914,
+      "delta": 0.011500000000000066,
+      "ci95": [
+        0.0055,
+        0.018
+      ],
+      "p_raw": 0.9998764561076996,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 11,
+      "c": 34,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_bab850cc61e4",
+      "definition": "amount in (116.77, 221.865] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1216,
+      "baseline": 0.9169407894736842,
+      "candidate": 0.928453947368421,
+      "delta": 0.011513157894736836,
+      "ci95": [
+        0.004091282894736843,
+        0.019736842105263157
+      ],
+      "p_raw": 0.9992280602455139,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 19,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d4bb005e111d",
+      "definition": "amount in (116.77, 221.865] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_6f7229ff2f84"
+      ],
+      "n": 687,
+      "baseline": 0.9141193595342066,
+      "candidate": 0.925764192139738,
+      "delta": 0.011644832605531397,
+      "ci95": [
+        0.0,
+        0.023289665211062592
+      ],
+      "p_raw": 0.9893646240234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_0406df90dcc2",
+      "definition": "device == 'mobile' AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_c5d0c1533b42",
+        "s_12171b7b6398"
+      ],
+      "n": 410,
+      "baseline": 0.9146341463414634,
+      "candidate": 0.926829268292683,
+      "delta": 0.012195121951219523,
+      "ci95": [
+        0.0024390243902439024,
+        0.024390243902439025
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_22f287ea63fd",
+      "definition": "account_age_days in (1486, 1999] AND amount in (116.77, 221.865]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_1e72329fb1d7"
+      ],
+      "n": 488,
+      "baseline": 0.9118852459016393,
+      "candidate": 0.9241803278688525,
+      "delta": 0.012295081967213184,
+      "ci95": [
+        0.0020491803278688526,
+        0.02459016393442623
+      ],
+      "p_raw": 0.99609375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_12171b7b6398",
+      "definition": "region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 812,
+      "baseline": 0.9113300492610837,
+      "candidate": 0.9236453201970444,
+      "delta": 0.012315270935960632,
+      "ci95": [
+        0.0049261083743842365,
+        0.019704433497536946
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_0a4addf9880b",
+      "definition": "device == 'api' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_db23c979fe75"
+      ],
+      "n": 162,
+      "baseline": 0.9074074074074074,
+      "candidate": 0.9197530864197531,
+      "delta": 0.012345679012345623,
+      "ci95": [
+        0.0,
+        0.030864197530864196
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 2,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_e712220829a1",
+      "definition": "device == 'desktop' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1745,
+      "baseline": 0.9020057306590258,
+      "candidate": 0.9146131805157593,
+      "delta": 0.012607449856733566,
+      "ci95": [
+        0.004584527220630372,
+        0.02064469914040113
+      ],
+      "p_raw": 0.9995318885445741,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 14,
+      "c": 36,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_8f5fa90d307c",
+      "definition": "account_age_days in (1486, 1999] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_db23c979fe75"
+      ],
+      "n": 314,
+      "baseline": 0.9235668789808917,
+      "candidate": 0.9363057324840764,
+      "delta": 0.01273885350318471,
+      "ci95": [
+        -0.006369426751592357,
+        0.03184713375796178
+      ],
+      "p_raw": 0.96484375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_0e050c346edb",
+      "definition": "account_age_days in (0.999, 489] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_c5d0c1533b42"
+      ],
+      "n": 1020,
+      "baseline": 0.8960784313725491,
+      "candidate": 0.9088235294117647,
+      "delta": 0.012745098039215641,
+      "ci95": [
+        0.0029411764705882353,
+        0.022549019607843137
+      ],
+      "p_raw": 0.9970376938581467,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 20,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d1b47f6297f7",
+      "definition": "account_age_days in (489, 995] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_6f7229ff2f84"
+      ],
+      "n": 697,
+      "baseline": 0.9239598278335724,
+      "candidate": 0.9368723098995696,
+      "delta": 0.012912482065997155,
+      "ci95": [
+        0.0014347202295552368,
+        0.02582496413199426
+      ],
+      "p_raw": 0.9936370849609375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_1e72329fb1d7",
+      "definition": "amount in (116.77, 221.865]",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2000,
+      "baseline": 0.9145,
+      "candidate": 0.9275,
+      "delta": 0.013000000000000012,
+      "ci95": [
+        0.007,
+        0.019
+      ],
+      "p_raw": 0.9999978720188665,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 32,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_8158738c6eb4",
+      "definition": "amount in (4.479, 116.77]",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2000,
+      "baseline": 0.9055,
+      "candidate": 0.9185,
+      "delta": 0.013000000000000012,
+      "ci95": [
+        0.0065,
+        0.019
+      ],
+      "p_raw": 0.9999990292126313,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 31,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7502b8f507d5",
+      "definition": "account_age_days in (489, 995] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_fbf67c5ae876"
+      ],
+      "n": 614,
+      "baseline": 0.9136807817589576,
+      "candidate": 0.9267100977198697,
+      "delta": 0.013029315960912058,
+      "ci95": [
+        0.004885993485342019,
+        0.02280130293159609
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2baac8f95842",
+      "definition": "amount in (221.865, 422.055] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_db23c979fe75"
+      ],
+      "n": 306,
+      "baseline": 0.8725490196078431,
+      "candidate": 0.8856209150326797,
+      "delta": 0.013071895424836555,
+      "ci95": [
+        -0.0032679738562091504,
+        0.032679738562091505
+      ],
+      "p_raw": 0.96484375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 6,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d99fc4d2faaa",
+      "definition": "amount in (4.479, 116.77] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_fbf67c5ae876"
+      ],
+      "n": 607,
+      "baseline": 0.9110378912685337,
+      "candidate": 0.9242174629324547,
+      "delta": 0.01317957166392092,
+      "ci95": [
+        0.004942339373970346,
+        0.023064250411861616
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_ceffb6eace21",
+      "definition": "amount in (4.479, 116.77] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_c5d0c1533b42"
+      ],
+      "n": 981,
+      "baseline": 0.9062181447502549,
+      "candidate": 0.9194699286442406,
+      "delta": 0.013251783893985736,
+      "ci95": [
+        0.0050968399592252805,
+        0.022426095820591234
+      ],
+      "p_raw": 0.9998626708984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 15,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_ba0cf5007e7f",
+      "definition": "device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2856,
+      "baseline": 0.9005602240896359,
+      "candidate": 0.9138655462184874,
+      "delta": 0.013305322128851493,
+      "ci95": [
+        0.0070028011204481795,
+        0.018916316526610636
+      ],
+      "p_raw": 0.9999967924680466,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 20,
+      "c": 58,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_6f7229ff2f84",
+      "definition": "region == 'NA'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2751,
+      "baseline": 0.9065794256633951,
+      "candidate": 0.9200290803344239,
+      "delta": 0.013449654671028766,
+      "ci95": [
+        0.007997091966557615,
+        0.019629225736095966
+      ],
+      "p_raw": 0.9999991135660612,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 15,
+      "c": 52,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_6d9909e9a9f5",
+      "definition": "account_age_days in (0.999, 489] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_6f7229ff2f84"
+      ],
+      "n": 668,
+      "baseline": 0.905688622754491,
+      "candidate": 0.9191616766467066,
+      "delta": 0.013473053892215536,
+      "ci95": [
+        0.0029940119760479044,
+        0.025449101796407185
+      ],
+      "p_raw": 0.996307373046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b7c6b8dd902b",
+      "definition": "account_age_days in (0.999, 489] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 519,
+      "baseline": 0.8901734104046243,
+      "candidate": 0.9036608863198459,
+      "delta": 0.013487475915221592,
+      "ci95": [
+        -0.0038535645472061657,
+        0.030828516377649325
+      ],
+      "p_raw": 0.9608230590820312,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 14,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_f8ea642e5142",
+      "definition": "account_age_days in (489, 995] AND amount in (116.77, 221.865]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_1e72329fb1d7"
+      ],
+      "n": 509,
+      "baseline": 0.9174852652259332,
+      "candidate": 0.931237721021611,
+      "delta": 0.013752455795677743,
+      "ci95": [
+        0.0019646365422396855,
+        0.025540275049115914
+      ],
+      "p_raw": 0.994140625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_70bbad005d5c",
+      "definition": "account_age_days in (489, 995] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 727,
+      "baseline": 0.9050894085281981,
+      "candidate": 0.9188445667125172,
+      "delta": 0.01375515818431916,
+      "ci95": [
+        0.0027166437414030283,
+        0.024759284731774415
+      ],
+      "p_raw": 0.9962310791015625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 14,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_989d3bb44602",
+      "definition": "device == 'desktop' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_db23c979fe75"
+      ],
+      "n": 421,
+      "baseline": 0.8954869358669834,
+      "candidate": 0.9097387173396675,
+      "delta": 0.014251781472684133,
+      "ci95": [
+        -5.938242280284698e-05,
+        0.030878859857482184
+      ],
+      "p_raw": 0.980712890625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_943f1e8ffca8",
+      "definition": "device == 'desktop' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_bb4902862720"
+      ],
+      "n": 690,
+      "baseline": 0.9,
+      "candidate": 0.9144927536231884,
+      "delta": 0.01449275362318836,
+      "ci95": [
+        0.004347826086956522,
+        0.02463768115942029
+      ],
+      "p_raw": 0.9979095458984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3584f5cc440d",
+      "definition": "account_age_days in (1486, 1999] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_16c42482018e"
+      ],
+      "n": 276,
+      "baseline": 0.9130434782608695,
+      "candidate": 0.927536231884058,
+      "delta": 0.01449275362318847,
+      "ci95": [
+        0.0036231884057971015,
+        0.028985507246376812
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_077f0cfa866c",
+      "definition": "account_age_days in (995, 1486] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_fbf67c5ae876"
+      ],
+      "n": 619,
+      "baseline": 0.925686591276252,
+      "candidate": 0.9402261712439418,
+      "delta": 0.014539579967689842,
+      "ci95": [
+        0.006462035541195477,
+        0.025848142164781908
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_86769f9175cb",
+      "definition": "amount in (221.865, 422.055] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_bb4902862720"
+      ],
+      "n": 476,
+      "baseline": 0.8928571428571429,
+      "candidate": 0.907563025210084,
+      "delta": 0.014705882352941124,
+      "ci95": [
+        0.0021008403361344537,
+        0.0273109243697479
+      ],
+      "p_raw": 0.994140625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2443fe371b37",
+      "definition": "account_age_days in (1486, 1999] AND device == 'mobile'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "mobile"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_c5d0c1533b42"
+      ],
+      "n": 1019,
+      "baseline": 0.8989205103042198,
+      "candidate": 0.9136408243375859,
+      "delta": 0.014720314033366044,
+      "ci95": [
+        0.0068694798822374874,
+        0.023552502453385672
+      ],
+      "p_raw": 0.9998893737792969,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 18,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7a89da53ccae",
+      "definition": "account_age_days in (0.999, 489] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_16c42482018e"
+      ],
+      "n": 270,
+      "baseline": 0.9407407407407408,
+      "candidate": 0.9555555555555556,
+      "delta": 0.014814814814814836,
+      "ci95": [
+        0.003703703703703704,
+        0.02962962962962963
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_dcf85d2fb885",
+      "definition": "region == 'NA' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_6f7229ff2f84",
+        "s_bb4902862720"
+      ],
+      "n": 668,
+      "baseline": 0.905688622754491,
+      "candidate": 0.9206586826347305,
+      "delta": 0.014970059880239472,
+      "ci95": [
+        0.00445359281437126,
+        0.02548652694610775
+      ],
+      "p_raw": 0.99908447265625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 12,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_71b4a19ecad3",
+      "definition": "account_age_days in (0.999, 489]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2001,
+      "baseline": 0.9000499750124937,
+      "candidate": 0.9150424787606197,
+      "delta": 0.014992503748125996,
+      "ci95": [
+        0.00849575212393803,
+        0.021989005497251374
+      ],
+      "p_raw": 0.9999954683640415,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 11,
+      "c": 41,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_e34849d5f587",
+      "definition": "account_age_days in (0.999, 489] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_fbf67c5ae876"
+      ],
+      "n": 599,
+      "baseline": 0.9048414023372288,
+      "candidate": 0.9198664440734557,
+      "delta": 0.015025041736226985,
+      "ci95": [
+        0.005008347245409015,
+        0.02671118530884808
+      ],
+      "p_raw": 0.99951171875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b468d08e266e",
+      "definition": "account_age_days in (1486, 1999]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 1996,
+      "baseline": 0.8982965931863728,
+      "candidate": 0.9133266533066132,
+      "delta": 0.01503006012024044,
+      "ci95": [
+        0.008517034068136272,
+        0.02154308617234469
+      ],
+      "p_raw": 0.9999995284812258,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 37,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3a3ce4e7e91a",
+      "definition": "amount in (422.055, 6491.02] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_fbf67c5ae876"
+      ],
+      "n": 596,
+      "baseline": 0.9077181208053692,
+      "candidate": 0.9228187919463087,
+      "delta": 0.015100671140939492,
+      "ci95": [
+        0.0050335570469798654,
+        0.026845637583892617
+      ],
+      "p_raw": 0.99951171875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 10,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fbf67c5ae876",
+      "definition": "region == 'EU'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 2446,
+      "baseline": 0.9035159443990188,
+      "candidate": 0.9186426819296811,
+      "delta": 0.015126737530662293,
+      "ci95": [
+        0.009801717089125103,
+        0.020850367947669663
+      ],
+      "p_raw": 0.9999999986094039,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 42,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_bc1bb4b9d0e5",
+      "definition": "account_age_days in (489, 995] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_db23c979fe75"
+      ],
+      "n": 326,
+      "baseline": 0.911042944785276,
+      "candidate": 0.9263803680981595,
+      "delta": 0.015337423312883458,
+      "ci95": [
+        0.003067484662576687,
+        0.03067484662576687
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_dd90b1e437cf",
+      "definition": "amount in (221.865, 422.055] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_16c42482018e"
+      ],
+      "n": 260,
+      "baseline": 0.9192307692307692,
+      "candidate": 0.9346153846153846,
+      "delta": 0.015384615384615441,
+      "ci95": [
+        0.0038461538461538464,
+        0.03076923076923077
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_52b86c51fe3b",
+      "definition": "device == 'api' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 649,
+      "baseline": 0.9167950693374423,
+      "candidate": 0.9322033898305084,
+      "delta": 0.015408320493066174,
+      "ci95": [
+        0.004622496147919877,
+        0.026232665639445263
+      ],
+      "p_raw": 0.9979095458984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2677dfed39ad",
+      "definition": "amount in (4.479, 116.77] AND region == 'APAC'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "APAC"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_edcf7b5d49c0"
+      ],
+      "n": 512,
+      "baseline": 0.90234375,
+      "candidate": 0.91796875,
+      "delta": 0.015625,
+      "ci95": [
+        0.00390625,
+        0.02734375
+      ],
+      "p_raw": 0.9990234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_33856bcac134",
+      "definition": "account_age_days in (1486, 1999] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 701,
+      "baseline": 0.891583452211127,
+      "candidate": 0.9072753209700428,
+      "delta": 0.015691868758915817,
+      "ci95": [
+        0.0042796005706134095,
+        0.028530670470756064
+      ],
+      "p_raw": 0.9977874755859375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 15,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_9b89b8f58341",
+      "definition": "device == 'desktop' AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_6f7229ff2f84"
+      ],
+      "n": 1008,
+      "baseline": 0.9027777777777778,
+      "candidate": 0.9186507936507936,
+      "delta": 0.015873015873015817,
+      "ci95": [
+        0.00496031746031746,
+        0.026785714285714284
+      ],
+      "p_raw": 0.9989487992133945,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 8,
+      "c": 24,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4dc91d9100a0",
+      "definition": "region == 'EU' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_fbf67c5ae876",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1499,
+      "baseline": 0.9006004002668445,
+      "candidate": 0.9166110740493663,
+      "delta": 0.016010673782521745,
+      "ci95": [
+        0.009339559706470981,
+        0.02334889926617745
+      ],
+      "p_raw": 0.9999998919665813,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 26,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_61b4fbce8c0d",
+      "definition": "amount in (221.865, 422.055] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_6f7229ff2f84"
+      ],
+      "n": 687,
+      "baseline": 0.9068413391557496,
+      "candidate": 0.9228529839883551,
+      "delta": 0.01601164483260553,
+      "ci95": [
+        0.002911208151382824,
+        0.02911208151382824
+      ],
+      "p_raw": 0.9946889877319336,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 6,
+      "c": 17,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_16f27e41f4de",
+      "definition": "amount in (116.77, 221.865] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 686,
+      "baseline": 0.9154518950437318,
+      "candidate": 0.9314868804664723,
+      "delta": 0.01603498542274051,
+      "ci95": [
+        0.0058309037900874635,
+        0.027696793002915453
+      ],
+      "p_raw": 0.99951171875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_d39608a8f817",
+      "definition": "amount in (116.77, 221.865] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_fbf67c5ae876"
+      ],
+      "n": 622,
+      "baseline": 0.8954983922829582,
+      "candidate": 0.9115755627009646,
+      "delta": 0.01607717041800638,
+      "ci95": [
+        0.006430868167202572,
+        0.027331189710610933
+      ],
+      "p_raw": 0.999755859375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7dd7668c348a",
+      "definition": "amount in (221.865, 422.055] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_fbf67c5ae876"
+      ],
+      "n": 621,
+      "baseline": 0.9001610305958132,
+      "candidate": 0.9162640901771336,
+      "delta": 0.01610305958132041,
+      "ci95": [
+        0.004790660225442836,
+        0.028985507246376812
+      ],
+      "p_raw": 0.9979095458984375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_84fd92efceaf",
+      "definition": "account_age_days in (1486, 1999] AND amount in (422.055, 6491.02]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_f27ec7e980f8"
+      ],
+      "n": 483,
+      "baseline": 0.8923395445134575,
+      "candidate": 0.9089026915113871,
+      "delta": 0.0165631469979296,
+      "ci95": [
+        0.002070393374741201,
+        0.031055900621118012
+      ],
+      "p_raw": 0.9935302734375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_669478b94993",
+      "definition": "account_age_days in (0.999, 489] AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_bb4902862720"
+      ],
+      "n": 482,
+      "baseline": 0.8879668049792531,
+      "candidate": 0.9045643153526971,
+      "delta": 0.016597510373444035,
+      "ci95": [
+        0.004149377593360996,
+        0.029045643153526972
+      ],
+      "p_raw": 0.9990234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_94602c93298d",
+      "definition": "amount in (4.479, 116.77] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1201,
+      "baseline": 0.8884263114071607,
+      "candidate": 0.9050791007493755,
+      "delta": 0.016652789342214813,
+      "ci95": [
+        0.009159034138218152,
+        0.02414654454621149
+      ],
+      "p_raw": 0.9999985098838806,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 22,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_16c42482018e",
+      "definition": "device == 'api'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 1,
+      "parents": [],
+      "n": 1101,
+      "baseline": 0.9118982742960945,
+      "candidate": 0.9291553133514986,
+      "delta": 0.0172570390554041,
+      "ci95": [
+        0.009082652134423252,
+        0.02633969118982743
+      ],
+      "p_raw": 0.9999902844429016,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 22,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_f7fd1c4abcce",
+      "definition": "account_age_days in (0.999, 489] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1265,
+      "baseline": 0.9027667984189723,
+      "candidate": 0.9201581027667984,
+      "delta": 0.017391304347826098,
+      "ci95": [
+        0.008695652173913044,
+        0.02608695652173913
+      ],
+      "p_raw": 0.999965199152939,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 7,
+      "c": 29,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_1d04cb4dddd2",
+      "definition": "amount in (422.055, 6491.02] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 422.055,
+            "right": 6491.02,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_f27ec7e980f8",
+        "s_6f7229ff2f84"
+      ],
+      "n": 688,
+      "baseline": 0.8968023255813954,
+      "candidate": 0.9142441860465116,
+      "delta": 0.0174418604651162,
+      "ci95": [
+        0.007267441860465116,
+        0.027652616279069734
+      ],
+      "p_raw": 0.99993896484375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_644be06e6081",
+      "definition": "account_age_days in (0.999, 489] AND amount in (116.77, 221.865]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_1e72329fb1d7"
+      ],
+      "n": 511,
+      "baseline": 0.898238747553816,
+      "candidate": 0.9158512720156555,
+      "delta": 0.017612524461839474,
+      "ci95": [
+        0.003913894324853229,
+        0.033268101761252444
+      ],
+      "p_raw": 0.998291015625,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_23813281c57d",
+      "definition": "account_age_days in (1486, 1999] AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_fbf67c5ae876"
+      ],
+      "n": 614,
+      "baseline": 0.8697068403908795,
+      "candidate": 0.8876221498371335,
+      "delta": 0.01791530944625397,
+      "ci95": [
+        0.004885993485342019,
+        0.03420195439739414
+      ],
+      "p_raw": 0.9977874755859375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 15,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_43c3fd21119e",
+      "definition": "region == 'LATAM' AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_12171b7b6398",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 494,
+      "baseline": 0.8947368421052632,
+      "candidate": 0.9129554655870445,
+      "delta": 0.018218623481781382,
+      "ci95": [
+        0.008097165991902834,
+        0.030364372469635626
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7120b6379df7",
+      "definition": "amount in (4.479, 116.77] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_16c42482018e"
+      ],
+      "n": 274,
+      "baseline": 0.9124087591240876,
+      "candidate": 0.9306569343065694,
+      "delta": 0.018248175182481785,
+      "ci95": [
+        0.0036496350364963502,
+        0.0364963503649635
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_996eaeef5f34",
+      "definition": "account_age_days in (0.999, 489] AND amount in (4.479, 116.77]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_8158738c6eb4"
+      ],
+      "n": 493,
+      "baseline": 0.9107505070993914,
+      "candidate": 0.9290060851926978,
+      "delta": 0.018255578093306357,
+      "ci95": [
+        0.008113590263691683,
+        0.030425963488843813
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4541b93b1a39",
+      "definition": "account_age_days in (0.999, 489] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 711,
+      "baseline": 0.890295358649789,
+      "candidate": 0.9085794655414908,
+      "delta": 0.01828410689170179,
+      "ci95": [
+        0.006997187060478202,
+        0.030977496483825567
+      ],
+      "p_raw": 0.9992551803588867,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 4,
+      "c": 17,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fb2cc47e0922",
+      "definition": "account_age_days in (489, 995] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_16c42482018e"
+      ],
+      "n": 261,
+      "baseline": 0.9042145593869731,
+      "candidate": 0.9233716475095786,
+      "delta": 0.019157088122605415,
+      "ci95": [
+        -0.0038314176245210726,
+        0.0421455938697318
+      ],
+      "p_raw": 0.98046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_363529bbc086",
+      "definition": "amount in (116.77, 221.865] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_12171b7b6398"
+      ],
+      "n": 207,
+      "baseline": 0.9516908212560387,
+      "candidate": 0.9710144927536232,
+      "delta": 0.019323671497584516,
+      "ci95": [
+        0.004830917874396135,
+        0.03864734299516908
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_7a6ebb36907b",
+      "definition": "account_age_days in (1486, 1999] AND segment == 'consumer'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "consumer"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_3d0e6cb3caca"
+      ],
+      "n": 1171,
+      "baseline": 0.8889837745516652,
+      "candidate": 0.9086251067463706,
+      "delta": 0.01964133219470543,
+      "ci95": [
+        0.011101622544833475,
+        0.029035012809564473
+      ],
+      "p_raw": 0.9999991878867149,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 26,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_680298020a8d",
+      "definition": "region == 'EU' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_fbf67c5ae876",
+        "s_db23c979fe75"
+      ],
+      "n": 355,
+      "baseline": 0.9098591549295775,
+      "candidate": 0.9295774647887324,
+      "delta": 0.019718309859154903,
+      "ci95": [
+        0.005633802816901409,
+        0.03943661971830986
+      ],
+      "p_raw": 0.998046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_e9f0e75f5e43",
+      "definition": "region == 'NA' AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_6f7229ff2f84",
+        "s_db23c979fe75"
+      ],
+      "n": 404,
+      "baseline": 0.905940594059406,
+      "candidate": 0.9257425742574258,
+      "delta": 0.01980198019801982,
+      "ci95": [
+        0.0049504950495049506,
+        0.034653465346534656
+      ],
+      "p_raw": 0.9990234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_ec6457e74bf1",
+      "definition": "account_age_days in (489, 995] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 489.0,
+            "right": 995.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_d32638219e0d",
+        "s_12171b7b6398"
+      ],
+      "n": 201,
+      "baseline": 0.9203980099502488,
+      "candidate": 0.9402985074626866,
+      "delta": 0.01990049751243783,
+      "ci95": [
+        0.004975124378109453,
+        0.03980099502487562
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_f11c53316dba",
+      "definition": "account_age_days in (995, 1486] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 995.0,
+            "right": 1486.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_250231facb2d",
+        "s_16c42482018e"
+      ],
+      "n": 294,
+      "baseline": 0.891156462585034,
+      "candidate": 0.9115646258503401,
+      "delta": 0.020408163265306145,
+      "ci95": [
+        0.003401360544217687,
+        0.04081632653061224
+      ],
+      "p_raw": 0.99609375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_20afc2bbdfb2",
+      "definition": "device == 'desktop' AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_ba0cf5007e7f",
+        "s_fbf67c5ae876"
+      ],
+      "n": 880,
+      "baseline": 0.8977272727272727,
+      "candidate": 0.9181818181818182,
+      "delta": 0.020454545454545503,
+      "ci95": [
+        0.010227272727272727,
+        0.031818181818181815
+      ],
+      "p_raw": 0.9999820590019226,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 3,
+      "c": 21,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_5801fe4b115d",
+      "definition": "amount in (4.479, 116.77] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_8158738c6eb4",
+        "s_12171b7b6398"
+      ],
+      "n": 192,
+      "baseline": 0.8854166666666666,
+      "candidate": 0.90625,
+      "delta": 0.02083333333333337,
+      "ci95": [
+        0.005208333333333333,
+        0.046875
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 4,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_2a040ff6dd85",
+      "definition": "account_age_days in (1486, 1999] AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_6f7229ff2f84"
+      ],
+      "n": 711,
+      "baseline": 0.9015471167369902,
+      "candidate": 0.9226441631504922,
+      "delta": 0.021097046413502074,
+      "ci95": [
+        0.011251758087201125,
+        0.030942334739803096
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 15,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_80ad4b99cb54",
+      "definition": "account_age_days in (0.999, 489] AND amount in (221.865, 422.055]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_41ff6244a151"
+      ],
+      "n": 503,
+      "baseline": 0.8986083499005965,
+      "candidate": 0.9204771371769384,
+      "delta": 0.021868787276341894,
+      "ci95": [
+        0.005964214711729622,
+        0.03578528827037773
+      ],
+      "p_raw": 0.99951171875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 2,
+      "c": 13,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_3ae781d88a67",
+      "definition": "account_age_days in (1486, 1999] AND amount in (4.479, 116.77]",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 1486.0,
+            "right": 1999.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 4.479,
+            "right": 116.77,
+            "closed": "right"
+          }
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_b468d08e266e",
+        "s_8158738c6eb4"
+      ],
+      "n": 492,
+      "baseline": 0.8800813008130082,
+      "candidate": 0.9024390243902439,
+      "delta": 0.022357723577235755,
+      "ci95": [
+        0.01016260162601626,
+        0.036585365853658534
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 11,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_a72572a59958",
+      "definition": "amount in (116.77, 221.865] AND segment == 'enterprise'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "enterprise"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_db23c979fe75"
+      ],
+      "n": 309,
+      "baseline": 0.9061488673139159,
+      "candidate": 0.9288025889967637,
+      "delta": 0.02265372168284785,
+      "ci95": [
+        0.006472491909385114,
+        0.038834951456310676
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_199878bba139",
+      "definition": "amount in (221.865, 422.055] AND device == 'desktop'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 221.865,
+            "right": 422.055,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "desktop"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_41ff6244a151",
+        "s_ba0cf5007e7f"
+      ],
+      "n": 697,
+      "baseline": 0.8880918220946915,
+      "candidate": 0.9110473457675753,
+      "delta": 0.022955523672883782,
+      "ci95": [
+        0.00860832137733142,
+        0.03730272596843615
+      ],
+      "p_raw": 0.9997332394123077,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 5,
+      "c": 21,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_4f8b900153fa",
+      "definition": "device == 'api' AND region == 'NA'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "NA"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_6f7229ff2f84"
+      ],
+      "n": 346,
+      "baseline": 0.9277456647398844,
+      "candidate": 0.9508670520231214,
+      "delta": 0.023121387283236983,
+      "ci95": [
+        0.005780346820809248,
+        0.04335260115606936
+      ],
+      "p_raw": 0.9990234375,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fb1a1f34fda2",
+      "definition": "account_age_days in (0.999, 489] AND region == 'LATAM'",
+      "predicates": [
+        {
+          "feature": "account_age_days",
+          "op": "interval",
+          "value": {
+            "left": 0.999,
+            "right": 489.0,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "LATAM"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_71b4a19ecad3",
+        "s_12171b7b6398"
+      ],
+      "n": 215,
+      "baseline": 0.8930232558139535,
+      "candidate": 0.9162790697674419,
+      "delta": 0.023255813953488413,
+      "ci95": [
+        0.004651162790697674,
+        0.046511627906976744
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 5,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_fb5953137e27",
+      "definition": "device == 'api' AND segment == 'smb'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "segment",
+          "op": "==",
+          "value": "smb"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_bb4902862720"
+      ],
+      "n": 290,
+      "baseline": 0.903448275862069,
+      "candidate": 0.9275862068965517,
+      "delta": 0.024137931034482696,
+      "ci95": [
+        0.006896551724137931,
+        0.041379310344827586
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 7,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_aa4723c12f6f",
+      "definition": "amount in (116.77, 221.865] AND device == 'api'",
+      "predicates": [
+        {
+          "feature": "amount",
+          "op": "interval",
+          "value": {
+            "left": 116.77,
+            "right": 221.865,
+            "closed": "right"
+          }
+        },
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_1e72329fb1d7",
+        "s_16c42482018e"
+      ],
+      "n": 278,
+      "baseline": 0.9100719424460432,
+      "candidate": 0.935251798561151,
+      "delta": 0.025179856115107868,
+      "ci95": [
+        0.0071043165467625955,
+        0.046762589928057555
+      ],
+      "p_raw": 0.998046875,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 1,
+      "c": 8,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    },
+    {
+      "id": "s_b814ffd42d31",
+      "definition": "device == 'api' AND region == 'EU'",
+      "predicates": [
+        {
+          "feature": "device",
+          "op": "==",
+          "value": "api"
+        },
+        {
+          "feature": "region",
+          "op": "==",
+          "value": "EU"
+        }
+      ],
+      "depth": 2,
+      "parents": [
+        "s_16c42482018e",
+        "s_fbf67c5ae876"
+      ],
+      "n": 345,
+      "baseline": 0.9043478260869565,
+      "candidate": 0.9304347826086956,
+      "delta": 0.02608695652173909,
+      "ci95": [
+        0.008695652173913044,
+        0.043550724637681094
+      ],
+      "p_raw": 1.0,
+      "p_adjusted": 1.0,
+      "test": "mcnemar_exact",
+      "b": 0,
+      "c": 9,
+      "classification": "ok",
+      "exploratory": false,
+      "protected": false
+    }
+  ],
+  "latency": {
+    "baseline_p95_ms": 75.49,
+    "candidate_p95_ms": 80.74,
+    "ratio": 1.069545635183468,
+    "baseline_ci95": [
+      74.4765,
+      76.77
+    ],
+    "candidate_ci95": [
+      79.42,
+      81.81
+    ],
+    "ratio_ci95": [
+      1.0624303576047118,
+      1.0758369297425177
+    ]
+  },
+  "data_quality": {
+    "rows": 8000,
+    "rows_with_label": 8000,
+    "excluded_null_labels": 0,
+    "warnings": []
+  },
+  "effective_policy": {
+    "version": 1,
+    "data": {
+      "task": "binary_classification",
+      "positive_label": 1,
+      "columns": {
+        "id": "txn_id",
+        "label": "label",
+        "baseline_pred": "baseline_pred",
+        "candidate_pred": "candidate_pred",
+        "baseline_score": "baseline_score",
+        "candidate_score": "candidate_score",
+        "baseline_latency_ms": "baseline_latency_ms",
+        "candidate_latency_ms": "candidate_latency_ms",
+        "timestamp": "timestamp"
+      },
+      "slice_features": "auto",
+      "exclude_features": [
+        "txn_id"
+      ],
+      "min_rows": 500,
+      "strict": false
+    },
+    "metric": "accuracy",
+    "average": "binary",
+    "slicing": {
+      "max_depth": 2,
+      "min_slice_support": 150,
+      "numeric_bins": 4,
+      "max_categories": 20,
+      "max_depth2_pairs": 5000,
+      "discover_with_tree": false
+    },
+    "statistics": {
+      "alpha": 0.05,
+      "bootstrap_resamples": 1000,
+      "random_seed": 1234
+    },
+    "rules": [
+      {
+        "id": "overall-no-regression",
+        "type": "overall_delta",
+        "min_delta": -0.005
+      },
+      {
+        "id": "slice-regression",
+        "type": "slice_delta",
+        "max_regression": 0.02,
+        "protected_slices": [
+          {
+            "where": "region == 'APAC'",
+            "max_regression": 0.015
+          }
+        ]
+      },
+      {
+        "id": "latency-abs",
+        "type": "latency_p95",
+        "max_ms": 95.0
+      },
+      {
+        "id": "latency-ratio",
+        "type": "latency_p95_ratio",
+        "max_ratio": 1.25
+      }
+    ],
+    "on_insufficient_data": "warn"
+  },
+  "meta": {
+    "tool_version": "0.1.0",
+    "report_version": 1,
+    "data_hash": "sha256:72b009bead5cca80f9c7eadeb58e38379aea5618b019dfc5c5dc50eacb0a3308",
+    "policy_hash": "sha256:ff21e23e5709e20de829f208f9c2510665cd84ab78dd114852a210b8de58daa1",
+    "random_seed": 1234,
+    "slices_tested": 145,
+    "slices_skipped_low_support": 2,
+    "runtime_seconds": 0.0,
+    "created_at": "GOLDEN"
+  }
+}

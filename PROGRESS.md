@@ -1,24 +1,24 @@
 # Progress
 
-## Current milestone: M3 — Policy & reports
-Status: awaiting review
+## Current milestone: M4 — CLI, Action & validation
+Status: in progress
 
 ## Done
 - [x] M0 Scaffold — tagged `m0-scaffold` (`c66b8ef`)
 - [x] M1 Data & metrics — tagged `m1-data-metrics` (`14b338d`)
 - [x] M2 Stats & slicing — tagged `m2-stats-slicing` (`4e5fbc0`)
-- [x] Implement `core/policy.py` (`# REVIEW-REQUIRED`) and test-first suite — commit `ce1cdac` (merged `9718d24`)
-- [x] Implement `core/report.py`, `run_check`, Markdown/HTML renderers, `examples/fraud_demo`, and golden tests — commits `7140ff8`, `8e14ef6` (merged `acb3d3b`)
-- [x] Add `docs/learning/M3.md` and update `CHANGELOG.md`
+- [x] M3 Policy & reports — tagged `m3-policy-reports` (`core/policy.py` confirmed by owner; golden report & 86 tests passing)
 
 ## In progress
-- [ ] Tag `m3-policy-reports` after owner confirms or waives review of `core/policy.py`
+- [ ] Implement Typer/Rich CLI (`cli/main.py`) with §7.4 exit codes and integration tests
+- [ ] Implement GitHub PR comment upsert (`integrations/github.py`), `action.yml`, and `action-test.yml`
+- [ ] Implement validation experiments 16.2 (1–3), commit small results, and add `validation.yml`
 
 ## Awaiting owner review
-- `src/releasegate/core/policy.py` (since `ce1cdac` — verify against `docs/statistics.md` and `PROJECT_DETAIL §7.3, §9.6–9.9`)
+- None from M3 (`action.yml` will be flagged in M4 per `RULES.md §9.3`)
 
 ## Open questions / blockers
-- Awaiting owner confirmation/waiver for `core/policy.py` before tagging `m3-policy-reports` and starting M4 (`cli`, `action.yml`, validation experiments).
+- None
 
 ## Decisions log
 - ADR-0001: License, packaging layout, and dependency lockfile strategy

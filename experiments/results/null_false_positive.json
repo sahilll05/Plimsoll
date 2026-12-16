@@ -1,0 +1,11 @@
+{
+  "n_sims": 500,
+  "rows_per_sim": 4000,
+  "slices_tested_per_sim": 51,
+  "alpha": 0.05,
+  "tolerance": 0.03,
+  "bh_false_fail_count": 1,
+  "bh_false_fail_rate": 0.002,
+  "unadjusted_false_fail_count": 44,
+  "unadjusted_false_fail_rate": 0.088
+}

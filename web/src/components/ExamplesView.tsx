@@ -53,15 +53,16 @@ export function ExamplesView({ onLoadExample, disabled }: ExamplesViewProps) {
   return (
     <div className="space-y-8">
       <div>
-        <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-signal">
+        <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-[#F97316]">
           [ 02 // Bundled Scenarios ]
         </p>
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-[#E9F0F6] mt-1.5">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAFAFA] mt-1.5">
           Synthetic test decks ready to run locally
         </h2>
-        <p className="text-sm text-[#9BB0C5] mt-2 max-w-2xl">
-          Every scenario executes the exact <code className="font-mono-tabular text-[#E9F0F6]">plimsoll</code>{" "}
-          Python wheel inside your browser Web Worker. No server calls, no uploads.
+        <p className="text-sm text-[#A1A1AA] mt-2 max-w-2xl">
+          Every scenario executes the exact{" "}
+          <code className="font-mono-tabular text-[#FAFAFA]">plimsoll</code> Python wheel inside
+          your browser Web Worker. No server calls, no uploads.
         </p>
       </div>
 
@@ -75,46 +76,44 @@ export function ExamplesView({ onLoadExample, disabled }: ExamplesViewProps) {
                 : XCircle;
           const badgeColor =
             ex.expectedVerdict === "PASS"
-              ? "text-[#5EEAD4] bg-[#2DD4BF]/12 border-[#2DD4BF]/35"
+              ? "text-[#4ADE80] bg-[#0D1912] border-[#14532D]"
               : ex.expectedVerdict === "WARN"
-                ? "text-[#FCD34D] bg-[#F5B942]/12 border-[#F5B942]/35"
-                : "text-[#FDA4AF] bg-[#FB7185]/12 border-[#FB7185]/35";
+                ? "text-[#FCD34D] bg-[#1A150B] border-[#78350F]"
+                : "text-[#FCA5A5] bg-[#1C0F11] border-[#7F1D1D]";
           const topBar =
             ex.expectedVerdict === "PASS"
-              ? "from-[#2DD4BF]/70 to-transparent"
+              ? "bg-[#22C55E]"
               : ex.expectedVerdict === "WARN"
-                ? "from-[#F5B942]/70 to-transparent"
-                : "from-[#FB7185]/70 to-transparent";
+                ? "bg-[#F59E0B]"
+                : "bg-[#EF4444]";
 
           return (
             <article
               key={ex.id}
-              className="hull-panel p-6 flex flex-col justify-between gap-6 overflow-hidden hover:border-[rgba(148,184,218,0.3)] transition-colors"
+              className="hull-panel p-6 flex flex-col justify-between gap-6 overflow-hidden hover:border-[#3F3F46] transition-colors"
             >
-              <div className={`absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r ${topBar}`} />
+              <div className={`absolute top-0 left-0 right-0 h-[2px] ${topBar}`} />
               <div className="space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <span
-                    className={`inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-medium px-2.5 py-0.5 rounded-full border ${badgeColor}`}
+                    className={`inline-flex items-center gap-1.5 font-mono-tabular text-[11px] font-medium px-2.5 py-0.5 rounded border ${badgeColor}`}
                   >
                     <Icon className="w-3.5 h-3.5" aria-hidden="true" />
                     Expected: {ex.expectedVerdict}
                   </span>
-                  <span className="font-mono-tabular text-[11px] text-[#6E839B]">
-                    0{i + 1}
-                  </span>
+                  <span className="font-mono-tabular text-[11px] text-[#71717A]">0{i + 1}</span>
                 </div>
-                <h3 className="font-display text-lg font-semibold text-[#E9F0F6] leading-snug">
+                <h3 className="font-display text-lg font-semibold text-[#FAFAFA] leading-snug">
                   {ex.title}
                 </h3>
-                <p className="text-sm text-[#9BB0C5] leading-relaxed">{ex.description}</p>
+                <p className="text-sm text-[#A1A1AA] leading-relaxed">{ex.description}</p>
               </div>
               <button
                 type="button"
                 disabled={disabled}
                 onClick={() => onLoadExample(ex)}
                 data-testid={`load-example-${ex.id}`}
-                className="btn-signal w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-lg disabled:opacity-40 cursor-pointer"
+                className="btn-primary w-full min-h-[42px] inline-flex items-center justify-center gap-2 px-4 py-2 text-sm rounded-md disabled:opacity-40 cursor-pointer"
               >
                 <Play className="w-4 h-4" aria-hidden="true" />
                 Load &amp; Run Scenario

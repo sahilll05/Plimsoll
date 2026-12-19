@@ -5,44 +5,35 @@
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  --color-void: #06090d;
-  --color-abyss: #0a1017;
-  --color-hull: #0f1621;
-  --color-deck: #141e2c;
-  --color-slate-line: rgba(148, 184, 218, 0.14);
-  --color-slate-line-strong: rgba(148, 184, 218, 0.28);
+  --color-void: #09090b;
+  --color-hull: #111114;
+  --color-deck: #18181b;
+  --color-hairline: #27272a;
+  --color-hairline-strong: #3f3f46;
 
-  --color-mist: #e9f0f6;
-  --color-silver: #9bb0c5;
-  --color-pewter: #6e839b;
-
-  --color-signal: #38bdf8;
-  --color-signal-bright: #7dd3fc;
-  --color-brass: #d8b26e;
-  --color-pass: #2dd4bf;
-  --color-warn: #f5b942;
-  --color-fail: #fb7185;
+  --color-signal: #f97316;
+  --color-signal-bright: #fb923c;
+  --color-pass: #22c55e;
+  --color-warn: #f59e0b;
+  --color-fail: #ef4444;
 
   --ease-instrument: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 :root {
   color-scheme: dark;
-  --bg-void: #06090d;
-  --bg-abyss: #0a1017;
-  --bg-hull: #0f1621;
-  --bg-deck: #141e2c;
-  --line-subtle: rgba(148, 184, 218, 0.09);
-  --line-hairline: rgba(148, 184, 218, 0.16);
-  --line-strong: rgba(148, 184, 218, 0.3);
-  --accent-signal: #38bdf8;
-  --accent-brass: #d8b26e;
+  --bg-void: #09090b;
+  --bg-hull: #111114;
+  --bg-deck: #18181b;
+  --border-subtle: #202024;
+  --border-hairline: #27272a;
+  --border-strong: #3f3f46;
 }
 
 html,
 body {
   background-color: var(--bg-void);
-  color: #e9f0f6;
+  color: #fafafa;
   font-family: var(--font-sans);
   overflow-x: clip;
   scroll-behavior: smooth;
@@ -61,58 +52,29 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Full-bleed atmospheric background layers — never clipped to a card or max-w box */
+/* Faint architectural grid — zero soft gradient blobs */
 .plimsoll-grid {
   background-image:
-    linear-gradient(to right, rgba(148, 184, 218, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 184, 218, 0.045) 1px, transparent 1px);
-  background-size: 44px 44px;
-  mask-image: radial-gradient(ellipse 90% 70% at 50% 18%, #000 35%, transparent 100%);
-}
-
-.plimsoll-spotlight {
-  background:
-    radial-gradient(
-      ellipse 72% 48% at 22% -4%,
-      rgba(56, 189, 248, 0.16) 0%,
-      rgba(14, 116, 144, 0.06) 42%,
-      transparent 74%
-    ),
-    radial-gradient(
-      ellipse 55% 42% at 84% 6%,
-      rgba(216, 178, 110, 0.09) 0%,
-      transparent 65%
-    ),
-    radial-gradient(
-      ellipse 70% 45% at 50% 100%,
-      rgba(45, 212, 191, 0.05) 0%,
-      transparent 70%
-    );
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.25) 65%, transparent 100%);
 }
 
 .plimsoll-grain {
-  opacity: 0.028;
+  opacity: 0.024;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Precision instrument surface */
+/* Matte industrial panel — flat surface, sharp 1px border, zero gradient sheen */
 .hull-panel {
   position: relative;
-  background: linear-gradient(180deg, rgba(16, 24, 36, 0.92) 0%, rgba(11, 17, 26, 0.96) 100%);
-  border: 1px solid var(--line-hairline);
-  border-radius: 12px;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.045),
-    0 20px 50px -28px rgba(0, 0, 0, 0.85);
-}
-
-.hull-panel-subtle {
-  background: rgba(14, 21, 31, 0.72);
-  border: 1px solid var(--line-subtle);
+  background-color: var(--bg-hull);
+  border: 1px solid var(--border-hairline);
   border-radius: 10px;
 }
 
-/* Subtle corner calibration marks */
+/* Subtle corner calibration brackets */
 .crop-marks {
   position: relative;
 }
@@ -128,49 +90,46 @@ body {
 
 .crop-marks::before {
   background:
-    linear-gradient(to right, rgba(56, 189, 248, 0.65) 14px, transparent 14px) 0 0 / 100% 1.5px no-repeat,
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.65) 14px, transparent 14px) 0 0 / 1.5px 100% no-repeat,
-    linear-gradient(to left, rgba(56, 189, 248, 0.65) 14px, transparent 14px) 100% 0 / 100% 1.5px no-repeat,
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.65) 14px, transparent 14px) 100% 0 / 1.5px 100% no-repeat;
+    linear-gradient(to right, #52525b 12px, transparent 12px) 0 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, #52525b 12px, transparent 12px) 0 0 / 1.5px 100% no-repeat,
+    linear-gradient(to left, #52525b 12px, transparent 12px) 100% 0 / 100% 1.5px no-repeat,
+    linear-gradient(to bottom, #52525b 12px, transparent 12px) 100% 0 / 1.5px 100% no-repeat;
 }
 
 .crop-marks::after {
   background:
-    linear-gradient(to right, rgba(56, 189, 248, 0.45) 14px, transparent 14px) 0 100% / 100% 1.5px no-repeat,
-    linear-gradient(to top, rgba(56, 189, 248, 0.45) 14px, transparent 14px) 0 100% / 1.5px 100% no-repeat,
-    linear-gradient(to left, rgba(56, 189, 248, 0.45) 14px, transparent 14px) 100% 100% / 100% 1.5px no-repeat,
-    linear-gradient(to top, rgba(56, 189, 248, 0.45) 14px, transparent 14px) 100% 100% / 1.5px 100% no-repeat;
+    linear-gradient(to right, #52525b 12px, transparent 12px) 0 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, #52525b 12px, transparent 12px) 0 100% / 1.5px 100% no-repeat,
+    linear-gradient(to left, #52525b 12px, transparent 12px) 100% 100% / 100% 1.5px no-repeat,
+    linear-gradient(to top, #52525b 12px, transparent 12px) 100% 100% / 1.5px 100% no-repeat;
 }
 
-/* Primary signal button (high-contrast dark label on ice-cyan→teal gradient) */
-.btn-signal {
-  background: linear-gradient(135deg, #38bdf8 0%, #2dd4bf 100%);
-  color: #050a10;
+/* Crisp high-contrast primary CTA (solid chalk white on carbon, zero gradient glow) */
+.btn-primary {
+  background-color: #fafafa;
+  color: #09090b;
   font-weight: 600;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.35),
-    0 8px 24px -10px rgba(56, 189, 248, 0.55);
-  transition: transform 180ms var(--ease-instrument), filter 180ms var(--ease-instrument), opacity 180ms var(--ease-instrument);
+  border: 1px solid #fafafa;
+  transition: background-color 150ms var(--ease-instrument), transform 150ms var(--ease-instrument), opacity 150ms var(--ease-instrument);
 }
 
-.btn-signal:hover:not(:disabled) {
-  filter: brightness(1.07);
-  transform: translateY(-1px);
+.btn-primary:hover:not(:disabled) {
+  background-color: #e4e4e7;
 }
 
-.btn-signal:active:not(:disabled) {
-  transform: translateY(0);
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
 }
 
-.btn-signal:focus-visible {
-  outline: 2px solid #7dd3fc;
+.btn-primary:focus-visible {
+  outline: 2px solid #f97316;
   outline-offset: 2px;
 }
 
-/* Refined dark scrollbars */
+/* Crisp dark scrollbars */
 * {
   scrollbar-width: thin;
-  scrollbar-color: rgba(148, 184, 218, 0.25) rgba(6, 9, 13, 0.4);
+  scrollbar-color: #3f3f46 #09090b;
 }
 
 *::-webkit-scrollbar {
@@ -179,26 +138,25 @@ body {
 }
 
 *::-webkit-scrollbar-track {
-  background: rgba(6, 9, 13, 0.5);
+  background: #09090b;
 }
 
 *::-webkit-scrollbar-thumb {
-  background: rgba(148, 184, 218, 0.24);
+  background: #3f3f46;
   border-radius: 9999px;
 }
 
 *::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 184, 218, 0.4);
+  background: #52525b;
 }
 
-/* Subtle pulsing dot for live readiness (never pulse text opacity) */
 @keyframes dot-pulse {
   0%, 100% {
     transform: scale(1);
-    opacity: 0.9;
+    opacity: 0.85;
   }
   50% {
-    transform: scale(1.65);
+    transform: scale(1.6);
     opacity: 0;
   }
 }
@@ -212,30 +170,11 @@ body {
   animation: dot-pulse 2.2s ease-out infinite;
 }
 
-@keyframes waterline-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  100% {
-    transform: translateX(220%);
-  }
-}
-
-.scan-sweep::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  width: 45%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-  animation: waterline-sweep 1.8s var(--ease-instrument) infinite;
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .live-dot::after,
-  .scan-sweep::after {
+  .live-dot::after {
     animation: none !important;
   }
   *,

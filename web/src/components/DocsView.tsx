@@ -19,7 +19,7 @@ function renderInline(text: string): ReactNode[] {
       return (
         <code
           key={idx}
-          className="font-mono-tabular text-[0.86em] px-1.5 py-0.5 rounded bg-[#0A111A] border border-[rgba(148,184,218,0.16)] text-signal-bright"
+          className="font-mono-tabular text-[0.86em] px-1.5 py-0.5 rounded bg-[#09090B] border border-[#27272A] text-[#FB923C]"
         >
           {part.slice(1, -1)}
         </code>
@@ -27,7 +27,7 @@ function renderInline(text: string): ReactNode[] {
     }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={idx} className="font-semibold text-[#E9F0F6]">
+        <strong key={idx} className="font-semibold text-[#FAFAFA]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -44,7 +44,6 @@ function SafeMarkdown({ content }: { content: string }) {
   while (i < lines.length) {
     const line = lines[i];
 
-    // Fenced code block
     if (line.trim().startsWith("```")) {
       const lang = line.trim().slice(3).trim();
       const codeLines: string[] = [];
@@ -55,16 +54,13 @@ function SafeMarkdown({ content }: { content: string }) {
       }
       i++;
       blocks.push(
-        <div
-          key={`code-${i}`}
-          className="rounded-lg overflow-hidden border border-[rgba(148,184,218,0.16)] bg-[#060A10]"
-        >
+        <div key={`code-${i}`} className="rounded-lg overflow-hidden border border-[#27272A] bg-[#09090B]">
           {lang && (
-            <div className="px-3.5 py-1.5 border-b border-[rgba(148,184,218,0.1)] bg-[#0B121B] font-mono-tabular text-[10px] uppercase tracking-[0.12em] text-[#6E839B]">
+            <div className="px-3.5 py-1.5 border-b border-[#27272A] bg-[#141418] font-mono-tabular text-[10px] uppercase tracking-[0.12em] text-[#71717A]">
               {lang}
             </div>
           )}
-          <pre className="p-4 overflow-x-auto font-mono-tabular text-xs leading-relaxed text-[#CBD7E4]">
+          <pre className="p-4 overflow-x-auto font-mono-tabular text-xs leading-relaxed text-[#D4D4D8]">
             {codeLines.join("\n")}
           </pre>
         </div>
@@ -72,7 +68,6 @@ function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Markdown table
     if (line.trim().startsWith("|") && i + 1 < lines.length && /^\|[\s:-]+\|/.test(lines[i + 1].trim())) {
       const header = line
         .trim()
@@ -92,12 +87,9 @@ function SafeMarkdown({ content }: { content: string }) {
         i++;
       }
       blocks.push(
-        <div
-          key={`tbl-${i}`}
-          className="overflow-x-auto rounded-lg border border-[rgba(148,184,218,0.14)] bg-[#080D14]"
-        >
+        <div key={`tbl-${i}`} className="overflow-x-auto rounded-lg border border-[#27272A] bg-[#09090B]">
           <table className="w-full text-sm text-left border-collapse">
-            <thead className="bg-[#0E1622] border-b border-[rgba(148,184,218,0.16)] text-xs font-mono-tabular text-[#9BB0C5]">
+            <thead className="bg-[#141418] border-b border-[#27272A] text-xs font-mono-tabular text-[#A1A1AA]">
               <tr>
                 {header.map((cell, ci) => (
                   <th key={ci} className="py-2.5 px-3 font-medium">
@@ -106,11 +98,11 @@ function SafeMarkdown({ content }: { content: string }) {
                 ))}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[rgba(148,184,218,0.08)]">
+            <tbody className="divide-y divide-[#1E1E22]">
               {rows.map((row, ri) => (
                 <tr key={ri}>
                   {row.map((cell, ci) => (
-                    <td key={ci} className="py-2.5 px-3 text-xs text-[#CBD7E4]">
+                    <td key={ci} className="py-2.5 px-3 text-xs text-[#D4D4D8]">
                       {renderInline(cell)}
                     </td>
                   ))}
@@ -123,13 +115,9 @@ function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Headings
     if (line.startsWith("### ")) {
       blocks.push(
-        <h3
-          key={`h3-${i}`}
-          className="font-display text-base font-semibold text-[#E9F0F6] pt-3"
-        >
+        <h3 key={`h3-${i}`} className="font-display text-base font-semibold text-[#FAFAFA] pt-3">
           {renderInline(line.slice(4))}
         </h3>
       );
@@ -140,7 +128,7 @@ function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <h2
           key={`h2-${i}`}
-          className="font-display text-xl font-semibold text-[#E9F0F6] pt-4 pb-1.5 border-b border-[rgba(148,184,218,0.12)]"
+          className="font-display text-xl font-semibold text-[#FAFAFA] pt-4 pb-1.5 border-b border-[#27272A]"
         >
           {renderInline(line.slice(3))}
         </h2>
@@ -152,7 +140,7 @@ function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <h1
           key={`h1-${i}`}
-          className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#E9F0F6]"
+          className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[#FAFAFA]"
         >
           {renderInline(line.slice(2))}
         </h1>
@@ -161,7 +149,6 @@ function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Ordered or unordered list
     if (/^(\d+\.\s+|-\s+|\*\s+)/.test(line.trim())) {
       const isOrdered = /^\d+\./.test(line.trim());
       const items: string[] = [];
@@ -173,12 +160,12 @@ function SafeMarkdown({ content }: { content: string }) {
       blocks.push(
         <ListTag
           key={`list-${i}`}
-          className={`space-y-2 pl-5 text-sm text-[#CBD7E4] leading-relaxed ${
+          className={`space-y-2 pl-5 text-sm text-[#D4D4D8] leading-relaxed ${
             isOrdered ? "list-decimal" : "list-disc"
           }`}
         >
           {items.map((item, idx) => (
-            <li key={idx} className="marker:text-signal">
+            <li key={idx} className="marker:text-[#F97316]">
               {renderInline(item)}
             </li>
           ))}
@@ -192,7 +179,6 @@ function SafeMarkdown({ content }: { content: string }) {
       continue;
     }
 
-    // Paragraph
     const pLines: string[] = [];
     while (
       i < lines.length &&
@@ -206,7 +192,7 @@ function SafeMarkdown({ content }: { content: string }) {
       i++;
     }
     blocks.push(
-      <p key={`p-${i}`} className="text-sm text-[#B8C7D8] leading-relaxed">
+      <p key={`p-${i}`} className="text-sm text-[#A1A1AA] leading-relaxed">
         {renderInline(pLines.join(" "))}
       </p>
     );
@@ -222,17 +208,17 @@ export function DocsView() {
   return (
     <div className="space-y-6">
       <div>
-        <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-signal">
+        <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-[#F97316]">
           [ 03 // Reference Manual ]
         </p>
-        <h2 className="font-display text-3xl font-semibold tracking-tight text-[#E9F0F6] mt-1.5">
+        <h2 className="font-display text-3xl font-semibold tracking-tight text-[#FAFAFA] mt-1.5">
           Methodology, policy schema &amp; known limits
         </h2>
       </div>
 
       <div className="hull-panel p-5 sm:p-7 space-y-6">
         <div
-          className="flex flex-wrap gap-2 border-b border-[rgba(148,184,218,0.14)] pb-4"
+          className="flex flex-wrap gap-2 border-b border-[#27272A] pb-4"
           role="tablist"
           aria-label="Documentation sections"
         >
@@ -245,21 +231,19 @@ export function DocsView() {
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActive(tab.id)}
-                className={`relative px-3.5 py-2 text-sm font-medium rounded-lg transition cursor-pointer ${
-                  isActive
-                    ? "text-[#E9F0F6]"
-                    : "text-[#9BB0C5] hover:text-[#E9F0F6] hover:bg-[#141E2C]/60"
+                className={`relative px-3.5 py-2 text-sm font-medium rounded-md transition cursor-pointer ${
+                  isActive ? "text-[#FAFAFA]" : "text-[#A1A1AA] hover:text-[#FAFAFA] hover:bg-[#18181B]"
                 }`}
               >
                 {isActive && (
                   <motion.span
                     layoutId="doc-tab-pill"
-                    transition={{ duration: 0.22, ease: EASE }}
-                    className="absolute inset-0 rounded-lg bg-[#142030] border border-signal/35 -z-0"
+                    transition={{ duration: 0.2, ease: EASE }}
+                    className="absolute inset-0 rounded-md bg-[#18181B] border border-[#3F3F46]"
                   />
                 )}
                 <span className="relative z-10 inline-flex items-center gap-2">
-                  <span className="font-mono-tabular text-[11px] text-signal">{tab.num}</span>
+                  <span className="font-mono-tabular text-[11px] text-[#F97316]">{tab.num}</span>
                   {tab.label}
                 </span>
               </button>

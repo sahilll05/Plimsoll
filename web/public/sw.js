@@ -1,4 +1,4 @@
-const CACHE_NAME = "plimsoll-offline-v2";
+const CACHE_NAME = "plimsoll-offline-v3";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

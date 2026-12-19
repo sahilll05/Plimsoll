@@ -7,10 +7,10 @@ interface ForestPlotProps {
 }
 
 const COLOR_MAP: Record<string, string> = {
-  regression: "#FB7185",
-  suspected: "#F5B942",
-  improvement: "#2DD4BF",
-  ok: "#38BDF8",
+  regression: "#EF4444",
+  suspected: "#F59E0B",
+  improvement: "#22C55E",
+  ok: "#A1A1AA",
 };
 
 const LEGEND_ITEMS = [
@@ -29,7 +29,7 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
 
   if (plotted.length === 0) {
     return (
-      <p className="text-sm text-[#9BB0C5] py-4">
+      <p className="text-sm text-[#A1A1AA] py-4">
         No numeric slice deltas available to plot.
       </p>
     );
@@ -59,7 +59,7 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
 
   return (
     <div className="space-y-3">
-      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono-tabular text-[#9BB0C5]">
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] font-mono-tabular text-[#A1A1AA]">
         {LEGEND_ITEMS.map((item) => (
           <span key={item.key} className="inline-flex items-center gap-1.5">
             <span
@@ -70,17 +70,16 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
             {item.label}
           </span>
         ))}
-        <span className="ml-auto text-[#6E839B]">95% paired CI · click bar to inspect</span>
+        <span className="ml-auto text-[#71717A]">95% paired CI · click bar to inspect</span>
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[rgba(148,184,218,0.12)] bg-[#070B11] p-3">
+      <div className="overflow-x-auto rounded-lg border border-[#27272A] bg-[#09090B] p-3">
         <svg
           viewBox={`0 0 ${width} ${height}`}
           className="w-full min-w-[600px]"
           role="img"
           aria-label="Forest plot of slice metric deltas and 95% confidence intervals"
         >
-          {/* Subtle vertical reference grid */}
           {[0.25, 0.5, 0.75].map((frac) => {
             const gx = padL + frac * plotW;
             return (
@@ -90,18 +89,17 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
                 y1={padT - 8}
                 x2={gx}
                 y2={height - 28}
-                stroke="rgba(148, 184, 218, 0.06)"
+                stroke="#18181B"
               />
             );
           })}
 
-          {/* Zero reference line */}
           <line
             x1={zeroX}
             y1={padT - 10}
             x2={zeroX}
             y2={height - 28}
-            stroke="rgba(148, 184, 218, 0.45)"
+            stroke="#52525B"
             strokeDasharray="4 4"
             strokeWidth={1.3}
           />
@@ -113,7 +111,7 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
             const x1 = xPos(ci[0]);
             const x2 = xPos(ci[1]);
             const xm = xPos(delta);
-            const color = COLOR_MAP[slc.classification] ?? "#38BDF8";
+            const color = COLOR_MAP[slc.classification] ?? "#A1A1AA";
             const isHovered = hoveredId === slc.id;
             const label =
               slc.definition.length > 36
@@ -148,8 +146,8 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
                   y={cy - rowH / 2 + 2}
                   width={width - 8}
                   height={rowH - 4}
-                  rx="5"
-                  fill={isHovered ? "rgba(56, 189, 248, 0.08)" : "transparent"}
+                  rx="4"
+                  fill={isHovered ? "#18181B" : "transparent"}
                 />
                 <text
                   x={padL - 12}
@@ -157,18 +155,17 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
                   textAnchor="end"
                   fontSize={11}
                   fontFamily="JetBrains Mono, monospace"
-                  fill={isHovered ? "#E9F0F6" : "#9BB0C5"}
+                  fill={isHovered ? "#FAFAFA" : "#A1A1AA"}
                 >
                   {label}
                 </text>
-                {/* CI whisker caps */}
                 <line
                   x1={x1}
                   y1={cy - 4}
                   x2={x1}
                   y2={cy + 4}
                   stroke={color}
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.65}
                   strokeWidth={1.5}
                 />
                 <line
@@ -177,10 +174,9 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
                   x2={x2}
                   y2={cy + 4}
                   stroke={color}
-                  strokeOpacity={0.6}
+                  strokeOpacity={0.65}
                   strokeWidth={1.5}
                 />
-                {/* CI bar */}
                 <line
                   x1={x1}
                   y1={cy}
@@ -189,23 +185,21 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
                   stroke={color}
                   strokeWidth={isHovered ? 3 : 2.2}
                 />
-                {/* Point estimate */}
                 <circle
                   cx={xm}
                   cy={cy}
-                  r={isHovered ? 5.5 : 4.2}
-                  fill="#070B11"
+                  r={isHovered ? 5.2 : 4}
+                  fill="#09090B"
                   stroke={color}
                   strokeWidth={2.2}
                 />
-                {/* Delta readout */}
                 <text
                   x={width - 10}
                   y={cy + 4}
                   textAnchor="end"
                   fontSize={10}
                   fontFamily="JetBrains Mono, monospace"
-                  fill={delta < 0 ? "#FDA4AF" : "#5EEAD4"}
+                  fill={delta < 0 ? "#FCA5A5" : "#4ADE80"}
                 >
                   {delta >= 0 ? "+" : ""}
                   {delta.toFixed(3)}
@@ -220,7 +214,7 @@ export function ForestPlot({ slices, onSelectSlice }: ForestPlotProps) {
             textAnchor="middle"
             fontSize={10.5}
             fontFamily="JetBrains Mono, monospace"
-            fill="#6E839B"
+            fill="#71717A"
           >
             0.000 (no change)
           </text>

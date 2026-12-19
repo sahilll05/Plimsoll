@@ -1,7 +1,7 @@
 # ADR-0004: Web Stack, Pyodide Pinning, and Privacy Enforcement
 
 ## Context
-Plimsoll's website (`web/`) must run the exact same Python evaluation core in the user's browser with zero server-side data handling, free static hosting (GitHub Pages), and strict Content-Security-Policy enforcement.
+Plimsoll's website (`web/`) must run the exact same Python evaluation core in the user's browser with zero server-side data handling, static hosting (Vercel via `vercel.json`), and strict Content-Security-Policy enforcement.
 
 ## Decision
 1. **Frontend Stack:** Vite + React + TypeScript + Tailwind CSS.

@@ -9,7 +9,7 @@
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![Typed: mypy strict](https://img.shields.io/badge/typing-mypy%20strict-informational.svg)](pyproject.toml)
-[![Browser App: Pyodide](https://img.shields.io/badge/web%20app-Pyodide%20WASM-8A2BE2.svg)](https://sahilll05.github.io/Plimsoll/)
+[![Browser App: Pyodide](https://img.shields.io/badge/web%20app-Pyodide%20WASM-8A2BE2.svg)](#4-browser-app-zero-data-upload)
 
 [Why Plimsoll](#why-the-name-plimsoll) · [Problem Statement](#problem-statement) · [How It Works](#how-it-works) · [Quick Start](#quick-start) · [Empirical Validation](#empirical-validation) · [Documentation](#documentation)
 
@@ -187,9 +187,7 @@ The Action uploads all report artifacts and posts or updates a single idempotent
 
 ### 4. Browser App (Zero Data Upload)
 
-The static site under [`web/`](web/) executes the exact `plimsoll` pure-Python wheel inside a Pyodide (`v0.27.5`) Web Worker, enforced by a strict Content Security Policy (`connect-src 'self' https://cdn.jsdelivr.net`). When GitHub Pages is enabled, it deploys to:
-
-**https://sahilll05.github.io/Plimsoll/**
+The static site under [`web/`](web/) executes the exact `plimsoll` pure-Python wheel inside a Pyodide (`v0.27.5`) Web Worker, enforced by a strict Content Security Policy (`connect-src 'self' https://cdn.jsdelivr.net`). It deploys directly on **Vercel** via [`vercel.json`](vercel.json) (`npm --prefix web run build` → `web/dist`).
 
 ---
 

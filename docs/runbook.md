@@ -35,13 +35,7 @@ Compare `data_hash`, `policy_hash`, `overall`, `rules`, and `slices` (excluding 
 
 Recommended GitHub **Settings -> Branches -> Branch protection rules** for `main`:
 - Require a pull request before merging.
-- Require status checks to pass before merging:
-  - `Lint, Typecheck, Test (Python 3.10)`
-  - `Lint, Typecheck, Test (Python 3.11)`
-  - `Lint, Typecheck, Test (Python 3.12)`
-  - `Security Audit (pip-audit)`
-  - `Verify action.yml on PASS and FAIL demo cases`
-  - `build-and-test` (from `pages.yml`)
+- Require status checks to pass before merging (if branch protection / CI checks are configured).
 - Disallow force pushes and branch deletions on `main`.
 
 ## 4. Publishing a Release (`vX.Y.Z`) via PyPI Trusted Publishing (OIDC)

@@ -10,10 +10,10 @@ interface SliceTableProps {
 type SortKey = "definition" | "n" | "delta" | "p_adjusted" | "classification";
 
 const BADGE_CLASSES: Record<SliceClassification, string> = {
-  regression: "bg-red-100 text-red-800 border-red-200",
-  suspected: "bg-amber-100 text-amber-800 border-amber-200",
-  improvement: "bg-emerald-100 text-emerald-800 border-emerald-200",
-  ok: "bg-slate-100 text-slate-700 border-slate-200",
+  regression: "bg-[#FB7185]/12 text-[#FDA4AF] border-[#FB7185]/35",
+  suspected: "bg-[#F5B942]/12 text-[#FCD34D] border-[#F5B942]/35",
+  improvement: "bg-[#2DD4BF]/12 text-[#5EEAD4] border-[#2DD4BF]/35",
+  ok: "bg-[rgba(148,184,218,0.1)] text-[#9BB0C5] border-[rgba(148,184,218,0.22)]",
 };
 
 export function SliceTable({ slices, onSelectSlice }: SliceTableProps) {
@@ -62,23 +62,23 @@ export function SliceTable({ slices, onSelectSlice }: SliceTableProps) {
         <label className="relative flex-1 min-w-[220px]">
           <span className="sr-only">Filter slices by feature or status</span>
           <Search
-            className="w-4 h-4 text-slate-400 absolute left-3 top-2.5"
+            className="w-4 h-4 text-[#6E839B] absolute left-3 top-2.5"
             aria-hidden="true"
           />
           <input
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Filter slices by feature or status..."
+            placeholder="Filter slices by feature or status…"
             aria-label="Filter slices by feature or status"
-            className="w-full pl-9 pr-3 py-1.5 text-sm border border-slate-300 rounded-md bg-white focus:outline-none focus:ring-2 focus:ring-slate-900"
+            className="w-full pl-9 pr-3 py-2 text-sm border border-[rgba(148,184,218,0.18)] rounded-lg bg-[#080D14] text-[#E9F0F6] placeholder:text-[#6E839B] focus:outline-none focus:border-signal/70 focus:ring-2 focus:ring-signal/20 transition"
           />
         </label>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
           aria-label="Filter by classification"
-          className="text-sm border border-slate-300 rounded-md px-2.5 py-1.5 bg-white"
+          className="text-sm border border-[rgba(148,184,218,0.18)] rounded-lg px-3 py-2 bg-[#080D14] text-[#E9F0F6] focus:outline-none focus:border-signal/70"
         >
           <option value="all">All statuses ({slices.length})</option>
           <option value="regression">Regression</option>
@@ -88,60 +88,60 @@ export function SliceTable({ slices, onSelectSlice }: SliceTableProps) {
         </select>
       </div>
 
-      <div className="overflow-x-auto border border-slate-200 rounded-lg">
+      <div className="overflow-x-auto border border-[rgba(148,184,218,0.14)] rounded-lg bg-[#080D14]">
         <table className="w-full text-sm text-left border-collapse">
-          <thead className="bg-slate-50 text-slate-700 border-b border-slate-200">
+          <thead className="bg-[#0E1622] text-[#9BB0C5] border-b border-[rgba(148,184,218,0.16)] font-mono-tabular text-[11px] uppercase tracking-[0.08em]">
             <tr>
-              <th className="py-2 px-3">
+              <th className="py-2.5 px-3">
                 <button
                   type="button"
                   onClick={() => toggleSort("definition")}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-slate-900"
+                  className="inline-flex items-center gap-1 hover:text-[#E9F0F6] cursor-pointer"
                 >
-                  Slice <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  Slice <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="py-2 px-3 text-right">
+              <th className="py-2.5 px-3 text-right">
                 <button
                   type="button"
                   onClick={() => toggleSort("n")}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-slate-900"
+                  className="inline-flex items-center gap-1 hover:text-[#E9F0F6] cursor-pointer"
                 >
-                  n <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  n <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="py-2 px-3 text-right">Base</th>
-              <th className="py-2 px-3 text-right">Cand</th>
-              <th className="py-2 px-3 text-right">
+              <th className="py-2.5 px-3 text-right">Base</th>
+              <th className="py-2.5 px-3 text-right">Cand</th>
+              <th className="py-2.5 px-3 text-right">
                 <button
                   type="button"
                   onClick={() => toggleSort("delta")}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-slate-900"
+                  className="inline-flex items-center gap-1 hover:text-[#E9F0F6] cursor-pointer"
                 >
-                  Delta <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  Delta <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="py-2 px-3 text-right">
+              <th className="py-2.5 px-3 text-right">
                 <button
                   type="button"
                   onClick={() => toggleSort("p_adjusted")}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-slate-900"
+                  className="inline-flex items-center gap-1 hover:text-[#E9F0F6] cursor-pointer"
                 >
-                  p_adj <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  p_adj <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </th>
-              <th className="py-2 px-3">
+              <th className="py-2.5 px-3">
                 <button
                   type="button"
                   onClick={() => toggleSort("classification")}
-                  className="inline-flex items-center gap-1 font-semibold hover:text-slate-900"
+                  className="inline-flex items-center gap-1 hover:text-[#E9F0F6] cursor-pointer"
                 >
-                  Status <ArrowUpDown className="w-3.5 h-3.5" aria-hidden="true" />
+                  Status <ArrowUpDown className="w-3 h-3" aria-hidden="true" />
                 </button>
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-slate-100 bg-white">
+          <tbody className="divide-y divide-[rgba(148,184,218,0.08)]">
             {filtered.map((slc) => (
               <tr
                 key={slc.id}
@@ -153,45 +153,43 @@ export function SliceTable({ slices, onSelectSlice }: SliceTableProps) {
                     onSelectSlice(slc);
                   }
                 }}
-                className="hover:bg-slate-50 cursor-pointer focus:outline-none focus:bg-slate-100"
+                className="hover:bg-[#111B29] cursor-pointer transition-colors focus:outline-none focus:bg-[#142031]"
               >
-                <td className="py-2 px-3 font-mono text-xs text-slate-800">
+                <td className="py-2.5 px-3 font-mono-tabular text-xs text-[#E9F0F6]">
                   <span className="inline-flex items-center gap-1.5">
                     {slc.protected && (
                       <Shield
-                        className="w-3.5 h-3.5 text-indigo-600 shrink-0"
+                        className="w-3.5 h-3.5 text-brass shrink-0"
                         aria-label="Protected slice"
                       />
                     )}
                     {slc.definition}
                   </span>
                 </td>
-                <td className="py-2 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 text-right font-mono-tabular text-xs text-[#9BB0C5]">
                   {slc.n.toLocaleString()}
                 </td>
-                <td className="py-2 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 text-right font-mono-tabular text-xs text-[#9BB0C5]">
                   {slc.baseline !== null ? slc.baseline.toFixed(4) : "—"}
                 </td>
-                <td className="py-2 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 text-right font-mono-tabular text-xs text-[#E9F0F6]">
                   {slc.candidate !== null ? slc.candidate.toFixed(4) : "—"}
                 </td>
                 <td
-                  className={`py-2 px-3 text-right tabular-nums font-semibold ${
-                    slc.delta !== null && slc.delta < 0
-                      ? "text-red-700"
-                      : "text-emerald-700"
+                  className={`py-2.5 px-3 text-right font-mono-tabular text-xs font-semibold ${
+                    slc.delta !== null && slc.delta < 0 ? "text-[#FDA4AF]" : "text-[#5EEAD4]"
                   }`}
                 >
                   {slc.delta !== null
                     ? `${slc.delta >= 0 ? "+" : ""}${slc.delta.toFixed(4)}`
                     : "—"}
                 </td>
-                <td className="py-2 px-3 text-right tabular-nums">
+                <td className="py-2.5 px-3 text-right font-mono-tabular text-xs text-[#9BB0C5]">
                   {slc.p_adjusted.toExponential(2)}
                 </td>
-                <td className="py-2 px-3">
+                <td className="py-2.5 px-3">
                   <span
-                    className={`inline-block text-xs px-2 py-0.5 rounded border font-medium ${
+                    className={`inline-block font-mono-tabular text-[11px] uppercase tracking-[0.06em] px-2 py-0.5 rounded-full border font-medium ${
                       BADGE_CLASSES[slc.classification]
                     }`}
                   >
@@ -202,7 +200,7 @@ export function SliceTable({ slices, onSelectSlice }: SliceTableProps) {
             ))}
             {filtered.length === 0 && (
               <tr>
-                <td colSpan={7} className="py-6 text-center text-slate-500">
+                <td colSpan={7} className="py-8 text-center text-sm text-[#6E839B]">
                   No slices match your current filter.
                 </td>
               </tr>

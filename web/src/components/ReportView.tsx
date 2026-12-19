@@ -1,5 +1,13 @@
 import { useState } from "react";
-import { AlertTriangle, CheckCircle2, Copy, Download, XCircle } from "lucide-react";
+import {
+  AlertTriangle,
+  Check,
+  CheckCircle2,
+  Copy,
+  Download,
+  Fingerprint,
+  XCircle,
+} from "lucide-react";
 import type { ReportData, SliceResult } from "../types/plimsoll";
 import { ForestPlot } from "./ForestPlot";
 import { SliceDrawer } from "./SliceDrawer";
@@ -21,21 +29,63 @@ function downloadText(filename: string, content: string, mime: string) {
   URL.revokeObjectURL(url);
 }
 
+function CopyHash({ label, value }: { label: string; value: string }) {
+  const [copied, setCopied] = useState(false);
+
+  async function handleCopy() {
+    await navigator.clipboard.writeText(value);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 1800);
+  }
+
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-lg bg-[#070B11] border border-[rgba(148,184,218,0.12)] px-3 py-2 min-w-0">
+      <div className="min-w-0">
+        <span className="font-mono-tabular text-[10px] uppercase tracking-[0.12em] text-[#6E839B] block">
+          {label}
+        </span>
+        <span className="font-mono-tabular text-xs text-[#CBD7E4] break-all">{value}</span>
+      </div>
+      <button
+        type="button"
+        onClick={() => void handleCopy()}
+        aria-label={`Copy ${label}`}
+        className="p-1.5 rounded-md border border-[rgba(148,184,218,0.16)] text-[#9BB0C5] hover:text-[#E9F0F6] hover:bg-[#141E2C] transition shrink-0 cursor-pointer"
+      >
+        {copied ? (
+          <Check className="w-3.5 h-3.5 text-pass" aria-hidden="true" />
+        ) : (
+          <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+        )}
+      </button>
+    </div>
+  );
+}
+
 export function ReportView({ report, exportsData, onRequestExports }: ReportViewProps) {
   const [selectedSlice, setSelectedSlice] = useState<SliceResult | null>(null);
   const [copied, setCopied] = useState(false);
 
   const bannerConfig = {
     PASS: {
-      bg: "bg-emerald-50 border-emerald-500 text-emerald-900",
+      panel: "border-[#2DD4BF]/40 bg-gradient-to-r from-[#2DD4BF]/[0.12] via-[#0E1823]/95 to-[#0C131D]/95",
+      bar: "bg-[#2DD4BF]",
+      text: "text-[#5EEAD4]",
+      dot: "bg-[#2DD4BF] text-[#2DD4BF]",
       Icon: CheckCircle2,
     },
     WARN: {
-      bg: "bg-amber-50 border-amber-500 text-amber-900",
+      panel: "border-[#F5B942]/40 bg-gradient-to-r from-[#F5B942]/[0.12] via-[#0E1823]/95 to-[#0C131D]/95",
+      bar: "bg-[#F5B942]",
+      text: "text-[#FCD34D]",
+      dot: "bg-[#F5B942] text-[#F5B942]",
       Icon: AlertTriangle,
     },
     FAIL: {
-      bg: "bg-red-50 border-red-500 text-red-900",
+      panel: "border-[#FB7185]/45 bg-gradient-to-r from-[#FB7185]/[0.13] via-[#13121B]/95 to-[#0C131D]/95",
+      bar: "bg-[#FB7185]",
+      text: "text-[#FDA4AF]",
+      dot: "bg-[#FB7185] text-[#FB7185]",
       Icon: XCircle,
     },
   }[report.verdict];
@@ -54,29 +104,38 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
 
   return (
     <div className="space-y-6">
+      {/* Verdict banner */}
       <div
         role="status"
         aria-live="polite"
         data-testid="verdict-banner"
-        className={`border-l-4 rounded-lg p-4 flex flex-wrap items-center justify-between gap-4 ${bannerConfig.bg}`}
+        className={`relative overflow-hidden rounded-xl border p-5 sm:p-6 flex flex-wrap items-center justify-between gap-4 ${bannerConfig.panel}`}
       >
-        <div className="flex items-start gap-3">
-          <VerdictIcon className="w-6 h-6 shrink-0 mt-0.5" aria-hidden="true" />
+        <span className={`absolute left-0 top-0 bottom-0 w-1.5 ${bannerConfig.bar}`} aria-hidden="true" />
+        <div className="flex items-start gap-3.5 pl-2">
+          <VerdictIcon className={`w-7 h-7 shrink-0 mt-0.5 ${bannerConfig.text}`} aria-hidden="true" />
           <div>
-            <h2 className="text-lg font-bold">Verdict: {report.verdict}</h2>
-            <p className="text-sm mt-0.5">{report.summary}</p>
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h2 className={`font-display text-2xl font-bold tracking-tight ${bannerConfig.text}`}>
+                Verdict: {report.verdict}
+              </h2>
+              <span className="relative inline-flex w-2 h-2 rounded-full live-dot">
+                <span className={`w-2 h-2 rounded-full ${bannerConfig.dot}`} />
+              </span>
+            </div>
+            <p className="text-sm text-[#CBD7E4] mt-1 max-w-2xl leading-relaxed">{report.summary}</p>
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 pl-2">
           <button
             type="button"
             onClick={() =>
               downloadText("report.json", JSON.stringify(report, null, 2), "application/json")
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#0B121B] border border-[rgba(148,184,218,0.22)] text-[#E9F0F6] hover:border-signal/50 hover:bg-[#142030] transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" /> JSON
+            <Download className="w-3.5 h-3.5 text-signal" aria-hidden="true" /> JSON
           </button>
           <button
             type="button"
@@ -87,9 +146,9 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
                 downloadText("report.md", exportsData.reportMd, "text/markdown");
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#0B121B] border border-[rgba(148,184,218,0.22)] text-[#E9F0F6] hover:border-signal/50 hover:bg-[#142030] transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" /> Markdown
+            <Download className="w-3.5 h-3.5 text-signal" aria-hidden="true" /> Markdown
           </button>
           <button
             type="button"
@@ -100,85 +159,104 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
                 downloadText("report.html", exportsData.reportHtml, "text/html");
               }
             }}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-white border border-slate-300 text-slate-800 hover:bg-slate-50"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium rounded-lg bg-[#0B121B] border border-[rgba(148,184,218,0.22)] text-[#E9F0F6] hover:border-signal/50 hover:bg-[#142030] transition cursor-pointer"
           >
-            <Download className="w-3.5 h-3.5" aria-hidden="true" /> HTML
+            <Download className="w-3.5 h-3.5 text-signal" aria-hidden="true" /> HTML
           </button>
           <button
             type="button"
-            onClick={copyPrComment}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-md bg-slate-900 text-white hover:bg-slate-800"
+            onClick={() => void copyPrComment()}
+            className="btn-signal inline-flex items-center gap-1.5 px-3.5 py-2 text-xs rounded-lg cursor-pointer"
           >
-            <Copy className="w-3.5 h-3.5" aria-hidden="true" />
-            {copied ? "Copied PR Comment!" : "Copy PR Comment"}
+            {copied ? (
+              <Check className="w-3.5 h-3.5" aria-hidden="true" />
+            ) : (
+              <Copy className="w-3.5 h-3.5" aria-hidden="true" />
+            )}
+            {copied ? "Copied PR Comment" : "Copy PR Comment"}
           </button>
         </div>
       </div>
 
+      {/* KPI telemetry strip */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-xs text-slate-500">Metric</div>
-          <div className="text-lg font-bold text-slate-900 mt-0.5">{report.overall.metric}</div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-xs text-slate-500">Baseline</div>
-          <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
-            {report.overall.baseline !== null ? report.overall.baseline.toFixed(4) : "—"}
+        {[
+          { label: "Metric", value: report.overall.metric, tone: "text-[#E9F0F6]" },
+          {
+            label: "Baseline",
+            value: report.overall.baseline !== null ? report.overall.baseline.toFixed(4) : "—",
+            tone: "text-[#9BB0C5]",
+          },
+          {
+            label: "Candidate",
+            value: report.overall.candidate !== null ? report.overall.candidate.toFixed(4) : "—",
+            tone: "text-[#E9F0F6]",
+          },
+          {
+            label: "Overall Delta",
+            value:
+              report.overall.delta !== null
+                ? `${report.overall.delta >= 0 ? "+" : ""}${report.overall.delta.toFixed(4)}`
+                : "—",
+            tone:
+              report.overall.delta !== null && report.overall.delta < 0
+                ? "text-[#FDA4AF]"
+                : "text-[#5EEAD4]",
+          },
+          {
+            label: "Rows Evaluated",
+            value: report.overall.n.toLocaleString(),
+            tone: "text-signal-bright",
+          },
+        ].map((kpi) => (
+          <div key={kpi.label} className="hull-panel p-4">
+            <div className="font-mono-tabular text-[10px] uppercase tracking-[0.14em] text-[#6E839B]">
+              {kpi.label}
+            </div>
+            <div className={`font-mono-tabular text-lg font-semibold mt-1.5 ${kpi.tone}`}>
+              {kpi.value}
+            </div>
           </div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-xs text-slate-500">Candidate</div>
-          <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
-            {report.overall.candidate !== null ? report.overall.candidate.toFixed(4) : "—"}
-          </div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-xs text-slate-500">Overall Delta</div>
-          <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
-            {report.overall.delta !== null
-              ? `${report.overall.delta >= 0 ? "+" : ""}${report.overall.delta.toFixed(4)}`
-              : "—"}
-          </div>
-        </div>
-        <div className="bg-white border border-slate-200 rounded-lg p-3">
-          <div className="text-xs text-slate-500">Rows Evaluated</div>
-          <div className="text-lg font-bold text-slate-900 mt-0.5 tabular-nums">
-            {report.overall.n.toLocaleString()}
-          </div>
-        </div>
+        ))}
       </div>
 
-      <section className="bg-white border border-slate-200 rounded-lg p-4">
-        <h3 className="text-base font-semibold text-slate-900 mb-3">Policy Rules</h3>
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm text-left">
-            <thead className="bg-slate-50 text-slate-600 border-b border-slate-200">
+      {/* Policy rules */}
+      <section className="hull-panel p-5 space-y-3">
+        <div className="flex items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-semibold text-[#E9F0F6]">Policy Rules</h3>
+          <span className="font-mono-tabular text-[11px] text-[#6E839B]">
+            {report.rules.length} evaluated
+          </span>
+        </div>
+        <div className="overflow-x-auto rounded-lg border border-[rgba(148,184,218,0.12)] bg-[#080D14]">
+          <table className="w-full text-sm text-left border-collapse">
+            <thead className="bg-[#0E1622] text-[#9BB0C5] border-b border-[rgba(148,184,218,0.14)] font-mono-tabular text-[11px] uppercase tracking-[0.08em]">
               <tr>
-                <th className="py-2 px-3">Rule</th>
-                <th className="py-2 px-3">Type</th>
-                <th className="py-2 px-3">Status</th>
-                <th className="py-2 px-3">Message</th>
+                <th className="py-2.5 px-3">Rule</th>
+                <th className="py-2.5 px-3">Type</th>
+                <th className="py-2.5 px-3">Status</th>
+                <th className="py-2.5 px-3">Evidence</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[rgba(148,184,218,0.08)]">
               {report.rules.map((r) => (
                 <tr key={r.id}>
-                  <td className="py-2 px-3 font-mono text-xs">{r.id}</td>
-                  <td className="py-2 px-3 font-mono text-xs text-slate-600">{r.type}</td>
-                  <td className="py-2 px-3 font-semibold uppercase text-xs">
+                  <td className="py-2.5 px-3 font-mono-tabular text-xs text-[#E9F0F6]">{r.id}</td>
+                  <td className="py-2.5 px-3 font-mono-tabular text-xs text-[#6E839B]">{r.type}</td>
+                  <td className="py-2.5 px-3">
                     <span
-                      className={
+                      className={`inline-block font-mono-tabular text-[10px] font-semibold uppercase tracking-[0.08em] px-2 py-0.5 rounded-full border ${
                         r.status === "fail"
-                          ? "text-red-700"
+                          ? "bg-[#FB7185]/12 text-[#FDA4AF] border-[#FB7185]/35"
                           : r.status === "warn"
-                            ? "text-amber-700"
-                            : "text-emerald-700"
-                      }
+                            ? "bg-[#F5B942]/12 text-[#FCD34D] border-[#F5B942]/35"
+                            : "bg-[#2DD4BF]/12 text-[#5EEAD4] border-[#2DD4BF]/35"
+                      }`}
                     >
                       {r.status}
                     </span>
                   </td>
-                  <td className="py-2 px-3 text-slate-700">{r.message}</td>
+                  <td className="py-2.5 px-3 text-xs text-[#CBD7E4]">{r.message}</td>
                 </tr>
               ))}
             </tbody>
@@ -186,24 +264,40 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
         </div>
       </section>
 
-      <section className="bg-white border border-slate-200 rounded-lg p-4">
-        <h3 className="text-base font-semibold text-slate-900 mb-2">
-          Forest Plot (Top 15 Slices)
-        </h3>
+      {/* Forest plot */}
+      <section className="hull-panel p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-semibold text-[#E9F0F6]">
+            Forest Plot (Top 15 Slices)
+          </h3>
+          <span className="font-mono-tabular text-[11px] text-[#6E839B]">
+            BH-FDR adjusted evaluation
+          </span>
+        </div>
         <ForestPlot slices={report.slices} onSelectSlice={setSelectedSlice} />
       </section>
 
-      <section className="bg-white border border-slate-200 rounded-lg p-4">
-        <h3 className="text-base font-semibold text-slate-900 mb-3">
-          Slices ({report.slices.length}) — click any row for details
-        </h3>
+      {/* Slice table */}
+      <section className="hull-panel p-5 space-y-3">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-display text-lg font-semibold text-[#E9F0F6]">
+            Discovered Slices ({report.slices.length})
+          </h3>
+          <span className="font-mono-tabular text-[11px] text-[#6E839B]">
+            Click any row for McNemar &amp; parent drilldown
+          </span>
+        </div>
         <SliceTable slices={report.slices} onSelectSlice={setSelectedSlice} />
       </section>
 
+      {/* Data quality warnings */}
       {report.data_quality.warnings.length > 0 && (
-        <section className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-          <h3 className="text-sm font-semibold text-amber-900 mb-1">Data Quality Warnings</h3>
-          <ul className="list-disc pl-5 text-sm text-amber-800 space-y-1">
+        <section className="rounded-xl border border-[#F5B942]/35 bg-[#F5B942]/[0.07] p-5 space-y-2">
+          <h3 className="font-display text-sm font-semibold text-[#FCD34D] flex items-center gap-2">
+            <AlertTriangle className="w-4 h-4" aria-hidden="true" />
+            Data Quality Warnings
+          </h3>
+          <ul className="list-disc pl-5 text-sm text-[#EED9A4] space-y-1">
             {report.data_quality.warnings.map((w, i) => (
               <li key={i}>{w}</li>
             ))}
@@ -211,23 +305,34 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
         </section>
       )}
 
-      <section className="bg-white border border-slate-200 rounded-lg p-4">
+      {/* Effective policy */}
+      <section className="hull-panel p-5">
         <details>
-          <summary className="cursor-pointer text-sm font-semibold text-slate-800">
-            Effective Policy (JSON)
+          <summary className="cursor-pointer font-display text-sm font-semibold text-[#E9F0F6] select-none">
+            Effective Policy (Canonical JSON)
           </summary>
-          <pre className="mt-3 p-3 bg-slate-900 text-slate-100 rounded-md text-xs overflow-x-auto">
+          <pre className="mt-3 p-4 bg-[#060A10] border border-[rgba(148,184,218,0.14)] text-[#CBD7E4] rounded-lg font-mono-tabular text-xs overflow-x-auto leading-relaxed">
             {JSON.stringify(report.effective_policy, null, 2)}
           </pre>
         </details>
       </section>
 
-      <footer className="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
-        <span>Plimsoll v{report.meta.tool_version}</span>
-        <span>data: {report.meta.data_hash}</span>
-        <span>policy: {report.meta.policy_hash}</span>
-        <span>seed: {report.meta.random_seed}</span>
-      </footer>
+      {/* Audit hashes (div, not second <footer> landmark) */}
+      <div className="hull-panel p-5 space-y-3" aria-label="Audit and reproducibility hashes">
+        <div className="flex items-center justify-between gap-2 flex-wrap">
+          <span className="inline-flex items-center gap-2 font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-signal">
+            <Fingerprint className="w-4 h-4" aria-hidden="true" />
+            Audit &amp; Reproducibility Seal
+          </span>
+          <span className="font-mono-tabular text-[11px] text-[#6E839B]">
+            Plimsoll v{report.meta.tool_version} · seed {report.meta.random_seed}
+          </span>
+        </div>
+        <div className="grid md:grid-cols-2 gap-3">
+          <CopyHash label="Data SHA-256" value={report.meta.data_hash} />
+          <CopyHash label="Policy SHA-256" value={report.meta.policy_hash} />
+        </div>
+      </div>
 
       <SliceDrawer
         slice={selectedSlice}

@@ -6,7 +6,6 @@
 
 *Named after the Plimsoll line — the mark that stops a ship sailing overloaded — it draws a line your model must not cross.*
 
-[![CI](https://github.com/sahilll05/Plimsoll/actions/workflows/ci.yml/badge.svg)](https://github.com/sahilll05/Plimsoll/actions/workflows/ci.yml)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/downloads/)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-green.svg)](LICENSE)
 [![Typed: mypy strict](https://img.shields.io/badge/typing-mypy%20strict-informational.svg)](pyproject.toml)

@@ -44,6 +44,7 @@ node_modules/
 web/dist/
 web/.vite/
 web/public/wheels/
+!web/public/wheels/*.whl
 playwright-report/
 test-results/
 *.tsbuildinfo

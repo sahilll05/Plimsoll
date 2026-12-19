@@ -2,9 +2,9 @@
 
 <!-- Short description of what this PR changes and why. -->
 
-## Linked Spec Sections
+## Linked Issues / Docs
 
-- Refs: `PROJECT_DETAIL.md` §
+- Refs: #
 
 ## How Tested
 

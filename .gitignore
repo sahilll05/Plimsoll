@@ -65,3 +65,7 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+
+# Local internal planning docs (excluded from GitHub)
+docs/PROJECT_DETAIL.md
+docs/RULES.md

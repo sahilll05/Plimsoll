@@ -16,6 +16,5 @@
 ## Checklist
 
 - [ ] Follows Conventional Commits and stays within current milestone scope
-- [ ] `PROGRESS.md` and relevant docs/ADRs updated
+- [ ] Relevant docs/ADRs updated
 - [ ] No secrets, large binaries, or real user data included
-- [ ] Any `REVIEW-REQUIRED` files flagged in `PROGRESS.md`

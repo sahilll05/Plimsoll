@@ -331,7 +331,7 @@ def latency_p95_summary(
 ) -> LatencySummary:
     """Compute p95 latency and paired bootstrap 95% CIs for baseline, candidate, and ratio.
 
-    Uses ``numpy.percentile(..., 95, method="higher")`` per PROJECT_DETAIL §8.3.
+    Uses ``numpy.percentile(..., 95, method="higher")``.
     """
     n = base_lat.shape[0]
     if n == 0 or cand_lat.shape[0] != n:

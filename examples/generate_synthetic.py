@@ -42,7 +42,7 @@ class SyntheticConfig:
 
 
 def default_fraud_regression_slice() -> InjectedSlice:
-    """Default APAC high-amount regression slice matching PROJECT_DETAIL §2."""
+    """Default APAC high-amount regression slice for the fraud demo."""
     return InjectedSlice(
         definition="region == 'APAC' AND amount > 500",
         effect=-0.06,

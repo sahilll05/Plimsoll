@@ -12,12 +12,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 - **M6 — Launch polish:**
   - Complete [README.md](README.md) with concrete `fraud_demo` walkthrough, CLI/Python/Action/Web quick starts, empirical validation numbers, tool comparison, and limitations links.
-  - Operations & reproducibility runbook ([docs/runbook.md](docs/runbook.md)), `ADR-0005` (bootstrap p-value & OIDC release publishing), and [docs/learning/M6.md](docs/learning/M6.md).
+  - Operations & reproducibility runbook ([docs/runbook.md](docs/runbook.md)) and `ADR-0005` (bootstrap p-value & OIDC release publishing).
   - Release workflow (`.github/workflows/release.yml`) building sdist + wheel with `twine check`, creating GitHub Releases, and publishing to PyPI via Trusted Publishing (OIDC).
   - Continuous dependency vulnerability scanning (`pip-audit`) in `.github/workflows/ci.yml`; widened `pyarrow` (`<26.0`) and `rich` (`<16.0`) bounds in `pyproject.toml`.
 - **M5 — Website (Pyodide + Vite/React/Tailwind):**
   - `ADR-0004` documenting pinned Pyodide `v0.27.5` (SRI-verified `pyodide.mjs`), zero-PyPI wheel loading via same-origin `fetch` + `zipfile`, strict CSP, and browser cell/size limits.
-  - Core documentation pages (`docs/architecture.md`, `docs/policy-reference.md`, `docs/limitations.md`) and `docs/learning/M5.md`.
+  - Core documentation pages (`docs/architecture.md`, `docs/policy-reference.md`, `docs/limitations.md`).
   - Static web app (`web/`) using Vite + React + TypeScript + Tailwind CSS, Service Worker offline cache (`sw.js`), and Pyodide Web Worker (`pyodide.worker.ts`) running the identical `plimsoll` wheel client-side.
   - Interactive Run Check, Report (SVG forest plot, sortable slice table, slice detail drawer, JSON/MD/HTML export + Copy PR Comment), Examples, and Docs views.
   - Vitest unit tests, Playwright smoke/privacy e2e test (`smoke.spec.ts`), `.github/workflows/pages.yml`, and `npm` Dependabot config.

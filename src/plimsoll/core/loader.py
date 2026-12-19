@@ -296,7 +296,7 @@ def load_dataset(
         Validated :class:`Dataset` object ready for evaluation and slicing.
 
     Raises:
-        DataValidationError: If any validation rule in PROJECT_DETAIL §6.2 fails.
+        DataValidationError: If any dataset validation rule fails.
     """
     df = _read_dataframe(data)
     df.columns = [str(c) for c in df.columns]

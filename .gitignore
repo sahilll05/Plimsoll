@@ -67,5 +67,8 @@ Thumbs.db
 .idea/
 
 # Local internal planning docs (excluded from GitHub)
+PROGRESS.md
 docs/PROJECT_DETAIL.md
 docs/RULES.md
+docs/ideas.md
+docs/learning/

@@ -1,4 +1,4 @@
-"""Run all validation experiments (PROJECT_DETAIL §16.2)."""
+"""Run all validation experiments."""
 
 from __future__ import annotations
 

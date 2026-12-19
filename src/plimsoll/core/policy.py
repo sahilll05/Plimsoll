@@ -331,7 +331,7 @@ def decide_verdict(
         results: Evaluated rule results.
         on_insufficient: ``"warn"`` or ``"fail"``.
         has_label: Whether ground-truth labels are present. When ``False``,
-            the verdict ceiling is ``"WARN"`` at most (PROJECT_DETAIL §9.9).
+            the verdict ceiling is ``"WARN"`` at most.
 
     Returns:
         ``"PASS"``, ``"WARN"``, or ``"FAIL"``.

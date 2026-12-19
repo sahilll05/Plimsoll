@@ -74,7 +74,7 @@ on_insufficient_data: warn
 
 
 def test_load_full_policy_from_yaml() -> None:
-    """Validates the full policy from PROJECT_DETAIL §7."""
+    """Validates the full policy schema."""
     policy = load_policy_from_yaml(FULL_POLICY_YAML)
     assert isinstance(policy, Policy)
     assert policy.version == 1

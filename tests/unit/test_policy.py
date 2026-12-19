@@ -227,7 +227,7 @@ def test_overall_delta_fail_and_missing_latency_warn_and_all_pass() -> None:
     ],
 )
 def test_decide_verdict_truth_table(statuses: list[str], on_insuff: str, expected: str) -> None:
-    """Verdict logic matches deterministic truth table from PROJECT_DETAIL §7.3."""
+    """Verdict logic matches the deterministic policy truth table."""
     rules = [
         RuleResult(id=f"r{i}", type="overall_delta", status=s, message=s)  # type: ignore[arg-type]
         for i, s in enumerate(statuses)

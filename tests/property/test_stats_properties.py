@@ -7,8 +7,8 @@ import pytest
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from releasegate.core.metrics import f1_score
-from releasegate.core.stats import (
+from plimsoll.core.metrics import f1_score
+from plimsoll.core.stats import (
     benjamini_hochberg,
     mcnemar_exact_one_sided,
     paired_bootstrap_delta,

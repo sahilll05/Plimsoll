@@ -8,9 +8,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from releasegate.core.errors import DataValidationError
-from releasegate.core.loader import load_dataset
-from releasegate.core.schema import Policy, load_policy_from_yaml
+from plimsoll.core.errors import DataValidationError
+from plimsoll.core.loader import load_dataset
+from plimsoll.core.schema import Policy, load_policy_from_yaml
 
 
 def _make_df(n: int = 500, *, seed: int = 42) -> pd.DataFrame:

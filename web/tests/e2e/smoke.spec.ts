@@ -24,8 +24,8 @@ test("loads fraud example in Pyodide, asserts FAIL verdict, export works, and ze
   await page.goto("/");
   await expect(page.getByText(/Privacy by design/i)).toBeVisible();
 
-  // Wait for Pyodide worker to initialize and install the local releasegate wheel
-  await expect(page.getByText(/Python ready \(releasegate v0\.1\.0\)/)).toBeVisible({
+  // Wait for Pyodide worker to initialize and install the local plimsoll wheel
+  await expect(page.getByText(/Python ready \(plimsoll v0\.1\.0\)/)).toBeVisible({
     timeout: 120_000,
   });
 

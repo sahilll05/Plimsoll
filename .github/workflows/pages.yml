@@ -26,7 +26,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Build pure-Python releasegate wheel into web/public/wheels
+      - name: Build pure-Python plimsoll wheel into web/public/wheels
         run: |
           python -m pip install --upgrade pip
           python -m pip wheel --no-deps --wheel-dir web/public/wheels .

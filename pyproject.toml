@@ -3,7 +3,7 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "releasegate"
+name = "plimsoll"
 version = "0.1.0"
 description = "Statistical slice-level regression gating for ML model promotion"
 readme = "README.md"
@@ -58,18 +58,18 @@ dev = [
 ]
 
 [project.scripts]
-releasegate = "releasegate.cli.main:cli_entrypoint"
+plimsoll = "plimsoll.cli.main:cli_entrypoint"
 
 [project.urls]
-Homepage = "https://github.com/sahilll05/ReleaseGate"
-Repository = "https://github.com/sahilll05/ReleaseGate"
-Issues = "https://github.com/sahilll05/ReleaseGate/issues"
+Homepage = "https://github.com/sahilll05/Plimsoll"
+Repository = "https://github.com/sahilll05/Plimsoll"
+Issues = "https://github.com/sahilll05/Plimsoll/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-releasegate = ["py.typed", "templates/*"]
+plimsoll = ["py.typed", "templates/*"]
 
 [tool.ruff]
 target-version = "py310"
@@ -84,7 +84,7 @@ ignore = []
 "tests/integration/test_github_upsert.py" = ["N802"]
 
 [tool.ruff.lint.isort]
-known-first-party = ["releasegate"]
+known-first-party = ["plimsoll"]
 
 [tool.mypy]
 strict = true
@@ -96,10 +96,10 @@ no_implicit_reexport = true
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["."]
-addopts = "--cov=releasegate --cov-report=term-missing --cov-fail-under=80"
+addopts = "--cov=plimsoll --cov-report=term-missing --cov-fail-under=80"
 
 [tool.coverage.run]
-source = ["src/releasegate"]
+source = ["src/plimsoll"]
 branch = true
 
 [tool.coverage.report]

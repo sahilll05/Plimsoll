@@ -14,7 +14,7 @@ import type {
   ReportData,
   WorkerInMessage,
   WorkerOutMessage,
-} from "./types/releasegate";
+} from "./types/plimsoll";
 import {
   applyColumnMappingToYaml,
   type ColumnGuess,
@@ -78,7 +78,7 @@ export function App() {
 
     const base = import.meta.env.BASE_URL || "/";
     const wheelUrl = new URL(
-      `${base}wheels/releasegate-0.1.0-py3-none-any.whl`,
+      `${base}wheels/plimsoll-0.1.0-py3-none-any.whl`,
       window.location.origin
     ).toString();
 
@@ -151,7 +151,7 @@ export function App() {
     setErrorMsg(null);
     if (buffer.byteLength > MAX_FILE_BYTES) {
       setErrorMsg(
-        `File '${name}' (${(buffer.byteLength / (1024 * 1024)).toFixed(1)} MB) exceeds the 100 MB browser limit. Use the CLI: pip install releasegate[cli] && releasegate check --data "${name}" --policy policy.yaml`
+        `File '${name}' (${(buffer.byteLength / (1024 * 1024)).toFixed(1)} MB) exceeds the 100 MB browser limit. Use the CLI: pip install plimsoll[cli] && plimsoll check --data "${name}" --policy policy.yaml`
       );
       return;
     }
@@ -209,7 +209,7 @@ export function App() {
           <div className="flex items-center gap-2.5">
             <ShieldCheck className="w-6 h-6 text-emerald-400" aria-hidden="true" />
             <div>
-              <h1 className="text-lg font-bold tracking-tight">ReleaseGate</h1>
+              <h1 className="text-lg font-bold tracking-tight">Plimsoll</h1>
               <p className="text-xs text-slate-300">
                 Paired statistical slice regression gate (Pyodide v0.27.5)
               </p>
@@ -251,7 +251,7 @@ export function App() {
             your device.
           </span>
           <span className="text-emerald-800 font-mono">
-            {workerReady ? `Python ready (releasegate v${pyVersion})` : "Loading Pyodide..."}
+            {workerReady ? `Python ready (plimsoll v${pyVersion})` : "Loading Pyodide..."}
           </span>
         </div>
       </div>
@@ -522,11 +522,11 @@ export function App() {
 
       <footer className="border-t border-slate-200 bg-white text-xs text-slate-500">
         <div className="max-w-6xl mx-auto px-4 py-3 flex flex-wrap justify-between gap-2">
-          <span>ReleaseGate v0.1.0 · Apache-2.0 · Zero telemetry</span>
+          <span>Plimsoll v0.1.0 · Apache-2.0 · Zero telemetry</span>
           <span>
             {commitSha ? (
               <a
-                href={`https://github.com/sahilll05/ReleaseGate/commit/${commitSha}`}
+                href={`https://github.com/sahilll05/Plimsoll/commit/${commitSha}`}
                 className="underline hover:text-slate-800"
               >
                 commit {commitSha.slice(0, 7)}

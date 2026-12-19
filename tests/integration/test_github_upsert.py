@@ -7,7 +7,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from typing import Any
 
-from releasegate.integrations.github import (
+from plimsoll.integrations.github import (
     REPORT_MARKER,
     find_existing_comment_id,
     upsert_pr_comment,
@@ -68,13 +68,13 @@ def _start_mock_server(state: _MockGitHubState) -> tuple[HTTPServer, str]:
 
 
 def test_find_existing_comment_id() -> None:
-    """Finds comment containing hidden releasegate marker or returns None."""
+    """Finds comment containing hidden plimsoll marker or returns None."""
     assert find_existing_comment_id([{"id": 1, "body": "unrelated"}]) is None
     assert (
         find_existing_comment_id(
             [
                 {"id": 1, "body": "lgtm"},
-                {"id": 42, "body": f"{REPORT_MARKER}\n## ReleaseGate Verdict: PASS"},
+                {"id": 42, "body": f"{REPORT_MARKER}\n## Plimsoll Verdict: PASS"},
             ]
         )
         == 42
@@ -87,7 +87,7 @@ def test_upsert_pr_comment_creates_then_updates() -> None:
     server, base_url = _start_mock_server(state)
     try:
         action1, cid1 = upsert_pr_comment(
-            "sahilll05/ReleaseGate",
+            "sahilll05/Plimsoll",
             7,
             f"{REPORT_MARKER}\nfirst report",
             "dummy-token",
@@ -98,7 +98,7 @@ def test_upsert_pr_comment_creates_then_updates() -> None:
         assert len(state.comments) == 1
 
         action2, cid2 = upsert_pr_comment(
-            "sahilll05/ReleaseGate",
+            "sahilll05/Plimsoll",
             7,
             f"{REPORT_MARKER}\nupdated report",
             "dummy-token",

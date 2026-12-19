@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from releasegate.core.errors import ComputationError
-from releasegate.core.loader import load_dataset
-from releasegate.core.metrics import (
+from plimsoll.core.errors import ComputationError
+from plimsoll.core.loader import load_dataset
+from plimsoll.core.metrics import (
     accuracy_score,
     binary_confusion_counts,
     compute_delta,
@@ -23,7 +23,7 @@ from releasegate.core.metrics import (
     rmse_score,
     roc_auc_score,
 )
-from releasegate.core.schema import load_policy_from_yaml
+from plimsoll.core.schema import load_policy_from_yaml
 
 
 def test_direction_normalization_higher_and_lower_better() -> None:

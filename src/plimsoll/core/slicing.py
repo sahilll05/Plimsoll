@@ -17,8 +17,8 @@ import numpy as np
 import pandas as pd
 from numpy.typing import NDArray
 
-from releasegate.core.errors import PolicyError
-from releasegate.core.schema import PredicateSpec, SlicingConfig
+from plimsoll.core.errors import PolicyError
+from plimsoll.core.schema import PredicateSpec, SlicingConfig
 
 logger = logging.getLogger(__name__)
 

@@ -17,13 +17,13 @@ lint:
 	ruff check src tests
 
 typecheck:
-	mypy --strict src/releasegate/core
+	mypy --strict src/plimsoll/core
 
 test:
 	pytest
 
 demo:
-	releasegate demo --out-dir ./demo
+	plimsoll demo --out-dir ./demo
 
 build-web:
 	$(PYTHON) -m pip wheel --no-deps --wheel-dir web/public/wheels .

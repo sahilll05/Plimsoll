@@ -6,8 +6,8 @@ from pathlib import Path
 
 import pytest
 
-from releasegate.core.errors import PolicyError
-from releasegate.core.schema import (
+from plimsoll.core.errors import PolicyError
+from plimsoll.core.schema import (
     DataQualitySummary,
     OverallResult,
     Policy,

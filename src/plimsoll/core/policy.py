@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from releasegate.core.schema import (
+from plimsoll.core.schema import (
     CalibrationDeltaRule,
     DisagreementRateRule,
     LatencyP95RatioRule,
@@ -19,7 +19,7 @@ from releasegate.core.schema import (
     SliceResult,
     Verdict,
 )
-from releasegate.core.slicing import format_predicate, parse_predicate_expression, stable_slice_id
+from plimsoll.core.slicing import format_predicate, parse_predicate_expression, stable_slice_id
 
 
 def classify_slice(
@@ -285,7 +285,7 @@ def evaluate_rules(
     """Evaluate all configured policy rules deterministically.
 
     Args:
-        policy: Validated ReleaseGate policy.
+        policy: Validated Plimsoll policy.
         overall: Overall metric/disagreement comparison result.
         slices: Per-slice statistical results (with BH-adjusted p-values).
         latency: Optional latency p95 summary.

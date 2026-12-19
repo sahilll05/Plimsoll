@@ -1,4 +1,4 @@
-# ReleaseGate — Project Specification
+# Plimsoll — Project Specification
 
 > **Audience:** an AI coding agent (and the human owner) who will build this project from scratch.
 > **Companion file:** `RULES.md` (mandatory rules the agent must follow, including Git/commit rules).
@@ -8,13 +8,13 @@
 
 ## 1. One-paragraph summary
 
-**ReleaseGate** is an open-source tool that decides whether a *candidate* ML model is safe to replace a *baseline* model. Given prediction logs from both models on the same rows, plus a YAML policy, it finds the data **slices** (e.g. `region == 'APAC' AND amount > 500`) where the candidate got meaningfully worse, tests whether those regressions are statistically real (not noise), and returns a **PASS / WARN / FAIL** verdict with evidence. It ships as (1) a Python library, (2) a CLI, (3) a GitHub Action that gates CI/CD, and (4) a static website that runs the same code **in the user's browser** (Pyodide), so data never leaves the user's machine.
+**Plimsoll** is an open-source tool that decides whether a *candidate* ML model is safe to replace a *baseline* model. Given prediction logs from both models on the same rows, plus a YAML policy, it finds the data **slices** (e.g. `region == 'APAC' AND amount > 500`) where the candidate got meaningfully worse, tests whether those regressions are statistically real (not noise), and returns a **PASS / WARN / FAIL** verdict with evidence. It ships as (1) a Python library, (2) a CLI, (3) a GitHub Action that gates CI/CD, and (4) a static website that runs the same code **in the user's browser** (Pyodide), so data never leaves the user's machine.
 
 ## 2. The problem
 
 Teams approve a new model because **overall** accuracy/F1 improved. But the candidate may be much worse for a specific region, customer segment, or input range. Aggregate metrics hide this. Existing tools (Evidently, Deepchecks, etc.) report metrics and drift but rarely provide **automated slice discovery + statistical significance control + policy-as-code gating** in one CI-friendly workflow.
 
-**Example:** 50,000 rows from a fraud model. Overall accuracy: baseline 91.0%, candidate 92.0% → a naive check approves. ReleaseGate finds `region=APAC AND amount>500` (n=3,200): baseline 90%, candidate 84%, delta −6 pp, FDR-adjusted p < 0.001 → policy says max regression 2 pp → **FAIL**, slice named in report.
+**Example:** 50,000 rows from a fraud model. Overall accuracy: baseline 91.0%, candidate 92.0% → a naive check approves. Plimsoll finds `region=APAC AND amount>500` (n=3,200): baseline 90%, candidate 84%, delta −6 pp, FDR-adjusted p < 0.001 → policy says max regression 2 pp → **FAIL**, slice named in report.
 
 ## 3. Goals and non-goals
 
@@ -249,7 +249,7 @@ Compute baseline/candidate/delta overall; for classification also confusion coun
 8. Record **parent/child** relationships (depth-2 slice → its two depth-1 parents) for Simpson's-paradox display.
 
 ### 9.4 Optional tree-based discovery (exploratory)
-When `discover_with_tree: true`: fit a shallow `DecisionTreeClassifier(max_depth=3, min_samples_leaf=min_support)` on target `candidate_wrong & baseline_right` (classification) or on error-delta sign (regression), extract leaf rules as slices. **These are data-dependent selections**, so they are flagged `exploratory: true`, excluded from the FDR family and from gating unless a held-out half is used for testing (split rows 50/50 with seed; discover on one half, test on the other). Requires scikit-learn → **optional dependency** (`releasegate[discovery]`), **not** available in the web build in v1.
+When `discover_with_tree: true`: fit a shallow `DecisionTreeClassifier(max_depth=3, min_samples_leaf=min_support)` on target `candidate_wrong & baseline_right` (classification) or on error-delta sign (regression), extract leaf rules as slices. **These are data-dependent selections**, so they are flagged `exploratory: true`, excluded from the FDR family and from gating unless a held-out half is used for testing (split rows 50/50 with seed; discover on one half, test on the other). Requires scikit-learn → **optional dependency** (`plimsoll[discovery]`), **not** available in the web build in v1.
 
 ### 9.5 Test each slice → `stats.py`
 Compute baseline/candidate metric, delta, CI95, raw p (McNemar for accuracy, bootstrap otherwise), `n`, and for McNemar `b`, `c`.
@@ -355,7 +355,7 @@ If `label` absent: skip accuracy/F1/etc. Compute overall disagreement rate and p
 `created_at` is the only non-deterministic field; everything else must be **byte-identical** across runs with the same inputs and seed (tests enforce this by excluding `created_at` and `runtime_seconds`).
 
 ### 10.2 Markdown report (PR comment)
-Starts with a hidden marker `<!-- releasegate-report -->` (for comment upsert), then: verdict badge line, overall table, rules table (status icon, message), top-10 worst slices table (definition, n, baseline, candidate, delta, CI, p_adj), warnings, footer with hashes and version. Keep under 60,000 characters (GitHub comment limit is 65,536).
+Starts with a hidden marker `<!-- plimsoll-report -->` (for comment upsert), then: verdict badge line, overall table, rules table (status icon, message), top-10 worst slices table (definition, n, baseline, candidate, delta, CI, p_adj), warnings, footer with hashes and version. Keep under 60,000 characters (GitHub comment limit is 65,536).
 
 ### 10.3 HTML report
 Single self-contained file (inline CSS/JS, no external requests): verdict banner, rules, sortable slice table, **forest plot** (delta ± CI per slice, SVG), parent/child drilldown, effective policy viewer, reproducibility footer. Must work offline.
@@ -365,7 +365,7 @@ Single self-contained file (inline CSS/JS, no external requests): verdict banner
 ## 11. Repository architecture
 
 ```
-releasegate/
+plimsoll/
 ├── pyproject.toml                # package metadata, deps, tool config (ruff, mypy, pytest)
 ├── README.md
 ├── LICENSE                       # Apache-2.0 (see ADR-001)
@@ -383,7 +383,7 @@ releasegate/
 │   ├── ISSUE_TEMPLATE/
 │   └── pull_request_template.md
 ├── action.yml                    # GitHub Action definition (composite)
-├── src/releasegate/
+├── src/plimsoll/
 │   ├── __init__.py               # public API, __version__
 │   ├── core/
 │   │   ├── loader.py             # read + validate + hash
@@ -425,7 +425,7 @@ releasegate/
     └── mlflow-integration.md
 ```
 
-**Core principle:** `src/releasegate/core` is pure Python, deterministic, with no network, no filesystem writes, and no CLI/web imports. CLI, Action, web worker, and integrations are thin wrappers.
+**Core principle:** `src/plimsoll/core` is pure Python, deterministic, with no network, no filesystem writes, and no CLI/web imports. CLI, Action, web worker, and integrations are thin wrappers.
 
 ### 11.1 Dependencies (pin ranges in pyproject; lock in CI)
 - Runtime (core): `numpy`, `pandas`, `scipy`, `pydantic>=2`, `pyyaml`, `jinja2` (or plain string templates for Pyodide simplicity).
@@ -438,7 +438,7 @@ releasegate/
 ### 11.2 Python API (public surface, stable from v0.1)
 
 ```python
-from releasegate import run_check, load_policy
+from plimsoll import run_check, load_policy
 
 policy = load_policy("policy.yaml")                 # -> Policy (validated)
 report = run_check(data="preds.parquet", policy=policy)   # -> Report (pydantic)
@@ -474,17 +474,17 @@ def decide_verdict(results: list[RuleResult], on_insufficient: str) -> Verdict: 
 ## 12. CLI specification
 
 ```
-releasegate check   --data preds.parquet --policy policy.yaml
+plimsoll check   --data preds.parquet --policy policy.yaml
                     [--out-dir reports/] [--format json,md,html]
                     [--fail-on-warn] [--seed 1234] [--quiet]
-releasegate validate-policy policy.yaml        # strict schema check, prints effective policy
-releasegate inspect --data preds.parquet --policy policy.yaml   # data-quality summary, no verdict
-releasegate demo    [--out-dir ./demo]         # generates synthetic data + runs a FAIL example
-releasegate mlflow  ...                        # phase 2
-releasegate --version
+plimsoll validate-policy policy.yaml        # strict schema check, prints effective policy
+plimsoll inspect --data preds.parquet --policy policy.yaml   # data-quality summary, no verdict
+plimsoll demo    [--out-dir ./demo]         # generates synthetic data + runs a FAIL example
+plimsoll mlflow  ...                        # phase 2
+plimsoll --version
 ```
 
-Behavior: human-readable summary via `rich`; always writes JSON to `--out-dir` (default `./releasegate-report/`); exit codes per §7.4; never prints data rows beyond slice definitions and aggregate stats.
+Behavior: human-readable summary via `rich`; always writes JSON to `--out-dir` (default `./plimsoll-report/`); exit codes per §7.4; never prints data rows beyond slice definitions and aggregate stats.
 
 ---
 
@@ -496,12 +496,12 @@ Behavior: human-readable summary via `rich`; always writes JSON to `--out-dir` (
 |---|---|---|
 | `data` | required | Path to prediction log in the repo or workspace |
 | `policy` | required | Path to policy YAML |
-| `out-dir` | `releasegate-report` | Output directory |
+| `out-dir` | `plimsoll-report` | Output directory |
 | `comment-on-pr` | `true` | Post/update PR comment |
 | `fail-on-warn` | `false` | Treat WARN as failure |
-| `version` | pinned latest | releasegate version to install |
+| `version` | pinned latest | plimsoll version to install |
 
-Steps: setup Python → `pip install releasegate==<version>` → run `releasegate check` → upload report as artifact → if PR and `comment-on-pr`: find existing comment containing `<!-- releasegate-report -->` and **update it** (else create) → set job outcome from exit code. Needs `permissions: pull-requests: write` (documented). Outputs: `verdict`, `report-path`. Pin third-party actions by SHA.
+Steps: setup Python → `pip install plimsoll==<version>` → run `plimsoll check` → upload report as artifact → if PR and `comment-on-pr`: find existing comment containing `<!-- plimsoll-report -->` and **update it** (else create) → set job outcome from exit code. Needs `permissions: pull-requests: write` (documented). Outputs: `verdict`, `report-path`. Pin third-party actions by SHA.
 
 Example workflow (document in README):
 
@@ -514,7 +514,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@<sha>
-      - uses: <owner>/releasegate@v0
+      - uses: <owner>/plimsoll@v0
         with:
           data: eval/predictions.parquet
           policy: policies/release.yaml
@@ -526,13 +526,13 @@ jobs:
 
 ### 14.1 Principles
 1. **Privacy by design:** user data is processed entirely in the browser. No upload endpoint exists. State this in the UI and enforce with a strict `Content-Security-Policy` (`connect-src 'self'` plus the Pyodide CDN/self-hosted path only).
-2. **Same code as CLI:** the site runs the `releasegate` wheel inside Pyodide. No re-implementation in JavaScript.
+2. **Same code as CLI:** the site runs the `plimsoll` wheel inside Pyodide. No re-implementation in JavaScript.
 3. **Free hosting:** static site on GitHub Pages (or Cloudflare Pages). No backend in v1.
 
 ### 14.2 Stack
 - Vite + React + TypeScript + Tailwind CSS.
 - Pyodide (pin an exact version; self-host or load from jsDelivr with SRI hashes) running inside a **Web Worker** so the UI stays responsive.
-- `releasegate` pure-Python wheel built in CI, copied to `web/public/wheels/`, installed in the worker with `micropip.install` (with deps from Pyodide's bundled packages: numpy, pandas, scipy, pyyaml, pydantic).
+- `plimsoll` pure-Python wheel built in CI, copied to `web/public/wheels/`, installed in the worker with `micropip.install` (with deps from Pyodide's bundled packages: numpy, pandas, scipy, pyyaml, pydantic).
 - CSV parsing: pass file bytes into the worker (transferable `ArrayBuffer`) and parse with pandas in Pyodide; show a preview using the first 50 rows.
 - Monaco editor (or CodeMirror) for the policy YAML, with schema validation messages from `validate_policy` run in the worker.
 - Charts: hand-rolled SVG (forest plot) or Recharts.
@@ -548,7 +548,7 @@ jobs:
 
 ```
 Browser UI ──(file bytes + policy text)──► Web Worker (Pyodide)
-                                              │ import releasegate
+                                              │ import plimsoll
                                               │ run_check(...)
 Browser UI ◄──(progress events, report JSON)──┘
      │ render report; user downloads files locally
@@ -573,15 +573,15 @@ A `docker compose up` FastAPI wrapper for teams that want server-side runs on bi
 ## 15. Integrations (later phases)
 
 ### 15.1 MLflow (Phase 2, v0.4)
-- `releasegate mlflow --tracking-uri URI --baseline runs:/<id>/preds --candidate runs:/<id>/preds --eval-data eval.parquet --policy p.yaml`
+- `plimsoll mlflow --tracking-uri URI --baseline runs:/<id>/preds --candidate runs:/<id>/preds --eval-data eval.parquet --policy p.yaml`
 - Loads prediction artifacts from two runs (or registered model versions via aliases) and joins them on `id`.
-- Logs `report.json` and HTML as artifacts on the candidate run; sets tags `releasegate.verdict`, `releasegate.policy_hash`; logs `overall_delta`, `worst_slice_delta` as metrics.
+- Logs `report.json` and HTML as artifacts on the candidate run; sets tags `plimsoll.verdict`, `plimsoll.policy_hash`; logs `overall_delta`, `worst_slice_delta` as metrics.
 - Optional `--promote-alias champion`: on PASS only, moves alias to the candidate version.
 - Demo: docker-compose with MLflow + MinIO for local testing (kept in `examples/mlflow_demo/`).
 
 ### 15.2 Kubernetes / Argo Rollouts (Phase 3, v0.6)
 - Traffic capture sidecar or gateway middleware writes request/response logs to object storage.
-- Shadow replay job runs candidate on captured traffic → prediction log → `releasegate check`.
+- Shadow replay job runs candidate on captured traffic → prediction log → `plimsoll check`.
 - Argo Rollouts `AnalysisTemplate` using a `Job`/web provider that runs the check and returns success/failure to gate canary promotion.
 - Kind-based e2e demo documented in `docs/`.
 
@@ -597,7 +597,7 @@ Parameters: rows, features (categorical + numeric), base accuracy, candidate acc
 ### 16.2 Experiments
 1. **Detection recall:** inject slices of varying size (200–5000) and effect (1–10 pp); measure the fraction detected as REGRESSION. Plot a power curve (recall vs. size × effect).
 2. **Null false-positive rate:** both models statistically identical (candidate differs only by independent noise); run 500 simulations; assert FAIL rate for slice rule ≲ configured alpha (+ tolerance). Also show what happens **without** FDR correction (to demonstrate why it matters).
-3. **Baseline comparison:** overall-metric check passes the bad candidate; ReleaseGate fails it.
+3. **Baseline comparison:** overall-metric check passes the bad candidate; Plimsoll fails it.
 4. **Real dataset demo:** train two models (e.g. logistic regression vs. gradient boosting) on a public tabular dataset (e.g. UCI Adult / German Credit — verify license), construct a candidate that wins overall but loses on a real subgroup; show detection.
 5. **Runtime benchmark:** rows × features × depth vs. wall time and memory (CLI and Pyodide).
 
@@ -637,7 +637,7 @@ Coverage target: ≥ 90% on `core/stats.py`, `core/policy.py`, `core/slicing.py`
 
 ## 19. Documentation deliverables
 
-- **README:** problem, 60-second demo (`pip install releasegate && releasegate demo`), screenshots/GIF, Action example, link to live site, honest comparison with Evidently/Deepchecks, limitations.
+- **README:** problem, 60-second demo (`pip install plimsoll && plimsoll demo`), screenshots/GIF, Action example, link to live site, honest comparison with Evidently/Deepchecks, limitations.
 - **docs/statistics.md:** every test used, assumptions, references, why one-sided McNemar, why BH, bootstrap caveats.
 - **docs/policy-reference.md:** every key, default, example.
 - **docs/limitations.md:** see §21.
@@ -659,7 +659,7 @@ Each milestone ends with: all tests green, docs updated, `PROGRESS.md` updated, 
 | **M3 — Policy & reports** (week 3) | Policy engine, verdicts, JSON/MD/HTML reports | Golden-report test passes; effective policy embedded; deterministic output verified |
 | **M4 — CLI, Action, validation** (week 4) | CLI, `action.yml`, PR comment upsert, experiments 16.2 (1–3) | Exit codes correct; Action demo repo shows PR comment; null false-positive rate within tolerance; results committed |
 | **M5 — Website** (week 5) | Vite app, worker, pages, Playwright smoke, Pages deploy | Live URL works offline-after-load; example run FAIL banner; no network calls with user data (verified in test) |
-| **M6 — Launch polish** (week 6) | Docs, ADRs, limitations, demo video/GIF, PyPI release v0.1.0 | `pip install releasegate` works from PyPI; README complete; release notes |
+| **M6 — Launch polish** (week 6) | Docs, ADRs, limitations, demo video/GIF, PyPI release v0.1.0 | `pip install plimsoll` works from PyPI; README complete; release notes |
 | **M7 — MLflow** (v0.4) | MLflow integration + demo | Docker demo logs verdict tags/artifacts; alias promotion only on PASS |
 | **M8 — K8s hook** (v0.6) | Shadow replay + Argo analysis demo | Kind demo blocks a bad canary and allows a good one |
 | **M9 — Extras** | Calibration, multiclass, time slices, no-label polish | Each with tests and docs |

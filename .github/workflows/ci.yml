@@ -45,7 +45,7 @@ jobs:
         run: ruff check src tests examples
 
       - name: Typecheck core (mypy --strict)
-        run: mypy --strict src/releasegate/core
+        run: mypy --strict src/plimsoll/core
 
       - name: Run tests with coverage
         run: pytest

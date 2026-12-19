@@ -1,7 +1,7 @@
 # ADR-0005: Bootstrap p-Value Approximation and OIDC Release Publishing
 
 ## Context
-1. Non-accuracy metrics (`f1`, `precision`, `recall`, `auc`, `rmse`, `mae`) do not admit a closed-form discordant-pair binomial test like accuracy's exact McNemar test, yet ReleaseGate requires a uniform one-sided p-value per slice to feed Benjamini–Hochberg FDR control.
+1. Non-accuracy metrics (`f1`, `precision`, `recall`, `auc`, `rmse`, `mae`) do not admit a closed-form discordant-pair binomial test like accuracy's exact McNemar test, yet Plimsoll requires a uniform one-sided p-value per slice to feed Benjamini–Hochberg FDR control.
 2. Publishing packages to PyPI from GitHub Actions should avoid long-lived API tokens stored in repository secrets.
 
 ## Decision

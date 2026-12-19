@@ -1,4 +1,4 @@
-"""End-to-end ReleaseGate evaluation pipeline and Markdown/HTML report renderers.
+"""End-to-end Plimsoll evaluation pipeline and Markdown/HTML report renderers.
 
 Renderers consume only the serialized :class:`Report` model and never
 recompute metrics or statistics.
@@ -17,22 +17,22 @@ from typing import TYPE_CHECKING, Any
 import numpy as np
 from scipy.stats import binomtest  # type: ignore[import-untyped]
 
-from releasegate.core.errors import ComputationError
-from releasegate.core.loader import load_dataset
-from releasegate.core.metrics import (
+from plimsoll.core.errors import ComputationError
+from plimsoll.core.loader import load_dataset
+from plimsoll.core.metrics import (
     accuracy_score,
     compute_overall_metrics,
     is_higher_better,
     make_metric_fn,
     paired_correctness_counts,
 )
-from releasegate.core.policy import (
+from plimsoll.core.policy import (
     build_protected_limits_map,
     classify_slice,
     decide_verdict,
     evaluate_rules,
 )
-from releasegate.core.schema import (
+from plimsoll.core.schema import (
     DataQualitySummary,
     Dataset,
     LatencyResult,
@@ -46,8 +46,8 @@ from releasegate.core.schema import (
     compute_policy_hash,
     load_policy,
 )
-from releasegate.core.slicing import generate_slices_with_stats
-from releasegate.core.stats import (
+from plimsoll.core.slicing import generate_slices_with_stats
+from plimsoll.core.stats import (
     benjamini_hochberg,
     derive_slice_seed,
     latency_p95_summary,
@@ -341,7 +341,7 @@ def run_check(
     max_cells: int | None = None,
     progress_callback: ProgressCallback | None = None,
 ) -> Report:
-    """Run the full ReleaseGate evaluation pipeline and return a :class:`Report`.
+    """Run the full Plimsoll evaluation pipeline and return a :class:`Report`.
 
     Args:
         data: Prediction log path (CSV/Parquet), CSV bytes, or DataFrame.
@@ -501,8 +501,8 @@ def render_markdown(report: Report) -> str:
     badge_map = {"PASS": "✅ **PASS**", "WARN": "⚠️ **WARN**", "FAIL": "❌ **FAIL**"}
     status_icon = {"pass": "✅ pass", "warn": "⚠️ warn", "fail": "❌ fail"}
     lines: list[str] = [
-        "<!-- releasegate-report -->",
-        f"## ReleaseGate Verdict: {badge_map[report.verdict]}",
+        "<!-- plimsoll-report -->",
+        f"## Plimsoll Verdict: {badge_map[report.verdict]}",
         "",
         _escape_md_cell(report.summary),
         "",
@@ -568,7 +568,7 @@ def render_markdown(report: Report) -> str:
         [
             "",
             "---",
-            f"<sub>ReleaseGate v{report.meta.tool_version} · "
+            f"<sub>Plimsoll v{report.meta.tool_version} · "
             f"data `{report.meta.data_hash[:19]}…` · "
             f"policy `{report.meta.policy_hash[:19]}…` · "
             f"seed `{report.meta.random_seed}` · "
@@ -706,7 +706,7 @@ def render_html(report: Report) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ReleaseGate Report — {html.escape(report.verdict)}</title>
+<title>Plimsoll Report — {html.escape(report.verdict)}</title>
 <style>
   body {{
     font-family: system-ui, -apple-system, sans-serif;
@@ -819,7 +819,7 @@ def render_html(report: Report) -> str:
     </details>
   </section>
   <footer>
-    ReleaseGate v{html.escape(report.meta.tool_version)} &middot;
+    Plimsoll v{html.escape(report.meta.tool_version)} &middot;
     data <code>{html.escape(report.meta.data_hash)}</code> &middot;
     policy <code>{html.escape(report.meta.policy_hash)}</code> &middot;
     seed <code>{report.meta.random_seed}</code>

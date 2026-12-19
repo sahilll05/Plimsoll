@@ -1,4 +1,4 @@
-"""Metric implementations and direction normalization for ReleaseGate.
+"""Metric implementations and direction normalization for Plimsoll.
 
 All metrics operate purely on NumPy arrays (no scikit-learn dependency) so
 ``core/`` remains fully Pyodide-compatible.
@@ -14,8 +14,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.stats import rankdata  # type: ignore[import-untyped]
 
-from releasegate.core.errors import ComputationError
-from releasegate.core.schema import AverageType, Dataset, MetricType, Policy
+from plimsoll.core.errors import ComputationError
+from plimsoll.core.schema import AverageType, Dataset, MetricType, Policy
 
 MetricFn = Callable[[NDArray[Any], NDArray[Any]], float]
 

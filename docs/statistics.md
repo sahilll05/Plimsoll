@@ -1,6 +1,6 @@
 # Statistical Methodology
 
-This document describes the statistical tests, confidence intervals, multiple-comparison control, and assumptions implemented in `src/releasegate/core/stats.py`.
+This document describes the statistical tests, confidence intervals, multiple-comparison control, and assumptions implemented in `src/plimsoll/core/stats.py`.
 
 ## 1. Paired Comparison Framework
 
@@ -48,7 +48,7 @@ For precision, recall, F1, AUC, RMSE, MAE, and for confidence intervals on accur
 
 ## 4. Multiple-Comparison Control (Benjamini–Hochberg FDR)
 
-Testing hundreds of slices simultaneously inflates the false-positive rate if unadjusted p-values are compared to $\alpha$. ReleaseGate controls the **False Discovery Rate (FDR)** across the family of all $m$ tested slices (depth 1 + depth 2 after support filtering, plus protected slices):
+Testing hundreds of slices simultaneously inflates the false-positive rate if unadjusted p-values are compared to $\alpha$. Plimsoll controls the **False Discovery Rate (FDR)** across the family of all $m$ tested slices (depth 1 + depth 2 after support filtering, plus protected slices):
 
 1. Sort raw p-values ascending: $p_{(1)} \le p_{(2)} \le \dots \le p_{(m)}$.
 2. Compute adjusted p-values (step-up monotonicity enforcement):
@@ -59,7 +59,7 @@ Testing hundreds of slices simultaneously inflates the false-positive rate if un
 
 ## 5. Wilson Score Interval & Disagreement Analysis (No-Label Mode)
 
-When ground-truth `label` is absent, ReleaseGate computes the disagreement rate $\hat{p} = k / n$ where $k = \#\{\text{baseline\_pred} \ne \text{candidate\_pred}\}$. The Wilson 95% confidence interval is:
+When ground-truth `label` is absent, Plimsoll computes the disagreement rate $\hat{p} = k / n$ where $k = \#\{\text{baseline\_pred} \ne \text{candidate\_pred}\}$. The Wilson 95% confidence interval is:
 
 $$
 \frac{\hat{p} + \frac{z^2}{2n} \pm z \sqrt{\frac{\hat{p}(1-\hat{p})}{n} + \frac{z^2}{4n^2}}}{1 + \frac{z^2}{n}}, \quad z = 1.96
@@ -73,7 +73,7 @@ Per-model p95 latency uses `numpy.percentile(..., 95, method="higher")` so resul
 
 - **Row independence (IID):** Both McNemar and row-level bootstrap assume rows are independent. Temporal autocorrelation or repeated-user logs violate this assumption and narrow CIs artificially.
 - **Bootstrap p-value resolution:** Minimum achievable bootstrap p-value is $1 / (B + 1)$. With many tested slices $m$, $B$ should be large enough that $1/(B+1) < \alpha / m$ when strong signals exist.
-- **Simpson's paradox:** A child slice can regress while its parent slice improves (or vice versa). ReleaseGate tests both depth-1 and depth-2 slices and records parent-child links.
+- **Simpson's paradox:** A child slice can regress while its parent slice improves (or vice versa). Plimsoll tests both depth-1 and depth-2 slices and records parent-child links.
 
 ## References
 

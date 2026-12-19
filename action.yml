@@ -1,5 +1,5 @@
 # REVIEW-REQUIRED: owner to verify action.yml
-name: ReleaseGate Model Check
+name: Plimsoll Model Check
 description: Gate ML model promotion using paired statistical slice checks and YAML policies.
 
 inputs:
@@ -7,12 +7,12 @@ inputs:
     description: Path to prediction log file (CSV or Parquet) in the workspace.
     required: true
   policy:
-    description: Path to ReleaseGate YAML policy file.
+    description: Path to Plimsoll YAML policy file.
     required: true
   out-dir:
     description: Directory where JSON, Markdown, and HTML reports are written.
     required: false
-    default: releasegate-report
+    default: plimsoll-report
   comment-on-pr:
     description: Post or update a PR comment with the Markdown report.
     required: false
@@ -22,13 +22,13 @@ inputs:
     required: false
     default: "false"
   version:
-    description: ReleaseGate version to install from PyPI, or 'local' to install from action_path.
+    description: Plimsoll version to install from PyPI, or 'local' to install from action_path.
     required: false
     default: "0.1.0"
 
 outputs:
   verdict:
-    description: Deterministic ReleaseGate verdict (PASS, WARN, or FAIL).
+    description: Deterministic Plimsoll verdict (PASS, WARN, or FAIL).
     value: ${{ steps.run_check.outputs.verdict }}
   report-path:
     description: Path to the generated JSON report.
@@ -42,17 +42,17 @@ runs:
       with:
         python-version: "3.11"
 
-    - name: Install ReleaseGate
+    - name: Install Plimsoll
       shell: bash
       run: |
         python -m pip install --upgrade pip
         if [ "${{ inputs.version }}" = "local" ]; then
           python -m pip install "${{ github.action_path }}[cli]"
         else
-          python -m pip install "releasegate[cli]==${{ inputs.version }}"
+          python -m pip install "plimsoll[cli]==${{ inputs.version }}"
         fi
 
-    - name: Run ReleaseGate check
+    - name: Run Plimsoll check
       id: run_check
       shell: bash
       run: |
@@ -61,7 +61,7 @@ runs:
         if [ "${{ inputs.fail-on-warn }}" = "true" ]; then
           EXTRA_FLAGS="--fail-on-warn"
         fi
-        releasegate check \
+        plimsoll check \
           --data "${{ inputs.data }}" \
           --policy "${{ inputs.policy }}" \
           --out-dir "${{ inputs.out-dir }}" \
@@ -80,11 +80,11 @@ runs:
         echo "report-path=$REPORT_JSON" >> "$GITHUB_OUTPUT"
         echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
 
-    - name: Upload ReleaseGate report artifacts
+    - name: Upload Plimsoll report artifacts
       if: always()
       uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
       with:
-        name: releasegate-report-${{ github.run_id }}-${{ github.run_attempt }}
+        name: plimsoll-report-${{ github.run_id }}-${{ github.run_attempt }}
         path: ${{ inputs.out-dir }}
         if-no-files-found: ignore
 
@@ -98,19 +98,19 @@ runs:
         GITHUB_TOKEN: ${{ github.token }}
         PR_NUMBER: ${{ github.event.pull_request.number }}
       run: |
-        python -m releasegate.integrations.github \
+        python -m plimsoll.integrations.github \
           --repo "${{ github.repository }}" \
           --pr "$PR_NUMBER" \
           --report-md "${{ inputs.out-dir }}/report.md"
 
-    - name: Enforce ReleaseGate exit status
+    - name: Enforce Plimsoll exit status
       shell: bash
       run: |
         CODE="${{ steps.run_check.outputs.exit_code }}"
         if [ "$CODE" = "0" ]; then
           exit 0
         elif [ "$CODE" = "2" ] && [ "${{ inputs.fail-on-warn }}" != "true" ]; then
-          echo "ReleaseGate returned WARN (not failing because fail-on-warn is false)."
+          echo "Plimsoll returned WARN (not failing because fail-on-warn is false)."
           exit 0
         else
           exit "$CODE"

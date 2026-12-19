@@ -1,4 +1,4 @@
-import type { WorkerInMessage, WorkerOutMessage } from "../types/releasegate";
+import type { WorkerInMessage, WorkerOutMessage } from "../types/plimsoll";
 
 const PYODIDE_INDEX_URL = "https://cdn.jsdelivr.net/pyodide/v0.27.5/full/";
 const PYODIDE_MJS_URL = `${PYODIDE_INDEX_URL}pyodide.mjs`;
@@ -50,10 +50,10 @@ async function initRuntime(wheelUrl: string): Promise<void> {
       "jinja2",
     ]);
 
-    post({ type: "PROGRESS", stage: "installing releasegate", pct: 45 });
+    post({ type: "PROGRESS", stage: "installing plimsoll", pct: 45 });
     const wheelResp = await fetch(wheelUrl);
     if (!wheelResp.ok) {
-      throw new Error(`Failed to fetch ReleaseGate wheel (${wheelResp.status}).`);
+      throw new Error(`Failed to fetch Plimsoll wheel (${wheelResp.status}).`);
     }
     const wheelBytes = new Uint8Array(await wheelResp.arrayBuffer());
     instance.globals.set("_rg_wheel_bytes", wheelBytes);
@@ -64,8 +64,8 @@ with zipfile.ZipFile(io.BytesIO(bytes(_rg_wheel_bytes.to_py()))) as zf:
     zf.extractall(purelib)
 import importlib
 importlib.invalidate_caches()
-import releasegate
-from releasegate import load_policy_from_yaml, run_check
+import plimsoll
+from plimsoll import load_policy_from_yaml, run_check
 
 _rg_last_report = None
 
@@ -102,7 +102,7 @@ def _rg_exports():
     return (_rg_last_report.to_markdown(), _rg_last_report.to_html())
 `);
 
-    const ver = (await instance.runPythonAsync("releasegate.__version__")) as string;
+    const ver = (await instance.runPythonAsync("plimsoll.__version__")) as string;
     pyodide = instance;
     post({ type: "READY", version: String(ver) });
   })();

@@ -8,8 +8,8 @@ import numpy as np
 import pandas as pd
 from examples.generate_synthetic import SyntheticConfig, generate_synthetic_data
 
-from releasegate import load_policy_from_yaml, run_check
-from releasegate.core.report import MAX_MARKDOWN_CHARS
+from plimsoll import load_policy_from_yaml, run_check
+from plimsoll.core.report import MAX_MARKDOWN_CHARS
 
 
 def test_run_check_determinism_pass_and_callbacks() -> None:
@@ -57,7 +57,7 @@ def test_run_check_determinism_pass_and_callbacks() -> None:
     assert r1.effective_policy["metric"] == "f1"
 
     md1 = r1.to_markdown()
-    assert md1.startswith("<!-- releasegate-report -->")
+    assert md1.startswith("<!-- plimsoll-report -->")
     assert len(md1) < 60_000
     html1 = r1.to_html()
     assert "<!DOCTYPE html>" in html1

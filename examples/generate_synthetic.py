@@ -227,7 +227,7 @@ def write_synthetic_bundle(
 
 
 def _build_arg_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(description="Generate synthetic ReleaseGate prediction logs.")
+    parser = argparse.ArgumentParser(description="Generate synthetic Plimsoll prediction logs.")
     parser.add_argument("--rows", type=int, default=10_000)
     parser.add_argument("--base-accuracy", type=float, default=0.91)
     parser.add_argument("--candidate-accuracy", type=float, default=0.925)

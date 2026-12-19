@@ -10,7 +10,7 @@
 
 - [ ] `ruff format --check src tests`
 - [ ] `ruff check src tests`
-- [ ] `mypy --strict src/releasegate/core`
+- [ ] `mypy --strict src/plimsoll/core`
 - [ ] `pytest` (coverage thresholds met)
 
 ## Checklist

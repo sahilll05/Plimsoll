@@ -1,4 +1,4 @@
-const CACHE_NAME = "releasegate-offline-v1";
+const CACHE_NAME = "plimsoll-offline-v1";
 
 self.addEventListener("install", () => {
   self.skipWaiting();

@@ -8,7 +8,7 @@ import {
   previewCsvBytes,
 } from "../../src/utils/csvPreview";
 import { ReportView } from "../../src/components/ReportView";
-import type { ReportData } from "../../src/types/releasegate";
+import type { ReportData } from "../../src/types/plimsoll";
 
 describe("csvPreview utilities", () => {
   it("parses headers, quoted commas, and auto-guesses columns", () => {

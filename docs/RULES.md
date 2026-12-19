@@ -1,4 +1,4 @@
-# RULES.md — Mandatory rules for the AI agent building ReleaseGate
+# RULES.md — Mandatory rules for the AI agent building Plimsoll
 
 > You are building the project described in `PROJECT_DETAIL.md`.
 > These rules are **binding**. Where a rule says MUST / MUST NOT, there are no exceptions without explicit owner approval in chat.
@@ -144,7 +144,7 @@ within alpha + tolerance. Results committed under experiments/results.
 ```
 make format      # ruff format
 make lint        # ruff check
-make typecheck   # mypy --strict on src/releasegate/core
+make typecheck   # mypy --strict on src/plimsoll/core
 make test        # pytest with coverage thresholds
 ```
 
@@ -161,7 +161,7 @@ make test        # pytest with coverage thresholds
 2. **No `eval` / `exec` / `pickle` on user input.** Predicate expressions use the explicit parser. YAML via `safe_load`.
 3. **Immutability and typing:** use Pydantic v2 models (`extra="forbid"`) for policy and report; use dataclasses/NamedTuples for internal results.
 4. **Determinism:** no dependence on dict/set ordering for outputs; sort explicitly. Slice IDs are stable hashes of canonical definitions.
-5. **Error handling:** raise typed exceptions (`ReleaseGateError` subclasses: `DataValidationError`, `PolicyError`, `ComputationError`). CLI maps them to exit codes per PROJECT_DETAIL §7.4. Messages must be actionable (what is wrong, where, how to fix).
+5. **Error handling:** raise typed exceptions (`PlimsollError` subclasses: `DataValidationError`, `PolicyError`, `ComputationError`). CLI maps them to exit codes per PROJECT_DETAIL §7.4. Messages must be actionable (what is wrong, where, how to fix).
 6. **Performance:** vectorize with NumPy; avoid per-row Python loops over large data; cache depth-1 masks. Add a benchmark before optimizing, and record results in an ADR or `docs/`.
 7. **Logging:** use the `logging` module in library code (no `print`). CLI handles user-facing output.
 8. **Privacy:** never log or print raw data rows or feature values beyond slice definitions and aggregates. No telemetry. No network calls in `core`.
@@ -172,7 +172,7 @@ make test        # pytest with coverage thresholds
 
 ## 8. Web (M5+) rules
 
-1. Run the **same** `releasegate` wheel inside Pyodide in a Web Worker. Do not re-implement stats in JavaScript.
+1. Run the **same** `plimsoll` wheel inside Pyodide in a Web Worker. Do not re-implement stats in JavaScript.
 2. Pin Pyodide to an exact version; load assets with SRI or self-host. Record in an ADR.
 3. User data MUST NOT leave the browser: no fetch/XHR/WebSocket with user data; strict CSP (`connect-src` limited to same-origin and the Pyodide asset origin). Add a Playwright test that fails if any network request occurs after the run starts besides allowed asset loads.
 4. Typed worker message protocol exactly as in PROJECT_DETAIL §14.4.

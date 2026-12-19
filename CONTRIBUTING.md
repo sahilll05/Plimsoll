@@ -1,6 +1,6 @@
-# Contributing to ReleaseGate
+# Contributing to Plimsoll
 
-Thank you for your interest in contributing to ReleaseGate.
+Thank you for your interest in contributing to Plimsoll.
 
 ## Development Setup
 
@@ -15,13 +15,13 @@ Thank you for your interest in contributing to ReleaseGate.
    ```bash
    ruff format --check src tests
    ruff check src tests
-   mypy --strict src/releasegate/core
+   mypy --strict src/plimsoll/core
    pytest
    ```
 
 ## Standards
 
 - Follow [Conventional Commits](https://www.conventionalcommits.org/).
-- Keep `src/releasegate/core/` pure Python/Pyodide-compatible (no network calls, disk writes, or CLI/web imports).
+- Keep `src/plimsoll/core/` pure Python/Pyodide-compatible (no network calls, disk writes, or CLI/web imports).
 - All statistical and policy changes must include unit, edge-case, and reference/property tests.
 - Never commit secrets, credentials, or real customer data.

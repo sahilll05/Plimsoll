@@ -10,7 +10,7 @@ from typing import Any
 import numpy as np
 from examples.generate_synthetic import InjectedSlice, SyntheticConfig, generate_synthetic_data
 
-from releasegate import load_policy_from_yaml, run_check
+from plimsoll import load_policy_from_yaml, run_check
 
 
 def run_detection_recall(
@@ -140,7 +140,7 @@ def _render_power_svg(rows: list[dict[str, Any]], sizes: list[int], effects: lis
         f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">',
         '<rect width="100%" height="100%" fill="#ffffff"/>',
         f'<text x="{w / 2:.0f}" y="20" text-anchor="middle" font-family="sans-serif" '
-        'font-size="14" font-weight="bold">ReleaseGate Detection Recall (Power Curve)</text>',
+        'font-size="14" font-weight="bold">Plimsoll Detection Recall (Power Curve)</text>',
         f'<line x1="{pad_l}" y1="{pad_t}" x2="{pad_l}" y2="{h - pad_b}" stroke="#334155"/>',
         f'<line x1="{pad_l}" y1="{h - pad_b}" x2="{w - pad_r}" y2="{h - pad_b}" stroke="#334155"/>',
     ]

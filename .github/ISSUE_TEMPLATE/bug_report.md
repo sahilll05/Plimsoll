@@ -1,6 +1,6 @@
 ---
 name: Bug report
-about: Report a bug or statistical discrepancy in ReleaseGate
+about: Report a bug or statistical discrepancy in Plimsoll
 title: "bug: "
 labels: bug
 ---
@@ -10,7 +10,7 @@ A clear and concise description of what happened.
 
 ## To reproduce
 - Python version:
-- ReleaseGate version:
+- Plimsoll version:
 - Command / API call:
 - Minimal synthetic dataset or policy snippet (never paste real customer data):
 

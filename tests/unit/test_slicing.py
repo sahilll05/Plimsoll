@@ -6,9 +6,9 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from releasegate.core.errors import PolicyError
-from releasegate.core.schema import SlicingConfig
-from releasegate.core.slicing import (
+from plimsoll.core.errors import PolicyError
+from plimsoll.core.schema import SlicingConfig
+from plimsoll.core.slicing import (
     evaluate_predicate,
     generate_slices,
     generate_slices_with_stats,

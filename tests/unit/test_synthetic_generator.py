@@ -11,8 +11,8 @@ from examples.generate_synthetic import (
     write_synthetic_bundle,
 )
 
-from releasegate.core.loader import load_dataset
-from releasegate.core.schema import load_policy
+from plimsoll.core.loader import load_dataset
+from plimsoll.core.schema import load_policy
 
 
 def test_generate_synthetic_is_deterministic_and_loads_cleanly(tmp_path: Path) -> None:

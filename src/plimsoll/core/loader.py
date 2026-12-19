@@ -1,4 +1,4 @@
-"""Dataset loading, validation, and canonical hashing for ReleaseGate."""
+"""Dataset loading, validation, and canonical hashing for Plimsoll."""
 
 from __future__ import annotations
 
@@ -11,8 +11,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from releasegate.core.errors import DataValidationError
-from releasegate.core.schema import Dataset, DatasetMeta, Policy
+from plimsoll.core.errors import DataValidationError
+from plimsoll.core.schema import Dataset, DatasetMeta, Policy
 
 logger = logging.getLogger(__name__)
 
@@ -118,7 +118,7 @@ def _read_dataframe(data: str | Path | bytes | pd.DataFrame) -> pd.DataFrame:
         except ImportError as exc:
             raise DataValidationError(
                 "Parquet support requires optional CLI dependencies (pyarrow).",
-                hint="Install with 'pip install releasegate[cli]' or convert the file to CSV.",
+                hint="Install with 'pip install plimsoll[cli]' or convert the file to CSV.",
             ) from exc
         except Exception as exc:
             raise DataValidationError(
@@ -216,7 +216,7 @@ def _check_no_nulls(df: pd.DataFrame, col: str, role: str) -> None:
         raise DataValidationError(
             f"Column '{col}' ({role}) contains {null_count} null values "
             f"(first 5 row indices: {bad_indices}).",
-            hint="Drop or impute missing predictions before running ReleaseGate.",
+            hint="Drop or impute missing predictions before running Plimsoll.",
         )
 
 
@@ -289,7 +289,7 @@ def load_dataset(
 
     Args:
         data: Path to CSV/Parquet file, raw UTF-8 CSV bytes, or a DataFrame.
-        policy: Validated ReleaseGate policy specifying column mappings and checks.
+        policy: Validated Plimsoll policy specifying column mappings and checks.
         max_cells: Optional row * column limit for memory protection (e.g. 2M in web).
 
     Returns:
@@ -306,7 +306,7 @@ def load_dataset(
         raise DataValidationError(
             f"Dataset size ({n_rows:,} rows x {n_cols} cols = {n_rows * n_cols:,} cells) "
             f"exceeds configured limit of {max_cells:,} cells.",
-            hint="Use the ReleaseGate CLI for large datasets or downsample your evaluation log.",
+            hint="Use the Plimsoll CLI for large datasets or downsample your evaluation log.",
         )
 
     if n_rows < policy.data.min_rows:

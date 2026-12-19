@@ -1,4 +1,4 @@
-import type { SliceResult } from "../types/releasegate";
+import type { SliceResult } from "../types/plimsoll";
 
 interface ForestPlotProps {
   slices: SliceResult[];

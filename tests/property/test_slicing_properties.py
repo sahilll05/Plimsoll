@@ -7,8 +7,8 @@ import pandas as pd
 from hypothesis import given, settings
 from hypothesis import strategies as st
 
-from releasegate.core.schema import SlicingConfig
-from releasegate.core.slicing import generate_slices
+from plimsoll.core.schema import SlicingConfig
+from plimsoll.core.slicing import generate_slices
 
 
 @given(seed=st.integers(min_value=0, max_value=10_000))

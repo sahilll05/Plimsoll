@@ -1,7 +1,7 @@
 # ADR-0003: Canonical Data Hashing Scheme
 
 ## Context
-Every ReleaseGate report must include a deterministic `data_hash` (`sha256:...`) so runs can be verified and reproduced regardless of whether the input log was loaded from CSV, Parquet, or an in-memory DataFrame, and regardless of input column ordering or OS line endings.
+Every Plimsoll report must include a deterministic `data_hash` (`sha256:...`) so runs can be verified and reproduced regardless of whether the input log was loaded from CSV, Parquet, or an in-memory DataFrame, and regardless of input column ordering or OS line endings.
 
 ## Decision
 Compute `data_hash` in `core/loader.py` as follows:

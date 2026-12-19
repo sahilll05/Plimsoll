@@ -1,6 +1,6 @@
 # Policy Reference (`version: 1`)
 
-ReleaseGate policies are YAML files validated strictly by Pydantic v2 (`extra = "forbid"`). Any unknown key or inconsistent task/metric pairing fails immediately with `PolicyError`.
+Plimsoll policies are YAML files validated strictly by Pydantic v2 (`extra = "forbid"`). Any unknown key or inconsistent task/metric pairing fails immediately with `PolicyError`.
 
 ## Top-Level Keys
 

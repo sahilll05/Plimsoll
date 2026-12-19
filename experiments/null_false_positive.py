@@ -11,11 +11,11 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from releasegate import load_policy_from_yaml
-from releasegate.core.metrics import paired_correctness_counts
-from releasegate.core.policy import classify_slice
-from releasegate.core.slicing import generate_slices
-from releasegate.core.stats import benjamini_hochberg, mcnemar_exact_one_sided
+from plimsoll import load_policy_from_yaml
+from plimsoll.core.metrics import paired_correctness_counts
+from plimsoll.core.policy import classify_slice
+from plimsoll.core.slicing import generate_slices
+from plimsoll.core.stats import benjamini_hochberg, mcnemar_exact_one_sided
 
 
 def run_null_false_positive(

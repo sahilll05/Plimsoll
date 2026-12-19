@@ -24,7 +24,7 @@ Every `report.json` embeds the reproducibility fields needed to verify an identi
 
 To reproduce:
 ```bash
-releasegate check \
+plimsoll check \
   --data <prediction_log> \
   --policy <effective_policy.yaml> \
   --seed <meta.random_seed>
@@ -46,14 +46,14 @@ Recommended GitHub **Settings -> Branches -> Branch protection rules** for `main
 
 ## 4. Publishing a Release (`vX.Y.Z`) via PyPI Trusted Publishing (OIDC)
 
-ReleaseGate publishes to PyPI using OIDC without storing PyPI API tokens in GitHub Secrets.
+Plimsoll publishes to PyPI using OIDC without storing PyPI API tokens in GitHub Secrets.
 
 ### One-Time PyPI Setup
 1. Create or log into your account on `https://pypi.org` (and optionally `https://test.pypi.org`).
 2. Under **Your account -> Publishing -> Add a new pending publisher**:
-   - **PyPI Project Name:** `releasegate`
+   - **PyPI Project Name:** `plimsoll`
    - **Owner:** `sahilll05`
-   - **Repository name:** `ReleaseGate`
+   - **Repository name:** `Plimsoll`
    - **Workflow name:** `release.yml`
    - **Environment name:** `pypi`
 3. In GitHub **Settings -> Environments**, create an environment named `pypi` (optionally add required reviewers).
@@ -62,7 +62,7 @@ ReleaseGate publishes to PyPI using OIDC without storing PyPI API tokens in GitH
 1. Verify `pyproject.toml` version matches the tag and `CHANGELOG.md` has the version section.
 2. Create and push an annotated tag:
    ```bash
-   git tag -a v0.1.0 -m "ReleaseGate v0.1.0"
+   git tag -a v0.1.0 -m "Plimsoll v0.1.0"
    git push origin v0.1.0
    ```
 3. `.github/workflows/release.yml` automatically builds sdist + wheel, runs `twine check`, creates the GitHub Release with attached artifacts, and publishes to PyPI via OIDC.

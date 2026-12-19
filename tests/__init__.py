@@ -1,1 +1,1 @@
-"""Test suite for ReleaseGate."""
+"""Test suite for Plimsoll."""

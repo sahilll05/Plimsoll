@@ -27,8 +27,6 @@ It ships as four interfaces backed by the exact same core engine:
 3. **GitHub Action** — drop-in CI promotion gate ([`action.yml`](action.yml)) with artifact uploads and idempotent PR comment upserts.
 4. **Browser app** — static site ([`web/`](web/)) running the identical pure-Python wheel client-side via Pyodide WebAssembly, so evaluation data never leaves your machine.
 
-> **Package identifier:** While the project and repository are named **Plimsoll** (`sahilll05/Plimsoll`), the Python package and CLI are currently distributed under `releasegate`. All installation snippets and imports below use that identifier so you can copy and run them directly.
-
 ---
 
 ## Why the Name "Plimsoll"?
@@ -115,17 +113,17 @@ For `accuracy`, Plimsoll runs exact McNemar tests for paired p-values and paired
 Install and run the bundled demo in under a minute:
 
 ```bash
-pip install "releasegate[cli]"
-releasegate demo --out-dir ./demo-report
+pip install "plimsoll[cli]"
+plimsoll demo --out-dir ./demo-report
 ```
 
 Evaluate your own paired prediction log against a policy:
 
 ```bash
-releasegate check \
+plimsoll check \
   --data examples/fraud_demo/preds.csv \
   --policy examples/fraud_demo/policy.yaml \
-  --out-dir ./releasegate-report \
+  --out-dir ./plimsoll-report \
   --format json,md,html
 ```
 
@@ -133,10 +131,10 @@ Other available commands:
 
 | Command | Purpose |
 |---|---|
-| `releasegate check` | Run slice-level gating and emit JSON, Markdown, and/or HTML reports |
-| `releasegate validate-policy` | Strictly validate a YAML policy file against the schema |
-| `releasegate inspect` | Inspect prediction log columns, types, row counts, and data quality |
-| `releasegate demo` | Generate and evaluate the bundled `fraud_demo` benchmark |
+| `plimsoll check` | Run slice-level gating and emit JSON, Markdown, and/or HTML reports |
+| `plimsoll validate-policy` | Strictly validate a YAML policy file against the schema |
+| `plimsoll inspect` | Inspect prediction log columns, types, row counts, and data quality |
+| `plimsoll demo` | Generate and evaluate the bundled `fraud_demo` benchmark |
 
 **Deterministic exit codes:**
 
@@ -153,7 +151,7 @@ Example policies are provided in [`examples/policies/`](examples/policies/) (`st
 ### 2. Python API
 
 ```python
-from releasegate import load_policy, run_check
+from plimsoll import load_policy, run_check
 
 policy = load_policy("examples/fraud_demo/policy.yaml")
 report = run_check(data="examples/fraud_demo/preds.csv", policy=policy)
@@ -190,7 +188,7 @@ The Action uploads all report artifacts and posts or updates a single idempotent
 
 ### 4. Browser App (Zero Data Upload)
 
-The static site under [`web/`](web/) executes the exact `releasegate` pure-Python wheel inside a Pyodide (`v0.27.5`) Web Worker, enforced by a strict Content Security Policy (`connect-src 'self' https://cdn.jsdelivr.net`). When GitHub Pages is enabled, it deploys to:
+The static site under [`web/`](web/) executes the exact `plimsoll` pure-Python wheel inside a Pyodide (`v0.27.5`) Web Worker, enforced by a strict Content Security Policy (`connect-src 'self' https://cdn.jsdelivr.net`). When GitHub Pages is enabled, it deploys to:
 
 **https://sahilll05.github.io/Plimsoll/**
 
@@ -214,7 +212,7 @@ All benchmarks live in [`experiments/`](experiments/) and are reproducible via `
 
 Every `report.json` embeds the fields required to audit and reproduce any release decision:
 
-- `meta.tool_version` — exact Plimsoll (`releasegate`) version that produced the verdict.
+- `meta.tool_version` — exact Plimsoll version that produced the verdict.
 - `meta.data_hash` — SHA-256 of the column-sorted canonical CSV bytes.
 - `meta.policy_hash` — SHA-256 of the canonical `effective_policy` JSON.
 - `meta.random_seed` — seed controlling bootstrap resampling.
@@ -257,7 +255,7 @@ python -m venv .venv
 pip install -e ".[cli,dev]"
 ruff format --check src tests examples experiments
 ruff check src tests examples experiments
-mypy --strict src/releasegate/core
+mypy --strict src/plimsoll/core
 pytest
 ```
 

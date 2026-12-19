@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **M5 — Website (Pyodide + Vite/React/Tailwind):**
   - `ADR-0004` documenting pinned Pyodide `v0.27.5` (SRI-verified `pyodide.mjs`), zero-PyPI wheel loading via same-origin `fetch` + `zipfile`, strict CSP, and browser cell/size limits.
   - Core documentation pages (`docs/architecture.md`, `docs/policy-reference.md`, `docs/limitations.md`) and `docs/learning/M5.md`.
-  - Static web app (`web/`) using Vite + React + TypeScript + Tailwind CSS, Service Worker offline cache (`sw.js`), and Pyodide Web Worker (`pyodide.worker.ts`) running the identical `releasegate` wheel client-side.
+  - Static web app (`web/`) using Vite + React + TypeScript + Tailwind CSS, Service Worker offline cache (`sw.js`), and Pyodide Web Worker (`pyodide.worker.ts`) running the identical `plimsoll` wheel client-side.
   - Interactive Run Check, Report (SVG forest plot, sortable slice table, slice detail drawer, JSON/MD/HTML export + Copy PR Comment), Examples, and Docs views.
   - Vitest unit tests, Playwright smoke/privacy e2e test (`smoke.spec.ts`), `.github/workflows/pages.yml`, and `npm` Dependabot config.
 - **M4 — CLI, Action & validation:**
@@ -33,4 +33,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **M1 — Data & metrics:**
   - Strict Pydantic v2 schemas (`core/schema.py`), `ADR-0003` canonical hashing, `core/loader.py` (§6.2 checks), `core/metrics.py` (`accuracy`, `precision`, `recall`, `f1`, `auc`, `rmse`, `mae`), and `examples/generate_synthetic.py`.
 - **M0 — Scaffold:**
-  - `pyproject.toml`, `Makefile`, `.pre-commit-config.yaml`, Apache-2.0 `LICENSE`, `.gitignore`, typed `ReleaseGateError` hierarchy, CI workflow, and ADRs 0001–0002.
+  - `pyproject.toml`, `Makefile`, `.pre-commit-config.yaml`, Apache-2.0 `LICENSE`, `.gitignore`, typed `PlimsollError` hierarchy, CI workflow, and ADRs 0001–0002.

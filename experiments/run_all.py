@@ -11,7 +11,7 @@ from experiments.null_false_positive import run_null_false_positive
 
 def main() -> None:
     """Execute detection recall, null false-positive, and baseline comparison suites."""
-    parser = argparse.ArgumentParser(description="Run ReleaseGate validation experiments.")
+    parser = argparse.ArgumentParser(description="Run Plimsoll validation experiments.")
     parser.add_argument(
         "--fast",
         action="store_true",
@@ -37,7 +37,7 @@ def main() -> None:
     comp_res = run_baseline_comparison(n_runs=comp_runs)
     print(
         f"   Caught bad candidates: naive={comp_res['naive_bad_candidates_caught']}/{comp_runs}, "
-        f"ReleaseGate={comp_res['releasegate_bad_candidates_caught']}/{comp_runs}"
+        f"Plimsoll={comp_res['plimsoll_bad_candidates_caught']}/{comp_runs}"
     )
 
 

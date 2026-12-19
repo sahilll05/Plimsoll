@@ -9,7 +9,7 @@ Only the latest release on `main` is currently supported with security updates.
 If you discover a security vulnerability (for example, expression-parser injection, YAML deserialization issues, XSS in HTML reports, or browser CSP bypasses):
 
 1. **Do not** open a public issue with exploit details.
-2. Report via GitHub Private Vulnerability Reporting on `https://github.com/sahilll05/ReleaseGate/security/advisories/new` (or reach out to maintainer Sahil Powar via GitHub).
+2. Report via GitHub Private Vulnerability Reporting on `https://github.com/sahilll05/Plimsoll/security/advisories/new` (or reach out to maintainer Sahil Powar via GitHub).
 3. Include steps to reproduce, affected version/commit, and potential impact.
 
 ## Security Design Guarantees

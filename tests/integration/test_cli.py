@@ -1,4 +1,4 @@
-"""Integration tests for the ReleaseGate CLI commands and §7.4 exit codes."""
+"""Integration tests for the Plimsoll CLI commands and §7.4 exit codes."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from examples.generate_synthetic import SyntheticConfig, write_synthetic_bundle
 
 def _run_cli(*args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        [sys.executable, "-m", "releasegate.cli.main", *args],
+        [sys.executable, "-m", "plimsoll.cli.main", *args],
         capture_output=True,
         text=True,
         check=False,

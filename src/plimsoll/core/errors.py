@@ -1,6 +1,6 @@
-"""Typed exception hierarchy for ReleaseGate.
+"""Typed exception hierarchy for Plimsoll.
 
-All domain errors subclass :class:`ReleaseGateError` so callers (CLI, Action,
+All domain errors subclass :class:`PlimsollError` so callers (CLI, Action,
 browser worker) can deterministically map failures to exit codes and user-facing
 messages.
 """
@@ -8,8 +8,8 @@ messages.
 from __future__ import annotations
 
 
-class ReleaseGateError(Exception):
-    """Base exception for all ReleaseGate errors.
+class PlimsollError(Exception):
+    """Base exception for all Plimsoll errors.
 
     Args:
         message: Clear description of what failed and where.
@@ -23,13 +23,13 @@ class ReleaseGateError(Exception):
         super().__init__(full_message)
 
 
-class DataValidationError(ReleaseGateError):
+class DataValidationError(PlimsollError):
     """Raised when prediction log input violates schema or validation checks."""
 
 
-class PolicyError(ReleaseGateError):
+class PolicyError(PlimsollError):
     """Raised when a policy YAML file or predicate expression is invalid."""
 
 
-class ComputationError(ReleaseGateError):
+class ComputationError(PlimsollError):
     """Raised when an internal numerical or statistical computation cannot proceed."""

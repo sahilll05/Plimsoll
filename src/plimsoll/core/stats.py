@@ -16,8 +16,8 @@ import numpy as np
 from numpy.typing import NDArray
 from scipy.stats import binomtest  # type: ignore[import-untyped]
 
-from releasegate.core.errors import ComputationError
-from releasegate.core.metrics import (
+from plimsoll.core.errors import ComputationError
+from plimsoll.core.metrics import (
     accuracy_score,
     compute_delta,
     mae_score,

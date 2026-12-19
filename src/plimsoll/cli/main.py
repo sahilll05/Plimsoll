@@ -1,4 +1,4 @@
-"""Typer CLI for ReleaseGate."""
+"""Typer CLI for Plimsoll."""
 
 from __future__ import annotations
 
@@ -13,10 +13,10 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
-from releasegate import __version__, load_policy, run_check
-from releasegate.core.errors import ComputationError, DataValidationError, PolicyError
-from releasegate.core.loader import load_dataset
-from releasegate.core.schema import Report, Verdict
+from plimsoll import __version__, load_policy, run_check
+from plimsoll.core.errors import ComputationError, DataValidationError, PolicyError
+from plimsoll.core.loader import load_dataset
+from plimsoll.core.schema import Report, Verdict
 
 EXIT_PASS = 0
 EXIT_FAIL = 1
@@ -27,7 +27,7 @@ EXIT_INTERNAL = 4
 _VALID_FORMATS = frozenset({"json", "md", "html"})
 
 app = typer.Typer(
-    name="releasegate",
+    name="plimsoll",
     help="Statistical slice-level regression gating for ML model promotion.",
     no_args_is_help=True,
     add_completion=False,
@@ -95,7 +95,7 @@ def _print_report_summary(console: Console, report: Report, written: list[Path])
 
 def _version_callback(value: bool) -> None:
     if value:
-        typer.echo(f"releasegate {__version__}")
+        typer.echo(f"plimsoll {__version__}")
         raise typer.Exit(code=EXIT_PASS)
 
 
@@ -107,11 +107,11 @@ def main_callback(
             "--version",
             callback=_version_callback,
             is_eager=True,
-            help="Show ReleaseGate version and exit.",
+            help="Show Plimsoll version and exit.",
         ),
     ] = False,
 ) -> None:
-    """ReleaseGate CLI root callback."""
+    """Plimsoll CLI root callback."""
 
 
 @app.command()
@@ -120,7 +120,7 @@ def check(
     policy: Annotated[Path, typer.Option("--policy", help="Path to YAML policy file.")],
     out_dir: Annotated[
         Path, typer.Option("--out-dir", help="Directory for report outputs.")
-    ] = Path("releasegate-report"),
+    ] = Path("plimsoll-report"),
     fmt: Annotated[
         str, typer.Option("--format", help="Comma-separated formats: json,md,html.")
     ] = "json,md,html",

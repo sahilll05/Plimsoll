@@ -4,30 +4,30 @@ from __future__ import annotations
 
 import pytest
 
-import releasegate
-from releasegate.core.errors import (
+import plimsoll
+from plimsoll.core.errors import (
     ComputationError,
     DataValidationError,
+    PlimsollError,
     PolicyError,
-    ReleaseGateError,
 )
 
 
 def test_version_is_semver_string() -> None:
     """Package exposes a semantic version string."""
-    assert releasegate.__version__ == "0.1.0"
+    assert plimsoll.__version__ == "0.1.0"
 
 
 @pytest.mark.parametrize(
     "exc_cls",
     [DataValidationError, PolicyError, ComputationError],
 )
-def test_error_subclasses_inherit_releasegate_error(
-    exc_cls: type[ReleaseGateError],
+def test_error_subclasses_inherit_plimsoll_error(
+    exc_cls: type[PlimsollError],
 ) -> None:
-    """All domain exceptions inherit from ReleaseGateError."""
+    """All domain exceptions inherit from PlimsollError."""
     err = exc_cls("something failed")
-    assert isinstance(err, ReleaseGateError)
+    assert isinstance(err, PlimsollError)
     assert err.message == "something failed"
     assert err.hint is None
     assert str(err) == "something failed"

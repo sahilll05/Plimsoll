@@ -1,10 +1,10 @@
 # Architecture
 
-ReleaseGate separates pure evaluation logic from I/O wrappers so the exact same statistical engine runs in Python libraries, CLI pipelines, GitHub Actions, and client-side WebAssembly (Pyodide).
+Plimsoll separates pure evaluation logic from I/O wrappers so the exact same statistical engine runs in Python libraries, CLI pipelines, GitHub Actions, and client-side WebAssembly (Pyodide).
 
 ## Layering
 
-1. **Pure Core (`src/releasegate/core/`):**
+1. **Pure Core (`src/plimsoll/core/`):**
    - `schema.py`: Strict Pydantic v2 policy, dataset metadata, and versioned `Report` models.
    - `loader.py`: CSV/Parquet/bytes validation (§6.2) and canonical SHA-256 `data_hash` (ADR-0003).
    - `metrics.py`: Pure-NumPy/SciPy evaluators and direction normalization (negative delta = regression).

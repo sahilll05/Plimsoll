@@ -21,5 +21,5 @@ def test_experiments_smoke(tmp_path: Path) -> None:
     assert (tmp_path / "null_false_positive.json").exists()
 
     comp_summary = run_baseline_comparison(n_runs=2, out_dir=tmp_path)
-    assert comp_summary["releasegate_bad_candidates_caught"] >= 1
+    assert comp_summary["plimsoll_bad_candidates_caught"] >= 1
     assert (tmp_path / "baseline_comparison.csv").exists()

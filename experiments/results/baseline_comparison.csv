@@ -1,4 +1,4 @@
-scenario,seed,overall_delta,naive_overall_verdict,releasegate_verdict
+scenario,seed,overall_delta,naive_overall_verdict,plimsoll_verdict
 injected_regression,500,0.0065,PASS,FAIL
 injected_regression,501,0.0035,PASS,FAIL
 injected_regression,502,0.0055,PASS,WARN

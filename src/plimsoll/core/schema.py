@@ -1,4 +1,4 @@
-"""Strict Pydantic v2 schemas for ReleaseGate policies, datasets, and reports."""
+"""Strict Pydantic v2 schemas for Plimsoll policies, datasets, and reports."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING, Annotated, Any, Literal
 import yaml
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
-from releasegate.core.errors import PolicyError
+from plimsoll.core.errors import PolicyError
 
 if TYPE_CHECKING:
     import pandas as pd
@@ -38,7 +38,7 @@ class _StrictModel(BaseModel):
 
 
 class ColumnMapping(_StrictModel):
-    """Mapping from logical ReleaseGate roles to dataset column names."""
+    """Mapping from logical Plimsoll roles to dataset column names."""
 
     id: str | None = "id"
     label: str | None = "label"
@@ -150,7 +150,7 @@ PolicyRule = Annotated[
 
 
 class Policy(_StrictModel):
-    """Validated ReleaseGate YAML policy with effective defaults."""
+    """Validated Plimsoll YAML policy with effective defaults."""
 
     version: Literal[1] = 1
     data: DataConfig = Field(default_factory=DataConfig)
@@ -205,7 +205,7 @@ class DatasetMeta(_StrictModel):
 
 @dataclass(frozen=True)
 class Dataset:
-    """Validated dataset wrapper returned by :func:`releasegate.core.loader.load_dataset`."""
+    """Validated dataset wrapper returned by :func:`plimsoll.core.loader.load_dataset`."""
 
     df: pd.DataFrame
     meta: DatasetMeta
@@ -306,7 +306,7 @@ class ReportMeta(_StrictModel):
 
 
 class Report(_StrictModel):
-    """Canonical ReleaseGate JSON report schema (version 1)."""
+    """Canonical Plimsoll JSON report schema (version 1)."""
 
     report_version: Literal[1] = 1
     verdict: Verdict
@@ -325,13 +325,13 @@ class Report(_StrictModel):
 
     def to_markdown(self) -> str:
         """Render the report as PR-comment Markdown."""
-        from releasegate.core.report import render_markdown
+        from plimsoll.core.report import render_markdown
 
         return render_markdown(self)
 
     def to_html(self) -> str:
         """Render the report as a standalone offline HTML document."""
-        from releasegate.core.report import render_html
+        from plimsoll.core.report import render_html
 
         return render_html(self)
 

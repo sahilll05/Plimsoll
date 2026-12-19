@@ -1,4 +1,4 @@
-"""Experiment 16.2(3): Naive overall-metric gate vs. ReleaseGate slice gate."""
+"""Experiment 16.2(3): Naive overall-metric gate vs. Plimsoll slice gate."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from typing import Any
 
 from examples.generate_synthetic import SyntheticConfig, generate_synthetic_data
 
-from releasegate import load_policy_from_yaml, run_check
+from plimsoll import load_policy_from_yaml, run_check
 
 
 def run_baseline_comparison(
@@ -20,7 +20,7 @@ def run_baseline_comparison(
     seed: int = 500,
     out_dir: Path = Path("experiments/results"),
 ) -> dict[str, Any]:
-    """Compare naive overall-only gating against ReleaseGate with slice discovery."""
+    """Compare naive overall-only gating against Plimsoll with slice discovery."""
     policy = load_policy_from_yaml(
         """
         data:
@@ -64,21 +64,21 @@ def run_baseline_comparison(
                     "seed": s,
                     "overall_delta": round(rep.overall.delta or 0.0, 4),
                     "naive_overall_verdict": naive_verdict,
-                    "releasegate_verdict": rep.verdict,
+                    "plimsoll_verdict": rep.verdict,
                 }
             )
 
     bad_runs = [r for r in records if r["scenario"] == "injected_regression"]
     clean_runs = [r for r in records if r["scenario"] == "clean_candidate"]
     naive_caught = sum(1 for r in bad_runs if r["naive_overall_verdict"] == "FAIL")
-    rg_caught = sum(1 for r in bad_runs if r["releasegate_verdict"] == "FAIL")
-    clean_passed = sum(1 for r in clean_runs if r["releasegate_verdict"] == "PASS")
+    rg_caught = sum(1 for r in bad_runs if r["plimsoll_verdict"] == "FAIL")
+    clean_passed = sum(1 for r in clean_runs if r["plimsoll_verdict"] == "PASS")
 
     summary = {
         "n_runs_per_scenario": n_runs,
         "naive_bad_candidates_caught": naive_caught,
-        "releasegate_bad_candidates_caught": rg_caught,
-        "releasegate_clean_candidates_passed": clean_passed,
+        "plimsoll_bad_candidates_caught": rg_caught,
+        "plimsoll_clean_candidates_passed": clean_passed,
     }
 
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -90,7 +90,7 @@ def run_baseline_comparison(
                 "seed",
                 "overall_delta",
                 "naive_overall_verdict",
-                "releasegate_verdict",
+                "plimsoll_verdict",
             ],
         )
         writer.writeheader()

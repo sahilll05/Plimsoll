@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowUpDown, Search, Shield } from "lucide-react";
-import type { SliceClassification, SliceResult } from "../types/releasegate";
+import type { SliceClassification, SliceResult } from "../types/plimsoll";
 
 interface SliceTableProps {
   slices: SliceResult[];

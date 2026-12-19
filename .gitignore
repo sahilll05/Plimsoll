@@ -48,8 +48,8 @@ playwright-report/
 test-results/
 *.tsbuildinfo
 
-# ReleaseGate generated outputs & large runtime data
-releasegate-report/
+# Plimsoll generated outputs & large runtime data
+plimsoll-report/
 *.parquet
 !tests/**/*.parquet
 !examples/**/expected*

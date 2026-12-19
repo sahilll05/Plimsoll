@@ -7,9 +7,9 @@ import pytest
 from scipy.stats import binomtest
 from statsmodels.stats.multitest import multipletests
 
-from releasegate.core.errors import ComputationError
-from releasegate.core.metrics import accuracy_score, f1_score, mae_score, rmse_score
-from releasegate.core.stats import (
+from plimsoll.core.errors import ComputationError
+from plimsoll.core.metrics import accuracy_score, f1_score, mae_score, rmse_score
+from plimsoll.core.stats import (
     benjamini_hochberg,
     derive_slice_seed,
     latency_p95_summary,
@@ -191,7 +191,7 @@ def test_latency_p95_summary() -> None:
 
 def test_stats_error_paths_and_auc_single_class_bootstrap() -> None:
     """Invalid inputs raise ComputationError and AUC skips single-class draws safely."""
-    from releasegate.core.metrics import roc_auc_score
+    from plimsoll.core.metrics import roc_auc_score
 
     y = np.array([1, 0, 1, 0, 1, 0])
     with pytest.raises(ComputationError, match="n_resamples"):

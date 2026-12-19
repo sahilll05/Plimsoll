@@ -4,8 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from releasegate.core.policy import classify_slice, decide_verdict, evaluate_rules
-from releasegate.core.schema import (
+from plimsoll.core.policy import classify_slice, decide_verdict, evaluate_rules
+from plimsoll.core.schema import (
     LatencyResult,
     OverallResult,
     PredicateSpec,
@@ -13,7 +13,7 @@ from releasegate.core.schema import (
     SliceResult,
     load_policy_from_yaml,
 )
-from releasegate.core.slicing import format_predicate, parse_predicate_expression, stable_slice_id
+from plimsoll.core.slicing import format_predicate, parse_predicate_expression, stable_slice_id
 
 
 def _make_slice(

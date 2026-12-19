@@ -1,1 +1,1 @@
-"""Unit tests for ReleaseGate."""
+"""Unit tests for Plimsoll."""

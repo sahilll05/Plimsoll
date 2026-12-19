@@ -1,1 +1,1 @@
-"""Validation experiments proving ReleaseGate recall and false-positive control."""
+"""Validation experiments proving Plimsoll recall and false-positive control."""

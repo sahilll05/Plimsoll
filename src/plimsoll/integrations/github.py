@@ -1,4 +1,4 @@
-"""GitHub Pull Request comment upsert helper for ReleaseGate."""
+"""GitHub Pull Request comment upsert helper for Plimsoll."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 
-REPORT_MARKER = "<!-- releasegate-report -->"
+REPORT_MARKER = "<!-- plimsoll-report -->"
 
 
 def find_existing_comment_id(
@@ -38,7 +38,7 @@ def _github_request(
         "Accept": "application/vnd.github+json",
         "Authorization": f"Bearer {token}",
         "X-GitHub-Api-Version": "2022-11-28",
-        "User-Agent": "releasegate-action",
+        "User-Agent": "plimsoll-action",
     }
     data: bytes | None = None
     if payload is not None:
@@ -60,7 +60,7 @@ def upsert_pr_comment(
     api_base: str = "https://api.github.com",
     marker: str = REPORT_MARKER,
 ) -> tuple[str, int]:
-    """Create or update the ReleaseGate PR comment identified by ``marker``.
+    """Create or update the Plimsoll PR comment identified by ``marker``.
 
     Args:
         repo: ``owner/name`` repository slug.
@@ -92,7 +92,7 @@ def upsert_pr_comment(
 
 def main() -> None:
     """CLI entrypoint used by ``action.yml`` to upsert PR comments."""
-    parser = argparse.ArgumentParser(description="Upsert ReleaseGate PR comment.")
+    parser = argparse.ArgumentParser(description="Upsert Plimsoll PR comment.")
     parser.add_argument("--repo", required=True)
     parser.add_argument("--pr", type=int, required=True)
     parser.add_argument("--report-md", type=Path, required=True)
@@ -113,7 +113,7 @@ def main() -> None:
         token,
         api_base=args.api_base,
     )
-    print(f"ReleaseGate PR comment {action} (id={cid}).")
+    print(f"Plimsoll PR comment {action} (id={cid}).")
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 import { X } from "lucide-react";
-import type { SliceResult } from "../types/releasegate";
+import type { SliceResult } from "../types/plimsoll";
 
 interface SliceDrawerProps {
   slice: SliceResult | null;

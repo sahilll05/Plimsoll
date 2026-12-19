@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AlertTriangle, CheckCircle2, Copy, Download, XCircle } from "lucide-react";
-import type { ReportData, SliceResult } from "../types/releasegate";
+import type { ReportData, SliceResult } from "../types/plimsoll";
 import { ForestPlot } from "./ForestPlot";
 import { SliceDrawer } from "./SliceDrawer";
 import { SliceTable } from "./SliceTable";
@@ -223,7 +223,7 @@ export function ReportView({ report, exportsData, onRequestExports }: ReportView
       </section>
 
       <footer className="text-xs text-slate-500 flex flex-wrap gap-x-4 gap-y-1">
-        <span>ReleaseGate v{report.meta.tool_version}</span>
+        <span>Plimsoll v{report.meta.tool_version}</span>
         <span>data: {report.meta.data_hash}</span>
         <span>policy: {report.meta.policy_hash}</span>
         <span>seed: {report.meta.random_seed}</span>

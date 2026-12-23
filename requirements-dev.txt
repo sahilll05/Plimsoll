@@ -81,7 +81,7 @@ tomli==2.5.0
 tomli_w==1.2.0
 twine==7.0.0
 typer==0.29.3
-types-pytz==2026.6.0.20261216
+types-pytz==2026.6.0.20261217
 types-PyYAML==6.0.12.20261216
 typing-inspection==0.4.5
 typing_extensions==4.16.0

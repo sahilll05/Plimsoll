@@ -87,6 +87,6 @@ typing-inspection==0.4.5
 typing_extensions==4.16.0
 tzdata==2026.6
 urllib3==2.8.1
-virtualenv==21.18.1
+virtualenv==21.19.0
 wrapt==2.5.2
 zipp==4.1.2
